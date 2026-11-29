@@ -1,4 +1,118 @@
+## Current owner priority and usage boundary
+
+The owner now prioritizes a portfolio-presentable engineering project; general
+product readiness is deferred. Finish the approved SSH evidence acceptance, freeze
+one stable demonstration build, rehearse the walkthrough, and polish the README,
+architecture explanation and safe demo materials. See [portfolio plan](docs/PORTFOLIO_DEMO.md).
+Defer new features unless required by a demonstrated presentation obstacle.
+
+The owner clarified the usage checkpoint on November 28: check total account
+weekly usage before work and between bounded tasks; pause and notify the owner
+when 18% remains (82% used). This is a resumable checkpoint, not a permanent stop
+or an 18%-used ceiling. An instruction to continue after that notification resumes
+work; do not repeatedly pause at the same threshold within that weekly window
+after the owner resumes. Do not purchase/reset limits or change account settings
+without approval.
+This is an agent operating rule, not a provider-enforced account-wide cap. Mac
+system-setting and Git-publication approvals remain separate.
+
 # Repository guidance
+
+Owner approved [R-01b SSH capture-evidence](docs/implementation/ssh-capture-evidence-review.md)
+by answering “yes. continue” to its specific permission request. Implement/test the
+bounded non-activated diagnostic endpoint and fresh read-only scope/view within
+that contract; do not re-ask this settled approval. Preserve old credentials,
+source/rule meanings, original data/keys/choices and OS policy. Claims are since
+activation began; sample age cannot make an old event recent. No live polling,
+new payload fields, privileged reader or broader context/time/argument collection.
+Replacement acceptance passed on November 28; `.59` is installed. Preserve the
+`.49` artifact and every failed receipt. Git/Mac rules remain.
+
+Latest validated installed **`.59`**: [accepted SSH capture evidence](docs/validation/ssh-capture-evidence-acceptance.md).
+Passed 433 Python / 65 client / 13 HTTPS, private IPC28, seven browser phases,
+fresh18 / upgrade20, installed25 / browser18+8 / evidence15 and final23 checks.
+Live23 guest /10 outer used isolated guest source/API plus native Linux 2 sandboxed
+browser over a temporary pinned loopback SSH tunnel. Cold nested-browser stale
+failures remain failures; no product budget was extended. No remote product mode.
+Latest repeated proof `/opt/hids-final59.tbnkz39y/report.json` pins 789 regular files / one
+symlink, artifact SHA `5f8f4754bc10a45e9baa5c624aab4de72a6c301c612822abe853d91d0547b8c1`.
+Original records/keys/empty v2-revision26 choices are intact, all services/emulators
+stopped and new-view mount/authority removed. Desktop preserves twenty old
+installers plus `.59`; private Mac copy verified. Portfolio entry points are ready
+for a read-only historical lab walkthrough; do not claim human presentation or
+screen-reader testing. Resource/sustained receipts remain48; full-VM direct
+first-install/process/browser/reboot remains47. On November 28 the owner
+authorized one additional test pass, then a local checkpoint commit. Push remains
+unapproved; do not infer it from the commit instruction.
+
+Prior validated installed **`.49`**: [source coverage and watchpoint wording](docs/validation/source-coverage-wording.md).
+Only frontend explanation inputs changed; all84 backend/rule/schema inputs match
+`.48`. Passed402 Python/60 client/13 HTTPS, six browser phases, fresh18/upgrade20,
+installed25/browser18+8 and independent20 final proof. The panel correctly says
+optional supported SSH profile with explicit selection/START; guide explains
+already approved manual future preparation/evaluation/menu11 findings, no attack
+or password verdict. No new metadata/access/source/rule or positive health claim.
+Real state/keys/empty v2-revision26 choices preserved; all product/test units stopped.
+Desktop preserves nineteen older installers plus verified `.49`/current README.
+Current resources/sustained tests remain explicitly pinned to `.48`; repin and
+verify before another installed version. Fresh full-VM receipt stays `.47`.
+No Git publication/Mac system/OS policy/original reboot authority follows.
+
+Prior validated installed **`.48`**: [deadline fix](docs/validation/ssh-watchpoint-deadline.md)
+and [current resource receipt](docs/validation/ssh-watchpoint-current-build-resources.md).
+Passed 402 Python/60 client/13 HTTPS, isolated fresh18/upgrade20, installed25,
+browser16+8, twenty short and100 five-minute installed-worker invocations, and19
+independent final preservation checks. The callback checks existing authority at
+transaction admission/pre-COMMIT and initialization commit/publication; empty
+snapshot completion cannot bypass expiry. Earlier committed results remain;
+exact physical cancellation of an already-started commit is not promised.
+All original data/keys/empty v2-revision26 choices preserved; all product/test
+units stopped. Desktop preserves eighteen older installers plus verified `.48`.
+Current resources/sustained tiers pin `.48`. No new rule/schema/access/source,
+longer budget, Mac system/OS policy/original reboot or Git publication follows.
+Fresh full-VM install/native/browser/reboot receipts remain honestly pinned to
+`.47`; `.48` separately passed isolated installation/update and installed browser/
+worker checks. Read the current handoff and relevant evidence before further work.
+
+Prior validated `.47`: [fresh Ubuntu closeout](docs/validation/fresh-ubuntu-guest-acceptance.md)
+passed 395 Python/60 client/13 HTTPS, source-free cold-start/Stop regressions,
+isolated fresh/upgrade, 32 guest/16 outer checks, actual native capture/HTTPS/
+sandboxed browser/reboot, installed and independent preservation checks. The guest
+first path is `.44` first installation → `.45` → `.47`. A separate direct `.47`
+first-install flow also passed 29 guest/15 outer checks after proving no HIDS
+package/state/accounts existed; both paths include actual capture/browser/reboot.
+The latter emulator reached its 3-GiB cap (21 max events), with zero OOM/kills;
+this is not a product resource benchmark. Original data/keys/empty v2-revision26
+choices remain intact;
+all product/evaluator/viewer/test emulators are stopped; Desktop preserves 17 old
+installers plus `.47`. No Git publication or Mac system authority follows.
+Root control status v3 binds failed child invocation identities; old metadata
+stays readable. Confirmed Stop means closure; retained incomplete/nonzero outcomes
+are not relabelled lossless. Backend READY precedes native start; manual HTTPS
+readiness uses a killable fixed-origin 20-second probe. Other source, loader,
+grant/session budgets and permissions stay unchanged. [Startup evidence](docs/validation/process-cold-start.md).
+Historical resource/sustained receipts remain pinned to `.41`; current tiers
+are explicitly pinned and verified on `.48`. Keep human/assistive-technology, representative-source and the
+original VM default-boot gates separate from this bounded first-build closeout.
+
+
+The owner explicitly approved the new lab Audit baseline after the disclosed raw-
+prefix retention loss. [Approval, immutable archive pin and guard](docs/validation/audit-retention-preservation-blocker.md).
+Preserve the original failed receipt; do not claim the missing raw bytes recovered.
+The lab now checks the fixed accepted archive plus a strict live interval per test
+process, with no fallback/automatic reset after mutation. No OS logging change or
+new product collection is approved. Installed `.41` passed 378 Python/60 client/
+13 HTTPS, six browser phases, fresh/upgrade/installed HTTPS and 17 final proof
+checks. Preserve all real state, empty v2/revision-26 choices and stopped units.
+Frontend inputs match the final reviewed `.40` source; do not reopen settled
+access/baseline approvals. [Exact evidence](docs/validation/dashboard-display-accessibility.md).
+
+The installed `.41` five-minute controlled-load follow-up passed 100 synthetic
+worker invocations, 66 SSH/29 preservation checks and 21 final proof checks.
+[Metrics and limits](docs/validation/ssh-watchpoint-sustained-load.md). At that checkpoint,
+`resources`/`sustained` tiers targeted installed `.41`; the latter added fixed capped
+background CPU/memory load, no runtime change. Preserve all real data/stopped
+state and distinguish bounded warm replay from full release/long-duration claims.
 
 Current update: the first informational rule and v2 migration are approved and
 implemented; bounded acceptance and post-cleanup independent preservation checks
@@ -87,7 +201,164 @@ newer handoff documentation are distinguished in the evidence record.
 
 ## Purpose and current state
 
-Current user-trial checkpoint: `.15` is installed normally on Linux 2 after an
+R-06 [bounded SSH source/access](docs/implementation/ssh-source-integration-review.md)
+was explicitly owner-approved and is implemented in installed `.33`.
+[Acceptance](docs/validation/ssh-source-acceptance.md) records 306 Python/59 client/
+13 HTTPS, five browser phases, fresh/upgrade, actual zero-capability source/API and backend filesystem isolation,
+restart/denied-role and installed browser checks. Preserve old source IDs, stores,
+choices, keys and scopes. Menu 9/all three explicit flags grant only the new exact
+SSH scope; old menus/tokens gain no SSH access. No automatic source restart,
+permanent journal membership, logging/clock change or Git publication. Trial
+limits remain 100 dispositions/32 activations/256 gap rows; Stop remains available.
+Final independent 16-check proof passed: preserve eight SSH records/eight activations,
+zero authority, empty v2/revision-24 choices and the original six process/19 Audit
+records. Managed sources/viewer are stopped; installed payload and Desktop artifact
+are verified. Production R-04 remains deferred after the [controlled study](docs/research/process-context-feasibility.md).
+Existing M2 approvals remain valid, with historical standalone archives isolated.
+No SSH outcome parser or detector is approved by this collection/display contract.
+
+R-07 [SSH-message watchpoint](docs/implementation/ssh-watchpoint-review.md)
+is **owner-approved November 16, 2026 and implemented**. The bounded manual
+future-interval worker, independent derived store and fresh finding-view scope
+passed `.34` live acceptance and final installed `.36` packaging/browser/preservation
+acceptance (339 Python/60 client/13 HTTPS; six browser phases). [Exact evidence and remaining limits](docs/validation/ssh-watchpoint-acceptance.md).
+Preserve all ten SSH records/nine activations; the eight older records remain
+unevaluated. Only the two newly prepared/stopped entries were evaluated, yielding
+one informational finding and one non-match. Menu 10 prepares/evaluates with
+separate explicit confirmation; menu 11 grants the new exact finding scope.
+Menu 9 and all old credentials retain their rights. No automatic evaluation,
+password/attack/account-existence verdict, new producer shapes, source mutation,
+OS policy change, pruning or Git publication. Do not re-ask this settled approval.
+
+Installed `.37` additionally fixes interrupted first-use initialization with a
+bounded unpublished staging DB and no automatic history deletion. Unknown staged
+content/results and orphan public sidecars are preserved/refused. The private
+ext4 actual FULL/readonly/initialization recovery tier, 347 Python/60 client/13
+HTTPS, six browser phases, fresh/upgrade/installed browser and independent final
+proof passed. Preserve all existing ten SSH records, two evaluations/one finding,
+empty v2/revision-26 choices and stopped services. [Exact evidence](docs/validation/ssh-watchpoint-recovery.md).
+No new source or Git authority follows. Use the named focused SSH workflow for
+relevant changes; unknown public schemas must never be silently reinitialized.
+
+The actual boot follow-up preserved installed `.37`/all real state and passed
+18 checks, the post-boot real HTTPS browser, and an independent final proof.
+[Evidence and VM prerequisite](docs/validation/ssh-watchpoint-reboot.md). Linux 2
+currently runs its existing 7.0.0-42-generic kernel after one-time GRUB fallback
+and existing disk unlock; default 43 had no usable console. Persistent boot,
+encryption and OS logging settings were not changed. Do not claim repaired
+unattended/default boot or a proven kernel regression. Old runtime authority is
+gone, all sources/evaluator/viewer are stopped, choices stay empty v2/revision 26,
+and real ten SSH records/two evaluations/one finding remain unchanged. Synthetic
+fixture retries after reboot do not authorize cross-boot real-history evaluation.
+
+The bounded resource follow-up leaves installed `.37` unchanged: 66 SSH checks,
+including 100-result/32-binding limits and replay, and 20 installed-worker 100-entry
+synthetic load runs passed. [Exact environment, metrics and limits](docs/validation/ssh-watchpoint-resources.md).
+No higher storage/time/memory cap, release threshold, new collection or permission
+was inferred. Real source/derived state, keys, choices and package are preserved;
+all product/transient units ended stopped. Use the named `resources` scope for
+this fixed-VM test, and distinguish warm short-run observations from long-duration,
+cold-disk, native source and whole-product release acceptance.
+
+Installed `.38` now fixes delayed-response keyboard focus across main/SSH finding
+pages and record details, with a scoped finding shortcut and row/time context.
+[Reproduction, Copilot follow-up and final acceptance](docs/validation/finding-navigation-accessibility.md)
+record 349 Python/60 client/13 HTTPS, six browser phases, fresh/upgrade/installed
+HTTPS and independent preservation. Backend/rules/native inputs remain unchanged.
+Preserve ten SSH records, two evaluations/one finding, original process/Audit state,
+empty v2/revision-26 choices and stopped services. Old credentials gain no controls.
+No Git publication or new collection authority; default-boot VM gate remains open.
+
+Earlier development `.27` improves existing-record interpretation:
+required versus recorded match values, known evaluation reasons, unknown missing
+causes and historical capture flags. No new data/schema/HTTP rights, collection
+or rule meaning. [Contract](docs/implementation/record-interpretation.md),
+[evidence](docs/validation/record-interpretation.md) record 283 Python/58 client,
+13 HTTPS, four browser phases, package/installed real-data checks and Copilot.
+Backend/runtime match `.26` byte-for-byte. Final baseline/choices/assets/stopped
+proof passed; preserve six process/19 Audit events, one finding and empty v1
+revision 8. No publication authority. Broader user/accessibility/release and new
+evidence gates stay open.
+
+R-03 [snapshot search](docs/implementation/snapshot-search-review.md) was explicitly
+approved November 15 and is installed in `.26`. Separate menu 8 uses fresh
+search/inspect-search scopes with typed whole-frozen-snapshot filters; old menu 1,
+credentials, selected scopes and collection consent remain unchanged. No wider
+disk search, new source field, export or query-time SQLite read. [Evidence](docs/validation/snapshot-search-acceptance.md)
+records 283 Python/54 client/13 HTTPS, four browser phases, fresh/upgrade, 26 installed
+search checks and real HTTPS results. Final baseline/code/assets/choices/stopped-state
+proof passed, with eight installed fixture tests. Preserve empty v1 revision 8,
+six process/19 Audit events and one finding. No Git publication approval follows.
+Do not re-ask the settled R-03 authorization. Broader accessibility/telemetry and
+new evidence remain separate roadmap work.
+
+The preceding `.25` retains everyday menu 7 guides explicit
+root source choices with START/SAVE NONE. Human prompts (including old Start/Stop)
+release the operation lock; confirmation rechecks original metadata/choice revision.
+Failed owned initialization must be scoped-stopped before its ownership can be
+replaced. Preserve approved partial-source outcomes; no new HTTP/source powers.
+[Contract](docs/implementation/guided-source-choices.md) and
+[evidence](docs/validation/guided-source-choices.md) record 274 Python/48 client,
+13 HTTPS, browser/package/installed acceptance. No collection/Git publication.
+
+The preceding `.23` separate approved setup UI
+now distinguishes saved/local/suggested choices and rejects late review results
+after checkbox edits. Draft insertion/root review recheck session liveness under
+the revocation lock; root confirmation is unchanged. No normal-dashboard setup
+rights or menu wizard were introduced. [Contract](docs/implementation/setup-review-usability.md),
+[evidence](docs/validation/setup-review-usability.md) record 260 Python/48 client,
+13 HTTPS, 13 setup/18 readability/16 navigation browser checks, installed and
+Copilot acceptance. Preserve data/empty v1 revision 8 and stopped components.
+
+The preceding `.22` retains bounded dashboard pagination,
+section/skip links, guarded focus/loading/error behavior, enlarged-text wrapping
+and a terminal source/refresh guide. [Navigation contract](docs/implementation/dashboard-navigation.md)
+and [installed/Copilot evidence](docs/validation/dashboard-navigation.md) record
+258 Python/48 client/13 HTTPS, 16 navigation/18 readability browser checks,
+fresh/upgrade and actual installed HTTPS preservation. No new scope/source/control
+or collection was added. Broader source wizard, user/accessibility acceptance and
+search remain future work; do not claim all Phase 2 complete.
+
+The preceding `.21` capacity behavior remains. The HIDS application / `hids-menu`
+uses fixed sudo operations and separate START/STOP confirmation. Source choices
+now permit 1,024 immutable revisions, with untouched v1 history through 16 and
+explicit v2 confirmations from 17. Menu 6 archives validated interrupted choices
+only after idle/ownership checks and ARCHIVE confirmation; it deletes no content.
+Ownership/status use bounded scratch slots; dangling paths fail closed and Audit
+Stop needs verified revocation. [Contract](docs/implementation/source-choice-capacity.md),
+[evidence](docs/validation/source-choice-capacity.md). Copilot follow-ups, regressions,
+57 root fixture SIGKILL cases, package/installed/menu checks passed. Actual choices
+remain empty/v1/revision 8, sources/viewer are stopped and no Git publication was
+approved. Browser source wizard, broader accessibility and live quality telemetry
+remain later work; do not describe Phase 2 or v0.1 as complete.
+
+The owner explicitly approved [R-01 metadata snapshots](docs/implementation/status-access-review.md).
+The first Phase 1 slice is implemented: root `--with-status` samples fixed metadata
+once into a private read-only file, new `dashboard:inspect` sessions can inspect
+it, and both server/browser enforce 30-second freshness without background root
+work. Old tokens gain no rights. Actual installed authorization/expiry and HTTPS
+browser checks passed; [evidence and package status](docs/validation/status-snapshot-acceptance.md).
+The `.19` status checkpoint and trial instructions introduced this option. All sources/viewer are stopped; no follow-up Git publication is approved.
+Audit reader state and current delivery/gap/capacity remain unconfirmed. Do not
+claim all of Phase 1 or live monitoring complete; source permissions are unchanged.
+
+The owner requested the [post-first-build roadmap](docs/implementation/product-utility-roadmap.md)
+for usability, status/coverage, search, process context/time, existing logs, rules
+and optional arguments. It is a planning document with explicit dependency and
+privacy/access gates, not blanket approval of new collection or token powers.
+Preserve existing implementation approvals; the R-01 snapshot slice is delivered,
+while live delivery/gap/capacity telemetry remains unimplemented. Routine reversible
+choices remain autonomous under the standing rules.
+
+Earlier installed readability checkpoint: `.17` followed the owner's explicit readability request.
+Plain-language summaries and collapsed original records use the same approved
+fields. UTC display formatting, safe program previews and process/thread semantics
+passed component/browser/Copilot checks; source/settings/history are preserved.
+See [readability evidence](docs/validation/dashboard-readability.md). All viewer/
+source units are stopped. No new timestamp mapping, enrichment, detector or Git
+publication is implied; broader next features still need their specific decisions.
+
+The first user-trial checkpoint `.15` was installed normally on Linux 2 after an
 explicit archived manual-install transition. Loader review, closed-store guards,
 native owned-child retention, packaged/browser/restart/upgrade and independent
 preservation passed. Six process records now exist (three old plus three new),

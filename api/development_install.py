@@ -9,8 +9,8 @@ import subprocess
 import sys
 import uuid
 
-UNITS=('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket')
-ROOTS=('/opt/hids-dashboard','/opt/hids-process-pipeline')
+UNITS=('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket','hids-ssh-runtime.service','hids-ssh-backend.socket','hids-ssh-backend.service','hids-journal.service','hids-ssh-evaluate.service')
+ROOTS=('/opt/hids-dashboard','/opt/hids-process-pipeline','/opt/hids-ssh-pipeline')
 
 
 def require(value):
@@ -40,11 +40,17 @@ def preflight():
         if root.exists():
             safe(root,True);safe(root/'DEVELOPMENT_PACKAGE')
             require((root/'DEVELOPMENT_PACKAGE').read_text()=='hids-development/1\n')
+    if not Path('/opt/hids-ssh-pipeline/DEVELOPMENT_PACKAGE').exists():
+        require(not Path('/etc/hids/ssh.json').exists() and not Path('/var/lib/hids/ssh').exists())
+        for name in ('hids-ssh-runtime.service','hids-ssh-backend.socket','hids-ssh-backend.service','hids-journal.service'):
+            require(not Path('/usr/lib/systemd/system',name).exists())
+    if not Path('/opt/hids-ssh-pipeline/R07_COMPONENT').exists():
+        require(not Path('/var/lib/hids/ssh-findings').exists() and not Path('/run/hids/ssh-rule').exists() and not Path('/usr/lib/systemd/system/hids-ssh-evaluate.service').exists())
     # Refuse unknown local unit overrides instead of overwriting or bypassing them.
     for name in UNITS:
         require(not Path('/etc/systemd/system',name).exists() and not Path('/run/systemd/system',name).exists())
         require(not Path('/etc/systemd/system',name+'.d').exists() and not Path('/run/systemd/system',name+'.d').exists())
-    for name in ('hids-ingest','hids-process'):
+    for name in ('hids-ingest','hids-process','hids-journal'):
         try:
             p=pwd.getpwnam(name);require(p.pw_uid>0 and p.pw_shell=='/usr/sbin/nologin' and sorted(set(os.getgrouplist(name,p.pw_gid)))==[p.pw_gid])
         except KeyError:pass
@@ -102,15 +108,31 @@ def configure():
     # dpkg may retry postinst without rerunning preinst. Refuse conflicts before
     # creating accounts, then recheck the resulting role identities below.
     preflight()
-    for name in ('hids-ingest','hids-process'):
+    # This is one complete package; optional refers to activation, not a missing
+    # subpackage. An incomplete unpack must fail before provisioning any role.
+    for root in ROOTS:
+        require(Path(root,'DEVELOPMENT_PACKAGE').is_file());safe(root,True)
+    safe('/usr/lib/tmpfiles.d/hids-ssh.conf')
+    for name in ('hids-ingest','hids-process','hids-journal'):
         try:pwd.getpwnam(name)
         except KeyError:subprocess.run(['/usr/sbin/useradd','--system','--user-group','--no-create-home','--home-dir','/nonexistent','--shell','/usr/sbin/nologin',name],check=True)
+    import grp
+    try:grp.getgrnam('hids-ipc')
+    except KeyError:subprocess.run(['/usr/sbin/groupadd','--system','hids-ipc'],check=True)
     preflight();backend=pwd.getpwnam('hids-ingest');reader=pwd.getpwnam('hids-process');require(backend.pw_uid!=reader.pw_uid)
     for p in ('/etc/hids','/var/lib/hids'):
         if not Path(p).exists():Path(p).mkdir(mode=0o755);Path(p).chmod(0o755)
         safe(p,True)
     # Existing private parent access must already permit the designated backend.
     s=Path('/etc/hids').stat();require(s.st_mode&0o001 or s.st_gid==backend.pw_gid and s.st_mode&0o010)
+    directory('/var/lib/hids/ssh-findings',0o700,backend.pw_uid,backend.pw_gid)
+    directory('/var/lib/hids/ssh',0o700,backend.pw_uid,backend.pw_gid)
+    ssh_config=Path('/etc/hids/ssh.json')
+    if not ssh_config.exists():write(ssh_config,dict(source_id=str(uuid.uuid4()),max_records=100,max_pages=4096),0o444)
+    else:
+        safe(ssh_config)
+        from engine.ingestion.m2_service import load_config
+        cfg=load_config(ssh_config);require(cfg['max_records']==100 and cfg['max_pages']==4096)
     directory('/var/lib/hids/process',0o700,backend.pw_uid,backend.pw_gid)
     directory('/etc/hids/setup',0o750,0,backend.pw_gid)
     path=Path('/var/lib/hids/install.json')
@@ -127,6 +149,7 @@ def configure():
         if cfg['binary_sha256']!=digest:
             update_process_config(cfgpath,cfg,digest,backend.pw_gid)
     subprocess.run(['/usr/bin/systemd-tmpfiles','--create','/usr/lib/tmpfiles.d/hids-process.conf'],check=True)
+    subprocess.run(['/usr/bin/systemd-tmpfiles','--create','/usr/lib/tmpfiles.d/hids-ssh.conf'],check=True)
     if Path('/run/systemd/system').is_dir():subprocess.run(['/usr/bin/systemctl','daemon-reload'],check=True)
     # No preset, enable/start/restart, database creation, logging or trust edits.
 

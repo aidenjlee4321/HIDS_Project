@@ -25,6 +25,12 @@ class CombinedHTTPTests(unittest.TestCase):
             self.assertEqual(self.call(path)[0],403)
             for scope in ('history:read','pilot:read','setup:draft'):
                 other=Sessions(scope=scope);t=other.redeem(other.mint());self.assertEqual(self.get(path,t)[0],403)
+    def test_status_draft_adds_no_route_or_token_scope(self):
+        token=self.token()
+        for path in ('/v0/status','/v0/health'):
+            self.assertEqual(self.get(path,token)[0],404)
+        self.assertEqual(self.get('/v0/source-status',token)[0],403)
+        with self.assertRaises(Denied):Sessions(scope='status:read')
     def test_explicit_scope_and_legacy_app_refuses_it(self):
         grant=self.state.mint();status,_,raw=self.call('/v0/auth/redeem','POST',json.dumps(dict(grant=grant)).encode());self.assertEqual(status,200)
         token=json.loads(raw)['token'];self.assertEqual(json.loads(raw)['scope'],'dashboard:read')

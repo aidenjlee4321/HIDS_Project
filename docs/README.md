@@ -1,7 +1,46 @@
+# Portfolio entry points
+
+[Project overview](../README.md) · [Portfolio demonstration plan](PORTFOLIO_DEMO.md) · [Current state](current-state.md)
+
 # HIDS Documentation
+
+Latest installed **`.59`**: [accepted explicit SSH capture-evidence snapshot and exact test topology](validation/ssh-capture-evidence-acceptance.md).
+Prior **`.49`**: [accurate SSH source coverage and manual-watchpoint guidance](validation/source-coverage-wording.md).
+Prior **`.48`**: [SSH evaluator deadline correction](validation/ssh-watchpoint-deadline.md)
+and [current-build controlled resource acceptance](validation/ssh-watchpoint-current-build-resources.md).
+Original records, keys and empty choices are preserved; all product/test units
+are stopped. [Current checkpoint and limits](current-state.md).
+Prior `.47`: [fresh Ubuntu direct installation, native capture, browser and reboot](validation/fresh-ubuntu-guest-acceptance.md)
+and [cold backend readiness correction](validation/process-cold-start.md).
+Earlier `.41`: [display/accessibility acceptance](validation/dashboard-display-accessibility.md)
+and [five-minute controlled-load acceptance](validation/ssh-watchpoint-sustained-load.md).
+The explicitly approved [archived/live evidence baseline](validation/audit-retention-preservation-blocker.md)
+remains in force; the earlier missing-prefix failure is retained, not relabelled.
 
 First-build user trial: [instructions](USER_TRIAL.md) and
 [final packaged/installed acceptance](validation/first-build-ready.md).
+Latest watchpoint implementation: [R-07 manual SSH watchpoint acceptance](validation/ssh-watchpoint-acceptance.md);
+Prior **`.37`**: [storage recovery acceptance](validation/ssh-watchpoint-recovery.md),
+including actual filesystem FULL/readonly tests and initialization recovery.
+[Actual boot recovery and remaining VM prerequisite](validation/ssh-watchpoint-reboot.md)
+records preserved data, expired authority and the one-time kernel/unlock fallback.
+[Bounded capacity and installed-worker resource acceptance](validation/ssh-watchpoint-resources.md)
+adds exact quota/replay tests and measured synthetic load without rebuilding `.37`.
+[Finding navigation and focus follow-up](validation/finding-navigation-accessibility.md)
+records the reproduced keyboard defect and historical **`.38`** acceptance, included in `.47`.
+previous `.33`: [bounded SSH source and snapshot acceptance](validation/ssh-source-acceptance.md).
+Earlier `.27`: [existing-record interpretation acceptance](validation/record-interpretation.md).
+The preceding [bounded authorized-snapshot search](validation/snapshot-search-acceptance.md) remains included.
+The preceding [guided source choices and scoped cleanup](validation/guided-source-choices.md) remain included.
+The preceding [separate setup review improvements](validation/setup-review-usability.md) remain included.
+The preceding [dashboard navigation/guidance slice](validation/dashboard-navigation.md) remains included.
+Approved and delivered: [R-03 authorized-snapshot search contract](implementation/snapshot-search-review.md), with [historical design review](validation/snapshot-search-review.md).
+Approved and implemented: [R-07 SSH informational watchpoint](implementation/ssh-watchpoint-review.md), with [readiness](validation/ssh-watchpoint-readiness.md) and [executed acceptance](validation/ssh-watchpoint-acceptance.md).
+Next work: [product usefulness and accessibility roadmap](implementation/product-utility-roadmap.md).
+New evidence: [controlled process-context study](research/process-context-feasibility.md).
+Approved and delivered: [bounded SSH integration contract](implementation/ssh-source-integration-review.md),
+with [offline reuse, metadata and Copilot readiness evidence](validation/ssh-source-readiness.md).
+Bounded SSH collection/display and the exact manual informational watchpoint are verified; broader parser/rule and release work remain open.
 
 Current update: the first informational rule and v2 migration are approved and
 implemented; bounded acceptance and post-cleanup independent preservation checks
@@ -29,6 +68,14 @@ Historical validation records are retained.
 |---|---|
 | [validation/documentation-review.md](validation/documentation-review.md) | Repository-wide consistency/link review, corrected stale summaries and preserved historical evidence |
 | [implementation/m4-production-review.md](implementation/m4-production-review.md) | Approved storage/copy policy and bounded real-data scope; trial evidence linked |
+| [implementation/product-utility-roadmap.md](implementation/product-utility-roadmap.md) | Post-first-build phases, dependencies, decision gates, measurable acceptance and user checkpoints |
+| [implementation/source-choice-capacity.md](implementation/source-choice-capacity.md) | Bounded append-only v2 capacity, interrupted-file archival and recovery invariants |
+| [validation/source-choice-capacity.md](validation/source-choice-capacity.md) | Installed .21, 57 process-kill cases, full-store measurements, Copilot fixes and preservation |
+| [implementation/operation-workflow.md](implementation/operation-workflow.md) | R-02 first slice: ordinary terminal menu, fixed sudo actions and unchanged capacity |
+| [validation/operator-menu-acceptance.md](validation/operator-menu-acceptance.md) | Installed menu/desktop registration, real sudo cancellation, packaging and preservation |
+| [implementation/status-access-review.md](implementation/status-access-review.md) | Accepted R-01 explicit root metadata snapshots and freshness/access boundaries |
+| [validation/status-snapshot-acceptance.md](validation/status-snapshot-acceptance.md) | Installed status scope, real expiry/restart, HTTPS browser, packaging and preservation evidence |
+| [validation/status-preview-foundation.md](validation/status-preview-foundation.md) | Actual metadata inventory, synthetic panel/model, Copilot correction and preserved installed build |
 | [current-state.md](current-state.md) | Compact current checkpoint, standing approvals, VM prerequisites and next work; start here when resuming |
 | [implementation/m3-closeout.md](implementation/m3-closeout.md) | Finite M3 integration evidence, preserved release gates and accepted fixture M4 entry |
 | [implementation/m4-pilot-contract.md](implementation/m4-pilot-contract.md) | Approved fixture-only one-event/rule/alert semantics; production contract remains open |

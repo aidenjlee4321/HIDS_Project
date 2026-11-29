@@ -389,6 +389,98 @@ display and packaging. Existing broader v0.1 completion criteria remain in force
 - [x] Complete the final focused failure/boot-directory checkpoint and stopped package update.
 - [x] Review and obtain authorization for protected process presentation/access lifecycle (P-01–P-04).
 - [x] Implement and validate the combined dashboard and installable development build; [scoped evidence and remaining release work](docs/validation/combined-dashboard-acceptance.md).
-- [ ] Reassess further project investment at the first installable development checkpoint before extras.
+- [x] Reassess investment after the first installable trial: owner reviewed usefulness, approved readability and requested the bounded product-improvement roadmap.
 
 [Exact evidence and remaining boundaries](docs/validation/process-pipeline-acceptance.md).
+
+
+### Fresh Ubuntu functional closeout — `.47`
+
+- [x] Reproduce/fix exited failed-part Stop with exact child invocation witnesses.
+- [x] Reproduce cold backend activation against the unchanged exchange deadline;
+  initialize storage before starting the native source.
+- [x] Bound cold HTTPS readiness in a killable fixed-origin probe; test TLS,
+  redirects, interruption and a real stalled process group.
+- [x] Finish fresh OS first installation plus preserved candidate upgrades, actual
+  owned-child capture, protected browser and reboot; retain all failed attempts.
+- [x] Independently pass direct final `.47` first installation, live/browser and
+  actual reboot on a HIDS-absent fresh OS (29 guest / 15 outer checks).
+- [x] Install/verify `.47` on Linux 2, preserve real records/keys/empty choices,
+  and retain all seventeen old Desktop installers alongside the new one.
+- [ ] Complete separate human/screen-reader, representative workload/release and
+  original-VM default-boot gates before a full release claim.
+
+[Exact path, receipts and limitations](docs/validation/fresh-ubuntu-guest-acceptance.md).
+
+### Installed `.48` evaluator deadline and resource follow-up
+
+- [x] Repin/verify `.47` resource tiers; pass 20 short and 100 controlled-load worker
+  runs, retain the `.41` receipt and independently preserve original state.
+- [x] Reproduce Copilot's empty-snapshot expiry finding; guard transaction admission,
+  pre-commit and initialization/publication; add seven deadline/recovery regressions.
+- [x] Accept/install `.48`: 402 Python/60 client/13 HTTPS, fresh18/upgrade20,
+  installed25/browser16+8, 20 short/100 five-minute worker runs and final19 proof.
+- [x] Preserve eighteen older installers, add verified `.48`, update Desktop instructions,
+  keep empty choices/stopped services and record [scope/limits](docs/validation/ssh-watchpoint-deadline.md).
+
+### Installed `.49` source coverage reconciliation
+
+- [x] Correct the obsolete undeployed-authentication-source claim and explain the
+  existing manual SSH watchpoint; add synthetic/actual-browser checks and Copilot review.
+- [x] Accept installed `.49`, six browser phases and independent20 preservation;
+  retain all nineteen older installers, current instructions and stopped collection.
+
+### Post-first-build usefulness and accessibility
+
+Use [the execution roadmap](docs/implementation/product-utility-roadmap.md) for
+phase details, acceptance and new decision gates. These checkboxes are progress
+tracking, not implementation/collection/access authorization.
+
+- [x] Deliver the first installable build and owner-requested readable summaries.
+- [x] Document all brainstorm items, dependencies, decision gates and user checkpoints.
+- [ ] Phase 1: protected current status, source coverage and capture/freshness explanations.
+  - [x] Inventory existing metadata; implement/test synthetic status model/panel with Copilot.
+  - [x] Owner approved [R-01 snapshots](docs/implementation/status-access-review.md); implement/verify producer, explicit scope, stale handling and protected integration with Copilot.
+  - [x] Prepare the evidence-backed [R-01b SSH capture-evidence review](docs/implementation/ssh-capture-evidence-review.md), including socket-activation risk and a separately authorized metadata-only sample.
+  - [x] Obtain the R-01b runtime/access decision: owner answered “yes. continue” to the specific request. Implementation and scoped acceptance passed; `.59` is installed. See [exact evidence](docs/validation/ssh-capture-evidence-acceptance.md).
+  - [ ] Complete remaining Phase 1 telemetry evidence; snapshot delivery/gaps/capacity remain unconfirmed, not healthy.
+- [ ] Phase 2: desktop entry, guided source workflow, deliberate refresh and accessibility checks.
+  - [x] Install ordinary-user HIDS entry/menu over fixed sudo operations, readable metadata and pre-START refusal; verify real sudo/cancellation with Copilot.
+  - [x] Deliver bounded 1,024-revision append-only capacity, interrupted-file archival and scratch recovery; verify root crash/installed/Copilot gates.
+  - [x] Deliver/test bounded dashboard paging, section/skip links, guarded focus, enlarged-text wrapping and source/refresh guidance; verify Copilot and installed preservation.
+  - [x] Improve separate approved setup review labels/keyboard/reflow and stale-choice references; tighten atomic draft expiry/revocation and verify Copilot/installed tests.
+  - [x] Add everyday menu 7 guided terminal source review with separate START/SAVE NONE, unlocked prompts and failed-instance cleanup guard; verify synthetic/installed/Copilot gates.
+  - [ ] Complete broader hands-on accessibility/user acceptance; the separately authorized browser setup remains an optional trial path.
+- [ ] Phase 3: full authorized-snapshot search/filtering, missing-data reasons and finding explanations.
+  - [x] Prepare R-03 closed search contract, source-backed scope/ordering/budget evidence and Copilot design review.
+  - [x] Owner approved R-03; implement/verify fresh scoped whole-snapshot search, typed filters/cursors, UI races and actual installed HTTPS; old rights unchanged.
+  - [x] Deliver/test existing-field finding comparisons, evaluation/missing-data explanations and historical flags, with Copilot and actual installed finding checks.
+  - [ ] Complete broader hands-on user/accessibility acceptance; new field/reason availability cannot be inferred from existing records.
+- [ ] Phase 4: bounded process executable/UID context with identity/race and migration safeguards.
+  - [x] Run controlled intended-role C++ context fixtures twice; record cross-UID denial and same-incarnation exec ambiguity without product enrichment.
+  - [ ] Production R-04 deferred pending a justified collection/binding design; no privilege fallback.
+- [ ] Phase 5: separately reviewed calibrated activity-time estimates for new events.
+- [ ] Phase 6: one supported existing authentication/system source with independent failure behavior.
+  - [x] Prepare bounded SSH source/access proposal, Copilot dispositions, three passing M2 offline phases and metadata-only preservation evidence.
+  - [x] Obtain owner R-06 collection/access decision before source groups, live payload inspection or SSH product integration; see [readiness](docs/validation/ssh-source-readiness.md).
+  - [x] Deliver and verify the approved bounded SSH source, fresh scoped snapshot, actual Stop/restart/denied roles and installed browser; preserve older data/rights.
+  - [ ] Complete broader representative source/parser coverage, user trials and release/resource gates; no SSH detector or parsed auth outcome is implied.
+- [ ] Phase 7: one evidence-backed supported single-event rule, exact explanation and explicit activation.
+  - [x] Prepare the exact R-07 informational SSH-message condition from read-only controlled records and inspect old rule/access boundaries; no new implementation.
+  - [x] Obtain explicit owner R-07 approval for the manual preparation/evaluation policy, derived state and fresh finding-view scope.
+  - [x] Implement and verify the exact bounded watchpoint, private worker/store, future-only live interval and separately authorized browser finding links; [evidence](docs/validation/ssh-watchpoint-acceptance.md).
+  - [x] Add 30 constructed grammar cases and private-ext4 pressure/transaction/initialization-FULL/readonly recovery, with no real source activation; [recovery evidence](docs/validation/ssh-watchpoint-recovery.md).
+  - [x] Verify actual boot persistence, expired authority, separate synthetic pending/staged recovery and real post-boot HTTPS without real collection; [18 checks and remaining VM prerequisite](docs/validation/ssh-watchpoint-reboot.md).
+  - [x] Verify exact 100-result/32-binding refusal and stable replay; measure 20 installed-worker runs under existing limits, preserving real state; [bounded resources](docs/validation/ssh-watchpoint-resources.md).
+  - [ ] Resolve default-boot VM usability separately; unattended/default boot, power loss, real-source fixtures, long-duration/competing-load/user/release gates remain open.
+- [ ] Phase 8: decide optional default-off argument capture; implement only if the privacy contract is approved.
+- [ ] Phase 9: integrated usability/resource/fresh-host/upgrade acceptance and an approved publication checkpoint.
+  - [x] Reproduce and fix delayed-response keyboard focus, add scoped finding navigation/context, and verify installed `.38` with Copilot and preserved history; [evidence](docs/validation/finding-navigation-accessibility.md).
+  - [x] Build and synthetically verify `.40` wrapping/source-focus/cancellation corrections, including 26 finding-browser checks and Copilot; [candidate evidence](docs/validation/dashboard-display-accessibility.md).
+  - [x] Obtain explicit replacement lab-baseline approval, preserve the historical failure and add pinned-archive plus strict live-interval checks; [decision](docs/validation/audit-retention-preservation-blocker.md).
+  - [x] Finish `.41` fresh/upgrade/installed HTTPS acceptance and 17 final preservation checks; verified Desktop handoff now `.41`, all sixteen older installers retained.
+  - [x] Run fixed five-minute controlled CPU/memory-load campaign: 100 installed-worker invocations, stable projections, unchanged real state and 21 final proof checks; [evidence](docs/validation/ssh-watchpoint-sustained-load.md).
+  - [ ] Fresh supported VM gate passed on `.47`; broader human/assistive-technology trial, representative fixtures and hours-long/other-contention acceptance remain open.
+
+No environment-variable, broad file/network collection, automatic remediation,
+correlation, global trust change or automatic history deletion is implied.

@@ -8,6 +8,10 @@ import secrets
 from api.pilot_sessions import Denied,closed_json
 
 FORMAT='hids.setup-view/1'
+LEGACY_MAX_REVISIONS=16
+MAX_REVISIONS=1024
+MAX_PENDING=16
+RECORD_BYTES=4096
 REGISTRY={
  'audit_exec':dict(label='Audit execution',implementation='implemented',limitation='Requires existing Audit plugin configuration. Initialization does not prove execution delivery or upstream continuity.'),
  'proc_lifecycle':dict(label='Process lifecycle',implementation='runtime_unvalidated',limitation='Kernel/header metadata is not subscription or intended-account evidence. Live activation is not enabled in this build.'),
@@ -18,18 +22,25 @@ def sha(value):return hashlib.sha256(canonical(value).encode('ascii')).hexdigest
 # Read the exact prior catalog without rewriting immutable saved revisions.
 LEGACY_REGISTRY_HASH=sha(REGISTRY)
 REGISTRY['proc_lifecycle']=dict(label='Process lifecycle',implementation='implemented',limitation='Native lifecycle metadata only; no executable or user enrichment. Explicit root activation is required. ACK and delivery are independent; unsubscribe completion is unconfirmed.')
+PROCESS_REGISTRY_HASH=sha(REGISTRY)
+REGISTRY['journal_auth']=dict(label='SSH journal messages',implementation='implemented',limitation='Exact local SSH producer profile; messages may contain sensitive or untrusted text. Journal group access is broader than the filter. Fresh root activation; 100-record trial capacity, no auth detector or backfill.')
 REGISTRY_HASH=sha(REGISTRY)
-ACCEPTED_REGISTRY_HASHES=frozenset((LEGACY_REGISTRY_HASH,REGISTRY_HASH))
+ACCEPTED_REGISTRY_HASHES=frozenset((LEGACY_REGISTRY_HASH,PROCESS_REGISTRY_HASH,REGISTRY_HASH))
 def require(value):
  if not value:raise Denied()
 def clone(value):return json.loads(canonical(value))
 def selected(value):
  require(type(value) is list and len(value)<=3 and all(type(s) is str and s in REGISTRY for s in value) and len(set(value))==len(value));return sorted(value)
+def valid_revision(version,revision):
+ return type(version) is int and type(revision) is int and ((version==1 and 0<=revision<=LEGACY_MAX_REVISIONS) or (version==2 and LEGACY_MAX_REVISIONS<revision<=MAX_REVISIONS))
+def revision_version(revision):
+ require(type(revision) is int and 0<=revision<=MAX_REVISIONS)
+ return 1 if revision<=LEGACY_MAX_REVISIONS else 2
 def selection_record(value):
  require(type(value) is dict and set(value)=={'version','revision','selected','registry_sha256'})
- require(type(value['version']) is int and value['version']==1 and type(value['revision']) is int and 0<=value['revision']<=16 and value['registry_sha256'] in ACCEPTED_REGISTRY_HASHES)
+ require(valid_revision(value['version'],value['revision']) and value['registry_sha256'] in ACCEPTED_REGISTRY_HASHES)
  require(selected(value['selected'])==value['selected'] and (value['revision']!=0 or not value['selected']))
- require(len(canonical(value))<=4096);return clone(value)
+ require(len(canonical(value))<=RECORD_BYTES);return clone(value)
 def empty_record():return dict(version=1,revision=0,selected=[],registry_sha256=REGISTRY_HASH)
 def validate_view(value):
  require(type(value) is dict and set(value)=={'format','assessment_id','assessed_at','fingerprint','confirmed','sources'})
@@ -42,7 +53,7 @@ def validate_view(value):
   require(item['id']==name and all(item[k]==REGISTRY[name][k] for k in ('label','implementation','limitation')) and item['preflight'] in ('eligible','blocked','unknown','unsupported'))
   require(type(item['checks']) is dict and 1<=len(item['checks'])<=16 and all(type(k) is str and re.fullmatch('[a-z_]{1,64}',k) and v in ('present','absent','unknown','inactive','active') for k,v in item['checks'].items()))
   require(item['provenance']=='recognized metadata; runtime delivery not assessed')
-  if name=='journal_auth':require(item['preflight']!='eligible')
+  if name=='journal_auth' and item['preflight']=='eligible':require(item['checks'].get('installed_runtime')=='present' and item['checks'].get('hids_collection')=='inactive')
   if name=='proc_lifecycle' and item['preflight']=='eligible':require(item['checks'].get('installed_runtime')=='present' and item['checks'].get('hids_collection')=='inactive')
  require(len(canonical(value))<=65536);return clone(value)
 def build_view(facts,record):

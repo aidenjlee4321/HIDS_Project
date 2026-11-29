@@ -7,6 +7,7 @@ from pathlib import Path
 import pwd
 import re
 import shutil
+import signal
 import ssl
 import stat
 import subprocess
@@ -44,6 +45,8 @@ def system(*args):return subprocess.run(['/usr/bin/systemctl',*args],check=True,
 
 def stop():
     system('stop',*UNITS)
+    from api.ssh_capture_evidence import configure_mount
+    configure_mount(False)
     # Only the fixed viewer units; never a source or the caller's browser.
     subprocess.run(['/usr/bin/systemctl','reset-failed',*UNITS],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
 
@@ -95,8 +98,34 @@ def finish_preparation(prep):
         raise
 
 
-def prepare(selected,bindings):
+def wait_ready(cert):
+    # A killable probe bounds slow TLS/header peers and its metadata children.
+    # No token or security record is passed to it, and it follows no redirects.
+    script='import sys;sys.path.insert(0,"/opt/hids-dashboard/code");from api.dashboard_probe import main;raise SystemExit(main())'
+    probe=subprocess.Popen(['/usr/bin/python3','-I','-B','-c',script,str(cert)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+    def reap_probe():
+        # poll(None) leaves the owned leader unreaped, so its process-group ID
+        # cannot be reused before this signal. Never signal a reaped leader.
+        if probe.poll() is None:
+            try:os.killpg(probe.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+        probe.wait(timeout=5)
+    try:
+        probe.communicate(timeout=20)
+        if probe.returncode!=0:raise Denied()
+        return cert
+    except subprocess.TimeoutExpired:
+        reap_probe();raise Denied() from None
+    except BaseException:
+        reap_probe();raise
+
+
+def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=False,with_ssh_findings=False,with_ssh_evidence=False):
     if os.getuid()!=os.geteuid() or os.getuid()!=0:raise Denied()
+    if type(with_status) is not bool or type(with_search) is not bool:raise Denied()
+    if type(with_ssh_evidence) is not bool or with_ssh_evidence and (not with_status or with_search or with_ssh or with_ssh_findings):raise Denied()
+    if type(with_ssh) is not bool or with_ssh and not(with_status and with_search):raise Denied()
+    if type(with_ssh_findings) is not bool or with_ssh_findings and not with_ssh:raise Denied()
     if selected:selection(selected)
     if type(bindings) is not list or len(bindings)>2 or any(type(v) is not str or not re.fullmatch('[0-9a-f]{64}',v) for v in bindings) or len(set(bindings))!=len(bindings):raise Denied()
     backend=pwd.getpwnam('hids-ingest')
@@ -105,7 +134,10 @@ def prepare(selected,bindings):
     stop()
     leaf=ensure_leaf(backend.pw_gid,{k:old[k] for k in ('tls_generation','certificate_sha256')} if old else None)
     cfg=dict(version=1,mode='frozen-dashboard',port=18765,process=None,history=None,**leaf);paths=[]
-    for family,path,field,values in [('process',Path('/var/lib/hids/process/store.sqlite'),'selected',selected),('history',Path('/var/lib/hids/m4/store/handoff.sqlite'),'bindings',bindings)]:
+    ssh_selected=recent('ssh') if with_ssh else []
+    if with_ssh:cfg['ssh']=None
+    if with_ssh_findings:cfg['ssh_findings']=None
+    for family,path,field,values in [('ssh_findings',Path('/var/lib/hids/ssh-findings/store.sqlite'),'selected',ssh_selected if with_ssh_findings else []),('ssh',Path('/var/lib/hids/ssh/store.sqlite'),'selected',ssh_selected),('process',Path('/var/lib/hids/process/store.sqlite'),'selected',selected),('history',Path('/var/lib/hids/m4/store/handoff.sqlite'),'bindings',bindings)]:
         if not values:continue
         # Missing/unsafe data does not prevent a working family or authorization.
         try:
@@ -123,6 +155,38 @@ def prepare(selected,bindings):
             with selectors.DefaultSelector() as poll:
                 poll.register(prep.stdout,selectors.EVENT_READ)
                 if not poll.select(3) or prep.stdout.readline()!='prepared\n':raise Denied()
+        if with_ssh_evidence:
+            # Complete slow lifecycle setup before starting the sample clock.
+            # The backend is stopped; its optional file is bound only at start.
+            from api.ssh_capture_evidence import configure_mount
+            configure_mount(True)
+        if with_status:
+            # A fresh mode/nonce is chosen only by this explicit root invocation.
+            # Failure leaves history usable and cannot reuse an earlier sample.
+            cfg.update(version=2,status_sample=str(uuid.uuid4()))
+            if with_ssh_evidence:cfg['evidence_sample']=str(uuid.uuid4())
+            script='import sys;sys.path.insert(0,"/opt/hids-dashboard/code");from api.source_status import capture;capture(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None)'
+            if with_ssh_evidence:
+                child=None
+                try:
+                    child=subprocess.Popen(['/usr/bin/python3','-I','-B','-c',script,cfg['status_sample'],cfg['evidence_sample']],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+                    child.wait(timeout=5)
+                except BaseException as exc:
+                    if child is not None:
+                        if child.poll() is None:
+                            try:os.killpg(child.pid,signal.SIGKILL)
+                            except ProcessLookupError:pass
+                        child.wait(timeout=3)
+                    if not isinstance(exc,(OSError,subprocess.SubprocessError)):raise
+            else:
+                try:subprocess.run(['/usr/bin/python3','-I','-B','-c',script,cfg['status_sample']],check=True,capture_output=True,timeout=5)
+                except (OSError,subprocess.SubprocessError):pass
+        if with_search:cfg['version']+=2
+        if with_ssh:cfg['version']=5
+        if with_ssh_findings:
+            cfg['version']=6
+            if cfg['ssh'] is None:cfg['ssh_findings']=None
+        if with_ssh_evidence:cfg['version']=7
         publish(cfg,backend.pw_gid)
         for prior in TLS.iterdir():
             if prior.name==leaf['tls_generation']:continue
@@ -130,18 +194,7 @@ def prepare(selected,bindings):
             if not re.fullmatch('[0-9a-f-]{36}',prior.name) or prior.resolve()!=prior or info.st_uid!=0 or not stat.S_ISDIR(info.st_mode) or info.st_mode&0o022:raise Denied()
             prior.chmod(0o700)
         system('start',*UNITS[1:],UNITS[0])
-        cert=TLS/leaf['tls_generation']/'leaf.pem';ctx=ssl.create_default_context(cafile=str(cert))
-        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ctx))
-        deadline=time.monotonic()+5
-        while time.monotonic()<deadline:
-            try:
-                if system('show',UNITS[0],'-p','ActiveState','--value')!='active':raise Denied()
-                with opener.open('https://127.0.0.1:18765/',timeout=.5) as result:
-                    if result.status!=200:raise Denied()
-                return cert
-            except Denied:raise
-            except OSError:time.sleep(.1)
-        raise Denied()
+        return wait_ready(TLS/leaf['tls_generation']/'leaf.pem')
     except BaseException:stop();raise
     finally:
         if prep:finish_preparation(prep)
@@ -192,9 +245,9 @@ def browser(user,binary,certutil,cert,*,temporary_userns=False,headless_check=Fa
 
 def recent(family):
     # Explicit root CLI metadata selection only. No HTTP-supplied path or SQL.
-    if family not in ('process','history') or os.getuid()!=0:raise Denied()
+    if family not in ('process','history','ssh') or os.getuid()!=0:raise Denied()
     backend=pwd.getpwnam('hids-ingest')
-    path='/var/lib/hids/process/store.sqlite' if family=='process' else '/var/lib/hids/m4/store/handoff.sqlite'
+    path='/var/lib/hids/process/store.sqlite' if family=='process' else '/var/lib/hids/ssh/store.sqlite' if family=='ssh' else '/var/lib/hids/m4/store/handoff.sqlite'
     try:
         location=Path(path);info=location.lstat();parent=location.parent.lstat()
         if location.resolve()!=location or not stat.S_ISREG(info.st_mode) or info.st_uid!=backend.pw_uid or info.st_nlink!=1 or stat.S_IMODE(info.st_mode)!=0o600 or parent.st_uid!=backend.pw_uid or stat.S_IMODE(parent.st_mode)!=0o700:return []
@@ -206,6 +259,9 @@ try:
  if sys.argv[2]=="process":
   values=db.execute("SELECT typeof(source_id),length(CAST(source_id AS BLOB)),substr(source_id,1,37),typeof(activation_id),length(CAST(activation_id AS BLOB)),substr(activation_id,1,37) FROM process_events GROUP BY source_id,activation_id ORDER BY max(ordinal) DESC LIMIT 2").fetchall()
   assert all(a==d=="text" and b==e==36 for a,b,c,d,e,f in values);out=[dict(source_id=c,activation_id=f) for a,b,c,d,e,f in values]
+ elif sys.argv[2]=="ssh":
+  values=db.execute("SELECT typeof(source),length(CAST(source AS BLOB)),substr(source,1,37),typeof(activation),length(CAST(activation AS BLOB)),substr(activation,1,37) FROM activations ORDER BY authorized_at DESC,activation DESC LIMIT 2").fetchall()
+  assert all(a==d=="text" and b==e==36 for a,b,c,d,e,f in values);out=[dict(source_id=c,activation_id=f) for a,b,c,d,e,f in values]
  else:
   values=db.execute("SELECT typeof(binding_key),length(CAST(binding_key AS BLOB)),substr(binding_key,1,65) FROM m4h_bindings ORDER BY binding_key LIMIT 3").fetchall();assert len(values)<=2 and all(a=="text" and b==64 for a,b,c in values);out=[c for a,b,c in values]
  print(json.dumps(out),flush=True)
@@ -216,7 +272,7 @@ finally:db.close()
         result=subprocess.run(role_command(backend,'/usr/bin/python3','-I','-B','-c',script,path,family),capture_output=True,text=True,timeout=3,check=True)
         if len(result.stdout)>1024:raise Denied()
         value=json.loads(result.stdout)
-        if family=='process':
+        if family in ('process','ssh'):
             if value:selection(value)
         elif type(value) is not list or len(value)>2 or any(type(v) is not str or not re.fullmatch('[0-9a-f]{64}',v) for v in value):raise Denied()
         return value
@@ -226,7 +282,15 @@ finally:db.close()
 def main():
     p=argparse.ArgumentParser(description='Root-authorized frozen history. Never starts collection.')
     p.add_argument('operation',choices=('prepare','open','stop'));p.add_argument('--process',action='append',default=[],metavar='SOURCE_UUID:ACTIVATION_UUID');p.add_argument('--binding',action='append',default=[]);p.add_argument('--recent-process',action='store_true',help='Explicitly include the two most recent stored process activations');p.add_argument('--retained-audit',action='store_true',help='Explicitly include up to two retained M4 bindings');p.add_argument('--browser',default='/opt/hids-browser/chrome');p.add_argument('--certutil',default='/usr/bin/certutil');p.add_argument('--temporary-browser-userns',action='store_true')
+    p.add_argument('--with-status',action='store_true',help='Explicitly authorize a read-only source-status sample; no source control')
+    p.add_argument('--with-search',action='store_true',help='Explicitly authorize bounded frozen-snapshot search')
+    p.add_argument('--with-ssh',action='store_true',help='Explicitly include bounded retained SSH messages; requires status and search')
+    p.add_argument('--with-ssh-findings',action='store_true',help='Explicitly include manually evaluated SSH findings; requires SSH, status and search')
+    p.add_argument('--with-ssh-evidence',action='store_true',help='Explicitly authorize one SSH capture-evidence sample; requires status and excludes search/SSH history')
     a=p.parse_args()
+    if a.with_ssh_evidence and (not a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings):p.error('--with-ssh-evidence requires --with-status and excludes search/SSH-history flags')
+    if a.with_ssh_findings and not a.with_ssh:p.error('--with-ssh-findings requires --with-ssh')
+    if a.with_ssh and not(a.with_status and a.with_search):p.error('--with-ssh requires --with-status --with-search')
     try:
         if os.getuid()!=os.geteuid() or os.getuid()!=0 or not sys.stdin.isatty() or not sys.stdout.isatty():raise Denied()
         fd=os.open('/run/hids-dashboard-launch.lock',os.O_CREAT|os.O_NOFOLLOW|os.O_RDWR,0o600)
@@ -249,9 +313,9 @@ def main():
             if bindings:raise Denied()
             bindings=recent('history')
         if a.operation=='prepare':
-            prepare(selected,bindings);print('Frozen dashboard prepared. Collection unchanged.');return 0
+            prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence);print('Frozen dashboard prepared. Collection unchanged.');return 0
         try:
-            cert=prepare(selected,bindings)
+            cert=prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence)
             browser(user,a.browser,a.certutil,cert,temporary_userns=a.temporary_browser_userns)
         finally:stop()
         print('Dashboard closed and authorization revoked.');return 0

@@ -15,8 +15,9 @@ SYNTHETIC = {'synthetic': True, 'message': '<img src=x onerror="window.hidsInjec
 
 
 class Boundary:
-    def __init__(self, app, authority, scheme='http', query_paths=()):
+    def __init__(self, app, authority, scheme='http', query_paths=(), query_limits=None):
         self.query_paths=frozenset(query_paths)
+        self.query_limits=dict(query_limits or {})
         if scheme not in ('http','https'):raise ValueError('invalid trusted scheme')
         self.app, self.authority, self.scheme = app, authority, scheme
         self.origin = scheme + '://' + authority
@@ -45,7 +46,7 @@ class Boundary:
                 if k in headers:
                     return await reject()
                 headers[k] = v
-            if (scope.get('scheme') != self.scheme or headers.get(b'host') != self.authority.encode() or (scope.get('query_string') and (scope.get('path') not in self.query_paths or len(scope['query_string'])>519))
+            if (scope.get('scheme') != self.scheme or headers.get(b'host') != self.authority.encode() or (scope.get('query_string') and (scope.get('path') not in self.query_paths or len(scope['query_string'])>self.query_limits.get(scope.get('path'),519)))
                 or any(k in headers for k in (b'forwarded', b'x-forwarded-host', b'x-forwarded-proto', b'x-forwarded-for'))):
                 return await reject()
             origin = headers.get(b'origin')

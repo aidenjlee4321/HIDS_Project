@@ -132,3 +132,66 @@ test('dashboard route allowlist excludes setup writes and arbitrary paths',async
   const s=dashboardSetup();await s.client.authorize('grant');assert.equal(await s.client.fetchProtected(path),undefined);assert.equal(s.client.getSnapshot().status,'Locked');s.client.dispose();
  }
 });
+
+test('inspection scope is explicit and only it can request status',async()=>{
+ const summary={format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'};
+ for(const scope of ['dashboard:read','dashboard:inspect']){
+  let statusCalls=0;
+  const fetcher=(async(path:unknown)=>String(path).endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):String(path)==='/v0/source-status'?(statusCalls++,response({available:false},404)):response(summary)) as typeof fetch;
+  const c=new SessionClient(fetcher,undefined,'dashboard');await c.authorize('grant');
+  assert.equal(c.getSnapshot().statusAccess,scope==='dashboard:inspect');
+  const result=await c.fetchProtected('/v0/source-status');assert.equal(statusCalls,scope==='dashboard:inspect'?1:0);
+  if(scope==='dashboard:inspect'){assert.equal(c.getSnapshot().status,'Authorized');assert.deepEqual(result?.data,{available:false});}
+  c.dispose();assert.equal(c.getSnapshot().statusAccess,false);
+ }
+});
+
+test('fresh search scopes gate exact search paths and distinguish query errors from denial',async()=>{
+ for(const scope of ['dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search']){
+  const calls:string[]=[];let status=200;
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);if(p.endsWith('/redeem'))return response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800});if(p==='/v0/dashboard')return response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'});return response({},status);}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');const enabled=scope.includes('search');assert.equal(client.getSnapshot().searchAccess,enabled);assert.equal(client.getSnapshot().statusAccess,scope==='dashboard:inspect'||scope==='dashboard:inspect-search');
+  const before=calls.length;await client.search('process','pid=41');assert.equal(calls.length,before+(enabled?1:0));
+  if(enabled){status=400;assert.deepEqual((await client.search('process','pid=0'))?.data,{invalid:true});assert.equal(client.getSnapshot().status,'Authorized');status=404;assert.deepEqual((await client.search('process',''))?.data,{available:false});assert.equal(client.getSnapshot().status,'Authorized');status=403;await client.search('process','');assert.equal(client.getSnapshot().status,'Locked');}
+  client.dispose();
+ }
+});
+test('late search after logout cannot publish and legacy fetch cannot bypass search operation',async()=>{
+ const d=deferred();let hold=false;
+ const transport=(async(path:unknown)=>String(path).endsWith('/redeem')?response({token:'A'.repeat(43),scope:'dashboard:search',idle_seconds:300,absolute_seconds:1800}):String(path)==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):hold?await d.promise:response({})) as typeof fetch;
+ const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');hold=true;const pending=client.search('process','');hold=false;await client.logout();d.resolve(response({items:['old']}));assert.equal(await pending,undefined);assert.equal(client.getSnapshot().status,'Locked');
+ await client.authorize('new');assert.equal(await client.fetchProtected('/v0/search/process'),undefined);assert.equal(client.getSnapshot().status,'Locked');client.dispose();
+});
+
+test('only fresh SSH scope can request SSH paths and it retains approved search/status',async()=>{
+ for(const scope of ['dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh']){
+  const calls:string[]=[];
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);return p.endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):p==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):response({});}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');assert.equal(client.getSnapshot().sshAccess,scope==='dashboard:ssh');const before=calls.length;
+  await client.fetchProtected('/v0/ssh/events');assert.equal(calls.length,before+(scope==='dashboard:ssh'?1:0));
+  if(scope==='dashboard:ssh'){assert.equal(client.getSnapshot().statusAccess,true);assert.equal(client.getSnapshot().searchAccess,true);await client.fetchProtected('/v0/ssh/events/'+'a'.repeat(64));assert.equal(client.getSnapshot().status,'Authorized');await client.logout();assert.equal(client.getSnapshot().sshAccess,false);}
+  client.dispose();
+ }
+});
+test('SSH findings require a separately issued scope and clear on logout',async()=>{
+ for(const scope of ['dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings']){
+  const calls:string[]=[];
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);return p.endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):p==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):response({});}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');const enabled=scope==='dashboard:ssh-findings';assert.equal(client.getSnapshot().sshFindingsAccess,enabled);const before=calls.length;
+  await client.fetchProtected('/v0/ssh/findings');assert.equal(calls.length,before+(enabled?1:0));
+  if(enabled){assert.equal(client.getSnapshot().sshAccess,true);assert.equal(client.getSnapshot().searchAccess,true);assert.equal(client.getSnapshot().statusAccess,true);await client.fetchProtected('/v0/ssh/findings/'+'a'.repeat(64));await client.fetchProtected('/v0/ssh/events/'+'b'.repeat(64));assert.equal(client.getSnapshot().status,'Authorized');await client.logout();assert.equal(client.getSnapshot().sshFindingsAccess,false);}
+  client.dispose();
+ }
+});
+
+
+test('SSH evidence has a fresh distinct scope and grants no SSH payload/search access',async()=>{
+ for(const scope of ['dashboard:read','dashboard:inspect','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence']){
+  const calls:string[]=[];
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);return p.endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):p==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):response({});}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');const active=scope==='dashboard:ssh-evidence';assert.equal(client.getSnapshot().evidenceAccess,active);
+  if(active){assert.equal(client.getSnapshot().sshAccess,false);assert.equal(client.getSnapshot().sshFindingsAccess,false);assert.equal(client.getSnapshot().searchAccess,false);assert.equal(client.getSnapshot().statusAccess,true);}
+  const previous=calls.length;await client.fetchProtected('/v0/ssh-capture-evidence');assert.equal(calls.length,previous+(active?1:0));
+  await client.logout();assert.equal(client.getSnapshot().evidenceAccess,false);client.dispose();
+ }
+});

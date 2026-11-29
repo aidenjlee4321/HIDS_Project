@@ -2,7 +2,8 @@
 
 **Status:** Accepted v0.1 scope; v0.2 planned direction, not a delivery commitment  
 **Documented:** November 6, 2026  
-**Last updated:** November 7, 2026  
+**Last updated:** November 17, 2026 (implementation/evidence summary only; accepted scope unchanged)
+
 **Decision:** [ADR-007](decisions/007-initial-release-scope.md)  
 **Initial platform:** Ubuntu 26.04 LTS, one machine
 
@@ -10,10 +11,16 @@
 
 Deliver a usable local HIDS by completing a small collection-to-dashboard pipeline
 before building complex analysis. Prior architecture and research provide the
-foundation; they do not establish implemented product coverage. The repository now has scoped M1/M2 evidence, an implemented M3 plugin pipeline
-with accepted bounded integration closeout, and a tested synthetic M4 rule/alert/
-read-only-handoff path. The approved bounded M4 real import also passed; ongoing monitoring, supported security rules, complete product
-orchestration, dashboard and distribution remain unfinished. See
+foundation; they do not establish implemented product coverage. The repository now
+has scoped M1/M2 evidence, bounded M3 integration, M4 single-event findings,
+explicit process and approved SSH collection, protected frozen-history/status/
+search views, guided source controls and an installed Ubuntu arm64 development
+package. An exact default-off informational SSH watchpoint is implemented with
+manual future-interval evaluation; its source wording is not an attack/password
+verdict. These delivered slices supersede earlier statements that no dashboard
+or installable build exists. They do not establish complete v0.1: process context,
+current delivery/gap telemetry, representative coverage, broader human/assistive-
+technology acceptance and whole-product release prerequisites remain open. See
 [current state](current-state.md) for exact implementation/evidence boundaries.
 
 This document defines release boundaries and acceptance criteria. It does not

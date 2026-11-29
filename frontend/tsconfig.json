@@ -14,12 +14,14 @@
     "skipLibCheck": true,
     "types": [
       "vite/client"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "src/pilot.tsx",
     "src/history.tsx",
     "src/setup.tsx",
-    "src/dashboard.tsx"
+    "src/dashboard.tsx",
+    "src/source_status_panel.tsx"
   ]
 }

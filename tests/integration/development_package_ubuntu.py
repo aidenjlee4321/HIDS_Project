@@ -85,6 +85,21 @@ def inside(work,artifact,upgrade=None):
     for name in ('opt','home','root','run','tmp','sys','etc/hids','var/lib/hids','etc/systemd/system','usr/lib/hids'):
         target=root/name;target.mkdir(parents=True,exist_ok=True)
         command('mount','-t','tmpfs','-o','mode=755,nosuid,nodev','tmpfs',target)
+    # The host may now have this development package installed. /opt and HIDS
+    # state above are intentionally fresh, so retain the OS dependency inventory
+    # but remove only this package's inherited metadata in the overlay copy.
+    # Otherwise dpkg invokes the inherited prerm against the hidden host /opt.
+    status=root/'var/lib/dpkg/status'
+    paragraphs=status.read_text().split('\n\n')
+    status.write_text('\n\n'.join(p for p in paragraphs if not p.startswith('Package: hids-development\n')))
+    for path in (root/'var/lib/dpkg/info').glob('hids-development.*'):
+        assert path.is_file() and not path.is_symlink();path.unlink()
+    # Simulate an actually fresh source installation even after this VM has
+    # installed SSH support. Whiteouts affect this private overlay only; the
+    # host package files and service definitions are never removed.
+    for name in ('hids-ssh-runtime.service','hids-ssh-backend.service','hids-ssh-backend.socket','hids-journal.service','hids-ssh-evaluate.service'):
+        target=root/'usr/lib/systemd/system'/name
+        if target.exists() or target.is_symlink():target.unlink()
     # Fresh identity definitions preserve OS system accounts, strip all HIDS
     # roles and lock every password. No host password hash enters this test root.
     for name in ('passwd','group'):
@@ -115,6 +130,11 @@ def inside(work,artifact,upgrade=None):
         sys.path.insert(0,'/opt/hids-dashboard/code')
         from api.development_install import preflight
         preflight()
+        # New ordinary-user entry must remain an ordinary executable plus a
+        # terminal desktop file, never a setuid helper, policy grant or autostart.
+        menu=Path('/usr/bin/hids-menu');desktop=Path('/usr/share/applications/hids.desktop')
+        if menu.exists():
+            checks['ordinary_terminal_menu_packaged']=menu.stat().st_uid==0 and menu.stat().st_mode&0o7777==0o755 and desktop.stat().st_uid==0 and desktop.stat().st_mode&0o777==0o644 and 'Exec=/usr/bin/hids-menu\n' in desktop.read_text() and 'Terminal=true\n' in desktop.read_text() and not Path('/etc/xdg/autostart/hids.desktop').exists()
         from api.dashboard_tls import ensure_leaf
         from api.dashboard_launch import publish
         from api.dashboard_cli import request

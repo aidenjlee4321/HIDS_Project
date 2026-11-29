@@ -2,31 +2,26 @@
 ## Architecture
 
 **Document version:** 0.4.0
-**Status:** Initial design baseline  
-**Last updated:** November 11, 2026 (implementation-status reconciliation)\
+**Status:** Architecture direction with implemented-scope clarification
+**Last updated:** November 23, 2026 (portfolio-scope reconciliation)\
 **Target platform:** Ubuntu 26.04 LTS  
 **Project name:** HIDS (working name; permanent name undecided)
 
 ## Status and interpretation
 
-The repository contains the owner-reported accepted synthetic M1 pipeline,
-separate M2 component/lifecycle and owner-reported runtime evidence, and an
-implemented M3 Audit execution pipeline with scoped Ubuntu acceptance and an
-owner-accepted bounded integration closeout. M4's one-event fixture pilot and
-read-only handoff are implemented/tested with synthetic input and an actual
-backend-identity sandbox. [Current state](current-state.md) links exact scopes.
+The current deliverable is a **portfolio engineering demonstration**, not a completed
+endpoint security product. The installed Ubuntu development build has explicit
+process and optional SSH collection, independent validation/private SQLite stores,
+a protected frozen-history/status/search dashboard, and a manually authorized
+informational SSH watchpoint. The Linux Audit pipeline and retained findings have
+separate scoped lab acceptance. Packaging and a protected dashboard are implemented;
+older statements that they remain wholly unfinished describe historical checkpoints.
 
-The cn_proc production adapter's own live/service-account reliability remains
-unvalidated; M3 evidence does not upgrade that adapter. A bounded 16-event real-data M4 import trial has now passed after owner approval;
-[trial evidence](validation/m4-real-data-trial.md). Unattended M4 monitoring,
-meaningful security-rule coverage, the protected API/dashboard, completed packaging
-and release resource thresholds remain unfinished. The separately approved
-[D-12c stored-history view](validation/m4-history-view-acceptance.md) now passes
-bounded real-data HTTPS/browser acceptance; this does not complete the full
-monitoring dashboard or change the accepted source/engine responsibilities.
-Detailed fields/endpoints/layouts
-below remain proposals outside explicitly approved contracts; accepted stack and
-roadmap choices do not establish working product features.
+Read [current state](current-state.md) for exact installed/candidate versions and
+[the portfolio plan](PORTFOLIO_DEMO.md) for the present milestone. Diagrams, proposed
+fields and future capabilities later in this document are design direction unless
+an accepted contract and executed evidence establish their implementation. No
+continuous-monitoring, comprehensive detection or complete v0.1 claim follows.
 
 Initial-release requirements: consume existing Ubuntu logging and auditing without
 modifying journald configuration, PAM configuration, auditd configuration, or Linux

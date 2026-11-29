@@ -1,0 +1,19 @@
+{
+  "format": "hids.ssh.rule/1",
+  "id": "linux.ssh.invalid-account-message",
+  "revision": "1",
+  "severity": "informational",
+  "default_enabled": false,
+  "source_contract": "m2.journal-ssh/0.1.0",
+  "producer": {
+    "_COMM": "sshd-session",
+    "_EXE": "/usr/lib/openssh/sshd-session"
+  },
+  "predicate": "openssh.invalid-user.ipv4-ascii/1",
+  "required": [
+    "_COMM",
+    "_EXE",
+    "MESSAGE"
+  ],
+  "explanation": "SSH emitted an Invalid user message for this connection. Typos, stale configuration or account-lookup problems may explain it. This does not establish a password check or malicious intent."
+}

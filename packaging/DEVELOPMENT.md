@@ -8,8 +8,9 @@ For the latest artifact and scoped acceptance results, consult
 records are deliberately not included in the installed runtime package.
 
 This build supports Ubuntu 26.04 AArch64 with Python 3.14 and systemd. It provides
-explicit process lifecycle collection → independently validated private SQLite →
-a root-authorized frozen HTTPS dashboard. It is a development checkpoint, not the
+explicit process lifecycle collection and an optional exact local SSH journal
+profile → independently validated separate private SQLite stores → a
+root-authorized frozen HTTPS dashboard. It is a development checkpoint, not the
 complete v0.1 security product or a claim of continuous monitoring reliability.
 
 The package contains application/runtime code, the tested native collector,
@@ -67,6 +68,47 @@ activity timestamp. A thread exit must not be interpreted as whole-process exit.
 There is no supported process security rule in this build. Fresh installation
 therefore provides process Activity, not a new process detector or alert feed.
 
+## Open HIDS without memorizing commands
+
+On a Linux desktop, search the applications menu for **HIDS**. It opens a terminal
+menu under your ordinary account. In an existing terminal, run `hids-menu` instead.
+A desktop session/terminal and the prepared external browser are prerequisites;
+no desktop environment or browser is installed by the application entry.
+
+Choose **1** to open a new saved-activity and source-status snapshot, **2** for a
+readable source check, **3** to request process collection or **4** to request a
+scoped stop. **5** explains fields/limits; **6** archives interrupted choice files
+only after sources stop and explicit ARCHIVE confirmation; **7** guides source choices; **0** closes the menu. Each privileged
+action uses the existing fixed sudo command. HIDS does not store passwords or
+change sudo policy, and does not grant any extra browser permission by opening
+the menu. Source actions retain their separate START/STOP confirmations.
+
+Close the isolated viewer, then choose 1 again to load a new history/status sample.
+This is an explicit root reopening, not a live refresh. Menu/viewer closure does
+not stop independently authorized collection. No action runs on login or reboot.
+
+The readable check separates choices, start requirements and delivery limitations.
+The bounded source-choice history now permits 1,024 immutable revisions; exhausted history,
+unconfirmed ownership and unsatisfied process prerequisites are explained before
+the START prompt. No old choice is recycled or removed. A full choice history
+does not disable scoped Stop. Existing records are never rewritten: revisions
+0–16 retain version 1, while explicit confirmations from revision 17 use version 2.
+Older readers reject extended records; package downgrades remain refused. Pending
+interrupted writes also have a fixed limit, with room checked before confirmation.
+No automatic cleanup, history deletion or source initialization follows upgrade.
+
+If interrupted choice files fill their separate 16-file budget, request a confirmed
+Stop first. Choose **6**, or run `sudo hids-sources archive-pending`. It requires
+stopped managed components and no held ownership, explains the move and requires
+`ARCHIVE`. Only validated interrupted files move to a private root archive under
+`/etc/hids/setup-interrupted`; published choices remain byte-identical. Contents,
+original modes/groups and a manifest are retained. Interrupted archival preserves
+files in the original directory or archive; inspect the private manifest before
+retrying. There are 16 archive slots and no automatic pruning. If archives are full
+or history/modes/ownership are unsafe, stop and arrange a reviewed backup/recovery;
+never delete revisions or bypass validation to start. The operation cannot start
+collection and does not create new selection/activation authority.
+
 ## Open the protected snapshot
 
 ```sh
@@ -80,8 +122,9 @@ Chromium's namespace/seccomp sandbox and is removed after exit. No CA, global
 trust-store/profile edit, certificate-warning bypass or root browser is used.
 The bootstrap travels through a private pipe, not browser command arguments.
 
-Every route requires the new `dashboard:read` scope. Existing tokens retain their
-previous scopes. Bootstrap: one use/60 seconds; sessions: five-minute idle,
+Plain opening requires `dashboard:read`. The separately authorized status mode
+below uses a new `dashboard:inspect` session; existing tokens retain their previous
+scopes. Bootstrap: one use/60 seconds; sessions: five-minute idle,
 30-minute absolute, at most four grants/sessions. Logout/reopening/restart revoke
 old authority. Closing the browser removes only its new transient profile and
 stops the viewer. It does not stop a separately authorized collector.
@@ -95,7 +138,101 @@ or a host crash cannot be assumed to run this cleanup.
 This is a frozen bounded view: latest 128 process events/128 intervals, 20/page,
 explicit capture time/truncation and historical diagnostics. Observation time and
 storage arrival are not activity chronology. Reopen explicitly to capture newer
-records. Current monitoring is not assessed by the frozen dashboard.
+records. The frozen history itself does not assess current monitoring.
+
+### Search the authorized snapshot
+
+Choose **8** in the HIDS menu for a fresh root-authorized history/status snapshot
+with search. Ordinary **1** retains its original paging/status meaning and does not
+grant search. Advanced opening adds `--with-search`; status still separately needs
+`--with-status`. New search scopes do not change older credentials or their rights.
+
+The three search forms inspect the whole loaded authorized family before paging,
+not just the visible 20 rows and not all older disk history. Apply explicit process
+ID/event-type/evaluation/time filters; Clear searches all rows within that same
+snapshot. Time inputs are literal UTC numbers independent of device timezone:
+process observation, Audit import or finding creation, with an inclusive start and
+exclusive end. They are not execution chronology. Finding process/evaluation
+filters refer to its already-loaded triggering Audit event. Matching a PID across
+boots or activations does not establish one process identity.
+
+Applied filters, matching-versus-snapshot counts, capture time and coverage limits
+stay visible. A rejected filter leaves previous results labelled with their actual
+filters. Zero matches is distinct from unavailable and is not a safety verdict.
+Old results cannot overwrite a newer Apply/Clear; logout/expiry clears all search
+state. Search adds no collection, SQLite reads at query time, source control, live
+refresh, export or wider selected history. Newer evidence requires explicit reopen.
+
+### Understand a stored record
+
+Open an event or finding to read its existing stored fields. Finding conditions
+show **Required by rule** separately from **Recorded match value**. An absent match
+value stays Not recorded; opening the view does not rerun a rule. Expand **How to
+interpret this finding** for benign-use possibilities and the single-event limits.
+A match is informational and does not establish intent or malicious behavior.
+
+Audit details distinguish the recorded evaluation state/reason, numeric login/real/
+effective identities and collector-profile availability. Unknown causes stay
+unknown; older unevaluated records are not retroactively evaluated. Process details
+explain absent parents where the notification actually omits them. Expand
+**Historical capture evidence for this interval** for stored flags; those flags
+are not current health or a count of missing events. Original records remain
+available in the collapsed technical section.
+
+### Navigate saved activity
+
+The dashboard has section links, a keyboard skip link, visible focus and separate
+Previous/Next controls for process activity, Audit history and findings. Each
+control loads only the next authorized page of the same frozen snapshot; it does
+not search older retained data or refresh collection. Lists show page and row
+positions. A failed next page leaves the current page readable. Reopening starts
+with a new authorized snapshot. Record details retain their Back to activity link.
+
+Use browser text enlargement as needed; sections and controls wrap at narrow
+widths. The source guide explains the existing terminal actions and refresh limits.
+Close the isolated browser to return to the terminal menu before requesting a
+source action. There are no browser source controls or automatic source changes.
+
+### Guided source choices in the menu
+
+Choose **7** for guided source requirements, local choices and root confirmation.
+It does not preselect a source. Enter eligible source numbers separated by commas,
+or `none`; blank/`cancel` returns without changing choices. Review the selection,
+then type `START` to save and attempt selected initialization, or `SAVE NONE` to
+save empty choices without initializing anything. Ineligible sources are refused.
+Changing active/failed/unconfirmed owned choices requires a confirmed Stop first.
+
+Human input does not hold the source-operation lock. Before mutation, the existing
+manager rechecks saved revision, source requirements and ownership; a changed state
+refuses instead of silently adapting the choice. Initialization is not proven
+current event delivery. Per-source failures remain visible, without automatic
+retry or rollback of a separately initialized source. Empty choices never delete
+retained history. Opening/menu cancellation/reboot still starts nothing.
+
+### Separate setup review screen
+
+The existing separately root-authorized setup screen uses `setup:draft`, not a
+dashboard token. It distinguishes saved choices, local checkbox edits and root
+confirmation. A late review response for older checkbox choices is discarded.
+Changing boxes hides the reference locally; it does not revoke a copy already
+taken elsewhere. Preparing a replacement or logging out invalidates the old server
+draft; references also expire within 60 seconds. The root CLI independently checks
+requirements before saving or starting. This screen is not part of the HIDS menu's
+normal dashboard opening, and no browser source start/stop action is added.
+
+### Optional read-only source status
+
+Add `--with-status` to the explicit root opening command to request one new
+source-metadata snapshot. The new inspection session can read fixed source
+selection, eligibility and assessed component state, separately from saved history.
+Plain opening never samples status or expands old credentials. No source starts,
+logging changes, event sampling or background root daemon follow this option.
+
+Status becomes stale after 30 seconds and refreshes only through another explicit
+root opening. Page reload and service restart do not make old samples fresh.
+Unavailable status does not prevent saved history access. The first producer
+cannot confirm current event delivery, gaps or capacity, and does not assess the
+separate Audit reader. Unknown is not a failure or a claim of complete coverage.
 
 Frozen-view configuration updates preserve a synced byte-exact prior copy and
 atomically publish the complete new config. An interrupted update leaves the old
@@ -153,3 +290,125 @@ Build/test commands and immutable report hashes belong in the source checkout's
 linked follow-ups.
 No commit, push, deployment to another real host or Mac system change follows
 from building these artifacts.
+
+
+## Optional SSH messages: explicit source and read authority
+
+Use menu **7** to review source requirements and deliberately select **SSH journal
+messages**, then give its separate **START** confirmation. Menu **4** requests a
+confirmed stop of this setup's owned collection. Installation, saved choices,
+dashboard opening and reboot do not start or restart the reader. Existing Ubuntu
+SSH/journal/PAM/Audit configuration is untouched; missing source requirements
+remain blocked instead of adding logging or privileges automatically.
+
+Menu **9** opens a fresh root-authorized snapshot including retained SSH entries,
+existing history, status and search. Its fixed CLI equivalent adds all three flags
+`--with-ssh --with-status --with-search`. Menus **1** and **8**, and every older
+credential, gain no SSH access. SSH list paging covers at most 128 selected entries
+from two activations; the shared view remains bounded at 8 MiB. No request searches
+live journals or opens SQLite. Close and reopen for a newer snapshot.
+
+This first source has a **100 cumulative accepted/rejected record trial limit**,
+4,096 main SQLite pages, 32 activation rows and 256 gap/interruption rows. Storage
+admission reserves room under 64 MiB and a 256 MiB free-space floor. Capacity stops
+this source and retains its history; it is not an unattended retention policy and
+does not automatically prune or raise its limit. The separate private store is
+`/var/lib/hids/ssh/store.sqlite`; previous M2 archives and process/Audit stores are
+not adopted or migrated. Keep those private files out of Git and review packets.
+
+Native collection matches only the two approved `_COMM`/`_EXE` SSH producer pairs.
+It retains bounded message text, selected emitter metadata and source timestamps;
+it does not directly collect command arguments, environment or arbitrary journal
+fields. Message text can contain usernames, addresses, secrets and untrusted input.
+Visible escapes identify controls and directional characters. Emitter UID/PID
+belongs to the logging process; it does not identify the person mentioned in text.
+Journal microseconds describe journal timestamps, not proven authentication
+activity time. Entries are not parsed authentication outcomes or security findings.
+
+The SSH backend sees only its own configuration and store in its private mount
+namespace; other HIDS stores and TLS keys are hidden despite the shared backend
+account. The running nonlogin reader has no capabilities and receives journal/IPC groups
+only for that service. No permanent account membership is added. A compromised
+reader could nevertheless read more journal content than the SSH filter selects;
+the filter minimizes normal output and is not a kernel access boundary. Root's
+one-use authorization, exact peer checks, restart revocation and owned Stop remain
+required. A backend restart cannot inherit collection authority. Cleanup records
+exit evidence before clearing stopped owned failure markers; no process restarts
+or history deletion follow cleanup.
+
+## Optional manual SSH informational watchpoint
+
+This default-off watchpoint reports **SSH reported an invalid account name**. It
+matches only the documented `sshd-session` producer and exact supported IPv4/ASCII
+message shape. It does not prove a password check, malicious activity, account
+nonexistence or a responsible person. Unsupported shapes/producers are **unable**,
+not a clean result; ordinary messages can be **no match**. These are not safety
+verdicts. Source clocks remain distinct from proven activity time.
+
+1. Close the viewer and stop managed collection. Choose **10**, then **1**, and
+   separately confirm **PREPARE**. This excludes every old activation and expires
+   after 30 minutes on this boot. It starts neither collection nor evaluation.
+2. Use **7** and its separate **START** confirmation for a new selected SSH interval.
+   Choose **4** and confirm **STOP** when finished.
+3. Choose **10**, then **2**, and separately confirm **EVALUATE**. The current owned,
+   newly prepared stopped interval alone is frozen and evaluated. A pending failure
+   can be explicitly retried on the same boot with the same frozen selection.
+   Completed authority cannot be reused. Old history is never selected implicitly.
+4. Choose **11** to authorize a fresh snapshot containing SSH findings. Choose a
+   finding, then **Triggering SSH entry** for the exact saved message. Menu **9** and
+   all older credentials keep their original rights. The browser cannot prepare,
+   start, stop or evaluate a source. Closing/reopening is needed for a fresh view.
+
+Evaluation runs as an ordinary, zero-capability, primary-group-only worker with
+read-only SSH input, no journal/socket access and its own writable derived store.
+Nothing runs automatically at installation, boot or source Stop. Existing source
+records, process/Audit data and OS logging policy are preserved.
+
+The separate derived store admits at most 100 evaluations/100 findings, 32 interval
+bindings, one rule revision and 512 main pages, with a 16 MiB DB/WAL/SHM/metadata
+budget and 256 MiB free-space reserve. Capacity/permission/contention failures keep
+existing results and pending work; no automatic deletion or limit increase. The
+source's existing lifetime cap remains 100 records/32 activations. A fresh view
+shows at most 32 linked findings from the same two selected SSH activations, in
+pages of 20. Missing selected source entries are explicitly omitted; conflicting
+source digests make findings unavailable while other saved history remains usable.
+
+No displayed finding does not mean no relevant activity: check manual evaluation
+counts, incomplete intervals, unavailable information, omissions and truncation.
+
+First-use SSH finding storage uses an unpublished `store.sqlite.initializing`
+file and its SQLite sidecars. After a storage interruption, an explicit retry can
+resume a recognized empty initialization; publication happens only after the
+complete empty schema is checkpointed and synced. Unknown staging content, any
+staged result data and orphan public SQLite sidecars are preserved and refused.
+All these files count toward the same 16 MiB budget. Do not delete them or existing
+history to clear an error; keep them for root-authorized diagnosis.
+
+The separately authorized SSH finding view has its own **SSH findings** section
+shortcut. Rows show their position within the displayed snapshot, and screen
+readers can announce the associated manual evaluation time. Page navigation shows
+the displayed range. A delayed page or detail response preserves a newer keyboard
+focus elsewhere; normal opening and Back-to-row navigation still move focus to the
+selected record or original row. These changes add no collection or access rights.
+
+
+### When Ubuntu is already updating packages
+
+A message that another package process holds the dpkg frontend lock means the OS
+package manager is busy. Let that operation finish, then retry installation. Do
+not remove its lock files or interrupt an active package write to install HIDS.
+The fresh-OS lab waits boundedly for the package-manager locks before capturing
+its pre-product policy baseline; that fixture wait does not stop OS updates or
+change the installed product's access or source behavior.
+
+
+### Cold HTTPS startup and historical capture flags
+
+An explicit dashboard opening allows up to 20 seconds for HTTPS readiness and
+returns as soon as the server is ready. A refusal stops the viewer; it does not
+start collection or enlarge data/session limits. The fixed local TLS probe is
+separately bounded and cannot follow redirects.
+
+Confirmed source Stop means the owned processes are closed. It does not erase
+historical incomplete/failure flags or fill a gap when a delivery was interrupted.
+Read interval evidence separately from the current stopped state.

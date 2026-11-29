@@ -10,7 +10,7 @@ import subprocess
 from api.setup_contract import build_view,require,sha
 
 AUDIT_UNITS=('hids-m3.socket','hids-m3.service','hids-m3-health.service','hids-m3-health.timer')
-UNITS=('auditd.service',*AUDIT_UNITS,'hids-ingest.socket','hids-ingest.service','hids-journal.service','hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket')
+UNITS=('auditd.service',*AUDIT_UNITS,'hids-ingest.socket','hids-ingest.service','hids-journal.service','hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-ssh-runtime.service','hids-ssh-backend.service','hids-ssh-backend.socket')
 
 def unit(name):
  require(name in UNITS)
@@ -56,9 +56,42 @@ def process_metadata(units,options):
  eligible=checks['installed_runtime']=='present' and checks['hids_collection']=='inactive' and checks['kernel_option']=='present'
  return dict(preflight='eligible' if eligible else 'blocked',checks=checks),witness
 
-def facts():
+def ssh_metadata(units):
+ checks=dict(installed_runtime='absent',hids_collection='active',runtime_delivery='unknown',existing_hids_service='present' if units['hids-journal.service'].get('LoadState')=='loaded' else 'absent')
+ witness={}
+ try:
+  from engine.ingestion import ssh_control as p
+  p.runtime_directory();cfg=p.configuration()
+  reader=pwd.getpwnam('hids-journal');backend=pwd.getpwnam('hids-ingest')
+  require(reader.pw_uid>0 and reader.pw_uid!=backend.pw_uid and reader.pw_shell=='/usr/sbin/nologin' and sorted(set(os.getgrouplist(reader.pw_name,reader.pw_gid)))==[reader.pw_gid])
+  require(grp.getgrnam('systemd-journal').gr_gid>0 and grp.getgrnam('hids-ipc').gr_gid>0)
+  checks['hids_collection']='inactive' if all(units[u].get('ActiveState')=='inactive' for u in (p.UNIT,*p.PARTS)) else 'active'
+  witness['units']={}
+  for name in (p.UNIT,*p.PARTS):
+   require(units[name].get('LoadState')=='loaded' and not units[name].get('DropInPaths'))
+   witness['units'][name]=hashlib.sha256(trusted_bytes(units[name]['FragmentPath'],16384)).hexdigest()
+  import json
+  manifest=trusted_bytes('/opt/hids-ssh-pipeline/code-manifest.json',32768);files=json.loads(manifest)
+  require(type(files) is dict and 1<=len(files)<=256 and {'engine/ingestion/ssh_control.py','engine/ingestion/ssh_service.py','engine/database/ssh_store.py'}<=set(files))
+  for name,digest in files.items():
+   require(type(name) is str and name.endswith('.py') and '..' not in name.split('/') and not name.startswith('/'))
+   require(hashlib.sha256(trusted_bytes('/opt/hids-ssh-pipeline/code/'+name,1024*1024)).hexdigest()==digest)
+  witness['reader']=hashlib.sha256(trusted_bytes('/opt/hids-ssh-pipeline/journal-reader',32*1024*1024)).hexdigest()
+  for path in ('/usr/sbin/sshd','/usr/lib/openssh/sshd-session'):
+   trusted_bytes(path,32*1024*1024)
+  require(not p.GRANT.exists());witness.update(config=cfg,manifest=hashlib.sha256(manifest).hexdigest(),role=[reader.pw_uid,reader.pw_gid])
+  checks['installed_runtime']='present'
+ except Exception:pass
+ return dict(preflight='eligible' if checks['installed_runtime']=='present' and checks['hids_collection']=='inactive' else 'blocked',checks=checks),witness
+
+def facts(*,unit_values=None):
  require(os.getuid()==0 and os.geteuid()==0)
- units={u:unit(u) for u in UNITS};accounts={};artifacts={};plugins={};valid_plugin=False;safe=True
+ if unit_values is None:units={u:unit(u) for u in UNITS}
+ else:
+  require(type(unit_values) is dict and set(unit_values)==set(UNITS))
+  require(all(type(v) is dict and set(v)=={'LoadState','ActiveState','FragmentPath','DropInPaths'} and all(type(x) is str for x in v.values()) for v in unit_values.values()))
+  units={u:dict(unit_values[u]) for u in UNITS}
+ accounts={};artifacts={};plugins={};valid_plugin=False;safe=True
  for name in ('hids-audit','hids-ingest','hids-journal','hids-process'):
   try:
    p=pwd.getpwnam(name);accounts[name]=[p.pw_uid,p.pw_gid,sorted(os.getgrouplist(name,p.pw_gid))]
@@ -103,5 +136,6 @@ def facts():
  inactive=all(units[u].get('ActiveState')=='inactive' for u in UNITS if u!='auditd.service')
  eligible=safe and access and valid_plugin and inactive and units['auditd.service'].get('ActiveState')=='active' and all(accounts.get(s) and accounts[s][0]>0 for s in ('hids-audit','hids-ingest')) and accounts['hids-audit'][0]!=accounts['hids-ingest'][0]
  process,process_witness=process_metadata(units,options)
+ journal,journal_witness=ssh_metadata(units)
  checks=dict(audit_service='active' if units['auditd.service'].get('ActiveState')=='active' else 'inactive',hids_plugin='present' if valid_plugin else 'absent',trusted_installation='present' if safe else 'unknown',hids_collection='inactive' if inactive else 'active',reader_execute_access='present' if access else 'unknown',runtime_delivery='unknown')
- return dict(audit_exec=dict(preflight='eligible' if eligible else 'blocked',checks=checks),proc_lifecycle=process,journal_auth=dict(preflight='unsupported',checks=dict(controller_adapter='absent',existing_hids_service='present' if units['hids-journal.service'].get('LoadState')=='loaded' else 'absent',intended_account_access='unknown')),witness=dict(units=units,accounts=accounts,artifacts=artifacts,plugins=plugins,kernel=platform.release(),options=options,process=process_witness))
+ return dict(audit_exec=dict(preflight='eligible' if eligible else 'blocked',checks=checks),proc_lifecycle=process,journal_auth=journal,witness=dict(units=units,accounts=accounts,artifacts=artifacts,plugins=plugins,kernel=platform.release(),options=options,process=process_witness,journal=journal_witness))

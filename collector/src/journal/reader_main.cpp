@@ -48,9 +48,9 @@ hids::journal::Json config(const std::string& path){
 }
 hids::journal::Peer policy(){
     auto* me=getpwnam("hids-journal");
-    if(!me||me->pw_uid!=997||me->pw_gid==0||getuid()!=997||geteuid()!=997||getgid()!=me->pw_gid||getegid()!=me->pw_gid)throw std::runtime_error("reader_identity");
-    auto primary=getgid();auto* ingest=getpwnam("hids-ingest");
-    if(!ingest||ingest->pw_uid==0||ingest->pw_uid==997||ingest->pw_gid==0)throw std::runtime_error("ingest_identity");
+    if(!me||me->pw_uid==0||me->pw_gid==0||getuid()!=me->pw_uid||geteuid()!=me->pw_uid||getgid()!=me->pw_gid||getegid()!=me->pw_gid)throw std::runtime_error("reader_identity");
+    const auto reader_uid=me->pw_uid;auto primary=getgid();auto* ingest=getpwnam("hids-ingest");
+    if(!ingest||ingest->pw_uid==0||ingest->pw_uid==reader_uid||ingest->pw_gid==0)throw std::runtime_error("ingest_identity");
     const auto uid=ingest->pw_uid,gid=ingest->pw_gid;
     auto* ipc=getgrnam("hids-ipc");if(!ipc)throw std::runtime_error("ipc_group");const auto ipc_gid=ipc->gr_gid;
     auto* journal=getgrnam("systemd-journal");if(!journal)throw std::runtime_error("journal_group");const auto journal_gid=journal->gr_gid;
@@ -70,14 +70,15 @@ int main(int argc,char** argv){
     if(argc==2&&std::string_view(argv[1])=="--help"){
         std::cout<<"m2-reader [--config /etc/hids/m2.json]; requires service identity and explicit backend activation\n";return 0;
     }
-    if(argc!=1&&(argc!=3||std::string_view(argv[1])!="--config"))return 64;
+    const bool managed=argc==2&&std::string_view(argv[1])=="--managed";
+    if(!managed&&argc!=1&&(argc!=3||std::string_view(argv[1])!="--config"))return 64;
 #ifdef __linux__
     try{
-        auto peer=policy();auto settings=config(argc==3?argv[2]:"/etc/hids/m2.json");
+        auto peer=policy();auto settings=config(managed?"/run/hids/ssh/source.json":argc==3?argv[2]:"/etc/hids/m2.json");
         std::signal(SIGINT,stop);std::signal(SIGTERM,stop);
         auto producer=hids::pilot::uuid_v4([](void* p,std::size_t n){return getrandom(p,n,GRND_NONBLOCK);});
         hids::journal::LinuxJournalIo journal;
-        hids::journal::UnixChannel channel("/run/hids/ingest/journal.sock",peer,[]{return stopping!=0;});
+        hids::journal::UnixChannel channel(managed?"/run/hids/ssh-ingest/events.sock":"/run/hids/ingest/journal.sock",peer,[]{return stopping!=0;},getuid(),getgid());
         hids::journal::ReaderRuntime runtime(journal,channel,settings["source_id"].get<std::string>(),producer);
         if(!runtime.start())return 0;
         while(!stopping&&runtime.step()){}

@@ -1,0 +1,34 @@
+[Unit]
+Description=HIDS explicitly selected one-shot SSH watchpoint
+[Service]
+Type=oneshot
+User=hids-ingest
+Group=hids-ingest
+SupplementaryGroups=
+ExecStart=/usr/bin/python3 -I -B -c 'import sys; sys.path.insert(0,"/opt/hids-ssh-pipeline/code"); from engine.detection.ssh_worker import main; raise SystemExit(main())'
+Restart=no
+TimeoutStartSec=120
+TimeoutStopSec=8
+KillMode=control-group
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+TemporaryFileSystem=/var/lib/hids:ro /etc/hids:ro /run/hids:ro
+BindReadOnlyPaths=/var/lib/hids/ssh /run/hids/ssh-rule/worker.json
+BindPaths=/var/lib/hids/ssh-findings
+ReadWritePaths=/var/lib/hids/ssh-findings
+MemoryMax=128M
+TasksMax=8
+StandardOutput=null
+StandardError=null

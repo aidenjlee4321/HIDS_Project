@@ -1,0 +1,217 @@
+{
+  "format": "hids.ssh.watchpoint-fixtures/1",
+  "synthetic_only": true,
+  "description": "Constructed approved-grammar boundaries; not captured traffic or representative version/locale coverage.",
+  "cases": [
+    {
+      "name": "typo",
+      "message": "Invalid user fixture-typo from 192.0.2.10 port 12345",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "stale-config",
+      "message": "Invalid user old.service from 198.51.100.7 port 22",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "lookup-unknown",
+      "message": "Invalid user fixture_lookup from 203.0.113.8 port 65535",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "min-boundary",
+      "message": "Invalid user a from 0.0.0.0 port 1",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "max-boundary",
+      "message": "Invalid user xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx from 255.255.255.255 port 65535",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "ascii-account",
+      "message": "Invalid user A_Z-.@09 from 192.0.2.1 port 1000",
+      "producer": "sshd-session",
+      "expected_state": "matched",
+      "expected_reason": "exact_invalid_account_message"
+    },
+    {
+      "name": "closed",
+      "message": "Connection closed by invalid user fixture-typo 192.0.2.10 port 12345 [preauth]",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "password-shape",
+      "message": "Failed password for invalid user fixture-user from 192.0.2.10 port 12345 ssh2",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "success-shape",
+      "message": "Accepted publickey for fixture-user from 192.0.2.10 port 12345 ssh2",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "empty",
+      "message": "",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "lowercase",
+      "message": "invalid user fixture-user from 192.0.2.10 port 12345",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "leading-space",
+      "message": " Invalid user fixture-user from 192.0.2.10 port 12345",
+      "producer": "sshd-session",
+      "expected_state": "no_match",
+      "expected_reason": "not_invalid_account_message"
+    },
+    {
+      "name": "trailing-space",
+      "message": "Invalid user a from 192.0.2.1 port 1 ",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "newline",
+      "message": "Invalid user a from 192.0.2.1 port 1\n",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "crlf",
+      "message": "Invalid user a from 192.0.2.1 port 1\r\n",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "suffix",
+      "message": "Invalid user a from 192.0.2.1 port 1 [preauth]",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "ipv6",
+      "message": "Invalid user a from ::1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "hostname",
+      "message": "Invalid user a from fixture.invalid port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "ip-padding",
+      "message": "Invalid user a from 192.000.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "ip-overflow",
+      "message": "Invalid user a from 256.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "zero-port",
+      "message": "Invalid user a from 192.0.2.1 port 0",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "overflow-port",
+      "message": "Invalid user a from 192.0.2.1 port 65536",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "padded-port",
+      "message": "Invalid user a from 192.0.2.1 port 01",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "long-account",
+      "message": "Invalid user aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa from 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "unicode-account",
+      "message": "Invalid user f\u00edxture from 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "bidi",
+      "message": "Invalid user a\u202e from 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "nul",
+      "message": "Invalid user a\u0000 from 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "error",
+      "expected_reason": "invalid_source_entry"
+    },
+    {
+      "name": "tab",
+      "message": "Invalid user a\tfrom 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "html",
+      "message": "Invalid user <script> from 192.0.2.1 port 1",
+      "producer": "sshd-session",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_message_shape"
+    },
+    {
+      "name": "old-producer-unproven",
+      "message": "Invalid user fixture-typo from 192.0.2.10 port 12345",
+      "producer": "sshd",
+      "expected_state": "unable",
+      "expected_reason": "unsupported_rule_producer"
+    }
+  ]
+}

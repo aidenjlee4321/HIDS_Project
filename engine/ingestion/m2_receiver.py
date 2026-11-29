@@ -34,7 +34,7 @@ def service_policy(role):
     """Resolve trusted NSS identities, never infer GID from UID. No grants."""
     reader=pwd.getpwnam('hids-journal');ingest=pwd.getpwnam('hids-ingest')
     ipc=grp.getgrnam('hids-ipc').gr_gid;journal=grp.getgrnam('systemd-journal').gr_gid
-    if reader.pw_uid!=997 or ingest.pw_uid in (0,997) or reader.pw_gid==0 or ingest.pw_gid==0:
+    if reader.pw_uid<=0 or ingest.pw_uid in (0,reader.pw_uid) or reader.pw_gid==0 or ingest.pw_gid==0:
         raise PermissionError('service_identity')
     if grp.getgrnam('hids-journal').gr_gid!=reader.pw_gid or grp.getgrnam('hids-ingest').gr_gid!=ingest.pw_gid:
         raise PermissionError('primary_group_policy')

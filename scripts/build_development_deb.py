@@ -33,7 +33,7 @@ def audit_stage(stage):
         if path.is_symlink():
             require(rel=='opt/hids-dashboard/venv/bin/python3' and os.readlink(path)=='/usr/bin/python3');continue
         if not path.is_file():continue
-        count+=1;require(not (rel.startswith(('opt/hids-dashboard/code/','opt/hids-process-pipeline/code/')) and path.suffix=='.md'))
+        count+=1;require(not (rel.startswith(('opt/hids-dashboard/code/','opt/hids-process-pipeline/code/','opt/hids-ssh-pipeline/code/')) and path.suffix=='.md'))
         data=path.read_bytes()
         require(b'-----BEGIN PRIVATE KEY-----' not in data and b'-----BEGIN RSA PRIVATE KEY-----' not in data)
     return count
@@ -45,7 +45,7 @@ def main():
     require(subprocess.check_output(['dpkg','--print-architecture'],text=True).strip()=='arm64' and re.fullmatch(r'0\.1\.0~dev[0-9.]+',a.version))
     root=Path(__file__).resolve().parents[1];dev.verify(root,a.expected_manifest)
     workflow=json.loads(a.workflow_report.read_text());require(workflow['status']=='passed' and workflow['source_sha256']==a.expected_manifest)
-    require({v['name'] for v in workflow['phases']}=={'process_view','combined_http','history_regression','sessions_regression','setup_regression','installer_regression','source_control_regression','session_https','client','types','build_dashboard','build_history','build_setup'})
+    require({v['name'] for v in workflow['phases']}=={'process_view','combined_http','history_regression','sessions_regression','setup_regression','installer_regression','source_control_regression','source_preservation_regression','ssh_integration','session_https','client','types','build_dashboard','build_history','build_setup'})
     native=json.loads(a.native_report.read_text());require(native['status']=='passed' and native['scope']=='process_pipeline_offline');dev.verify(a.native_source,native['source_sha256'])
     for name in dev.source_files(root):
         if name.startswith('collector/') or name in ('scripts/process_workflow.py','tests/unit/process_pipeline_test.cpp'):
@@ -53,7 +53,7 @@ def main():
     binary=a.native_report.parent/'process-collector';require(binary.is_file() and re.fullmatch('[0-9a-f]{64}',a.expected_native_sha256) and dev.sha(binary)==a.expected_native_sha256)
     output=dev.private_dir(a.output.absolute());work=Path(tempfile.mkdtemp(prefix='deb-build.',dir=output));stage=work/'root';stage.mkdir()
     provenance=dict(package_version=a.version,source_manifest=a.expected_manifest,native_source=native['source_sha256'],binary_sha256=dev.sha(binary),runtime={},frontend_lock_sha256=dev.sha(root/'frontend/package-lock.json'))
-    for install in ('hids-dashboard','hids-process-pipeline'):
+    for install in ('hids-dashboard','hids-process-pipeline','hids-ssh-pipeline'):
         target=stage/'opt'/install;(target/'code').mkdir(parents=True)
         for folder in ('api','engine','shared','rules'):
             for src in (root/folder).rglob('*'):
@@ -62,6 +62,13 @@ def main():
     process=stage/'opt/hids-process-pipeline';copy(binary,process/'process-collector',0o555)
     manifest={str(f.relative_to(process/'code')):dev.sha(f) for f in (process/'code').rglob('*.py')}
     (process/'code-manifest.json').write_text(json.dumps(manifest,sort_keys=True,separators=(',',':')))
+    ssh=stage/'opt/hids-ssh-pipeline'
+    (ssh/'R07_COMPONENT').write_text('hids.ssh.rule/1\n')
+    journal_binary=work/'journal-reader'
+    subprocess.run(['/usr/bin/c++','-std=c++20','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-I',str(root/'collector/include'),'-I',str(root/'collector/third_party'),*[str(root/'collector/src'/name) for name in ('pilot/contract.cpp','pilot/transport.cpp','journal/contract.cpp','journal/transport.cpp','journal_collector.cpp','journal/runtime.cpp','journal/linux_journal_io.cpp','journal/reader_main.cpp')],'-lsystemd','-o',str(journal_binary)],check=True)
+    copy(journal_binary,ssh/'journal-reader',0o555)
+    (ssh/'code-manifest.json').write_text(json.dumps({str(f.relative_to(ssh/'code')):dev.sha(f) for f in (ssh/'code').rglob('*.py')},sort_keys=True,separators=(',',':')))
+    provenance['journal_binary_sha256']=dev.sha(journal_binary)
     assets=a.workflow_report.parent/'frontend-build'
     for name in ('dashboard','setup','history'):shutil.copytree(assets/('dist-'+name),stage/'opt/hids-dashboard'/('assets' if name=='dashboard' else 'assets-'+name))
     site=stage/'opt/hids-dashboard/venv/lib/python3.14/site-packages';site.mkdir(parents=True)
@@ -81,8 +88,10 @@ def main():
             else:require(rel.name=='RECORD')
             copy(src,site/rel);provenance['runtime'][name]['files'][str(rel)]=dev.sha(src)
     venv=site.parents[2];(venv/'bin').mkdir();(venv/'bin/python3').symlink_to('/usr/bin/python3');(venv/'pyvenv.cfg').write_text('home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.14\n')
-    for name in ('hids-dashboard','hids-sources','hids-browser-prepare'):copy(root/'packaging'/name,stage/'usr/bin'/name,0o755)
-    for name in ('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket'):copy(root/'packaging/systemd'/name,stage/'usr/lib/systemd/system'/name)
+    for name in ('hids-dashboard','hids-sources','hids-browser-prepare','hids-menu','hids-ssh-watchpoint'):copy(root/'packaging'/name,stage/'usr/bin'/name,0o755)
+    copy(root/'packaging/hids.desktop',stage/'usr/share/applications/hids.desktop')
+    for name in ('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket','hids-ssh-runtime.service','hids-ssh-backend.socket','hids-ssh-backend.service','hids-journal.service','hids-ssh-evaluate.service'):copy(root/'packaging/systemd'/name,stage/'usr/lib/systemd/system'/name)
+    copy(root/'packaging/systemd/hids-ssh.tmpfiles.conf',stage/'usr/lib/tmpfiles.d/hids-ssh.conf')
     copy(root/'packaging/systemd/hids-process.tmpfiles.conf',stage/'usr/lib/tmpfiles.d/hids-process.conf')
     copy(root/'packaging/browser-inputs.json',stage/'opt/hids-dashboard/BROWSER_INPUTS.json')
     docs=stage/'usr/share/doc/hids-development';docs.mkdir(parents=True)
@@ -93,7 +102,7 @@ def main():
     copy(root/'packaging/DEVELOPMENT.md',docs/'README.md');copy(root/'api/requirements-pilot.txt',docs/'runtime-requirements.txt');copy(root/'frontend/package-lock.json',docs/'frontend-package-lock.json')
     (docs/'BUILD_INPUTS.json').write_text(json.dumps(provenance,sort_keys=True,indent=2))
     debian=stage/'DEBIAN';debian.mkdir()
-    (debian/'control').write_text('Package: hids-development\nVersion: '+a.version+'\nArchitecture: arm64\nMaintainer: HIDS Project\nDepends: python3 (>= 3.14), python3 (<< 3.15), libc6, libstdc++6, libgcc-s1, systemd, passwd, openssl, libnss3-tools\nDescription: Local HIDS process and frozen history development build\n Ubuntu 26.04 arm64 only. Manual root activation; no automatic collection.\n')
+    (debian/'control').write_text('Package: hids-development\nVersion: '+a.version+'\nArchitecture: arm64\nMaintainer: HIDS Project\nDepends: python3 (>= 3.14), python3 (<< 3.15), libc6, libstdc++6, libgcc-s1, systemd, passwd, sudo, openssl, libnss3-tools, libsystemd0\nDescription: Local HIDS process and frozen history development build\n Ubuntu 26.04 arm64 only. Manual root activation; no automatic collection.\n')
     # preinst cannot import not-yet-unpacked files. Ship the exact standalone
     # metadata helper in its own script; no application/database reads occur.
     helper=(root/'api/development_install.py').read_text();(debian/'preinst').write_text('#!/usr/bin/python3 -IB\n'+helper.split("if __name__=='__main__':")[0]+'\ntry:\n if len(sys.argv)>2 and subprocess.run(["/usr/bin/dpkg","--compare-versions",sys.argv[2],"gt","'+a.version+'"]).returncode==0:raise ValueError("downgrade refused")\n preflight()\nexcept Exception:print("HIDS existing installation conflict or downgrade; no changes authorized.",file=sys.stderr);raise SystemExit(1)\n')

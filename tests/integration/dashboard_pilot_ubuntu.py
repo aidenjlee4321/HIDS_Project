@@ -30,9 +30,8 @@ def preserved():
  installed=Path('/var/tmp/hids-m3-workflow/jobs/hids-m3-lab-5571cb8a78dc/run-20261112T010147Z-52bd1c95b1c9/installed.json')
  for row in json.loads(installed.read_text()):
   p=Path(row['target']);assert sha(p)==row['sha256'];files[str(p)]=sha(p)
- source=Path('/root/hids-m3-native-workload.m6s9o0ye/report.json')
- from source_preservation import verify_prefixes
- verify_prefixes(json.loads(source.read_text())['source_before'])
+ from lab_source_baseline import verify_approved_sources
+ verify_approved_sources()
  return {'files':files,'rules':cmd('auditctl','-l'),'units':{u:cmd('systemctl','show',u,'-p','ActiveState','--value') for u in ORIGINAL},'audit':cmd('systemctl','is-active','auditd')}
 
 def own_tree(root):

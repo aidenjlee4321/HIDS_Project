@@ -48,9 +48,10 @@ class StoreTests(unittest.TestCase):
  def test_save_is_immutable_bounded_and_durable(self):
   self.assertEqual(self.store.load(),empty_record());a=self.store.save(['audit_exec'],0);first=(self.p/'selection-0001.json').read_bytes();self.store.save([],1);self.assertEqual(first,(self.p/'selection-0001.json').read_bytes());self.assertEqual(self.store.load()['revision'],2);self.assertEqual((self.p/'selection-0001.json').stat().st_mode&0o777,0o440)
  def test_cap_refuses_without_deleting_prior_choices(self):
-  for n in range(16):self.store.save([],n)
-  with self.assertRaises(Denied):self.store.save([],16)
-  self.assertEqual(len(list(self.p.glob('selection-*.json'))),16)
+  for n in range(1,MAX_REVISIONS+1):
+   p=self.p/f'selection-{n:04d}.json';p.write_text(canonical(dict(version=revision_version(n),revision=n,selected=[],registry_sha256=REGISTRY_HASH)));p.chmod(0o440)
+  with self.assertRaises(Denied):self.store.save([],MAX_REVISIONS)
+  self.assertEqual(len(list(self.p.glob('selection-*.json'))),MAX_REVISIONS)
  def test_stale_or_boolean_revision_refused(self):
   self.store.save([],0)
   for v in (0,True):
@@ -87,6 +88,23 @@ class DraftTests(unittest.TestCase):
  def test_root_review_draft_bound_to_view_and_source_selection(self):
   r=self.stage();value=self.s.review(r);self.assertEqual(value['selected'],['audit_exec']);self.assertNotIn(self.token,canonical(value));self.assertEqual(self.s.review(r,consume=True),value)
   with self.assertRaises(Denied):self.s.review(r)
+ def test_revocation_between_stage_authorization_and_insertion(self):
+  for operation in ('logout','revoke','expiry'):
+   self.setUp()
+   def revoke(value):
+    if operation=='logout':self.s.logout(self.token)
+    elif operation=='revoke':self.s.revoke_all()
+    else:self.now[0]+=300
+    return selected(value)
+   with patch('api.setup_sessions.selected',side_effect=revoke):
+    with self.assertRaises(Denied):self.stage()
+   self.assertEqual(self.s.drafts,{})
+ def test_review_rechecks_session_after_initial_prune(self):
+  reference=self.stage();prune=self.s.prune_drafts
+  def expire():prune();self.now[0]+=300
+  with patch.object(self.s,'prune_drafts',side_effect=expire):
+   with self.assertRaises(Denied):self.s.review(reference,consume=True)
+  self.assertEqual(self.s.drafts,{})
  def test_replacing_draft_revokes_previous_reference(self):
   a=self.stage();b=self.stage()
   with self.assertRaises(Denied):self.s.review(a)
@@ -152,6 +170,14 @@ class FakeAdapter:
 class ManagerTests(unittest.TestCase):
  # Reuses real store fixture but does not inherit its test methods twice.
  def setUp(self):StoreTests.setUp(self);self.owned=MemoryOwnership();self.adapter=FakeAdapter();self.view=fixture();self.manager=_Manager(self.store,self.owned,lambda _:clone(self.view),{'audit_exec':self.adapter});self.draft=dict(assessment_id=self.view['assessment_id'],fingerprint=self.view['fingerprint'],confirmed=self.view['confirmed'],selected=['audit_exec'])
+ def test_failed_initialization_ownership_requires_confirmed_stop(self):
+  self.adapter.result='initialization_failed';self.manager.confirm(self.draft)
+  current=self.store.load();draft=dict(self.draft,confirmed=current,selected=[]);before=self.owned.load()
+  with self.assertRaises(Denied):self.manager.confirm(draft)
+  self.assertEqual(self.owned.load(),before);self.assertEqual(self.store.load(),current)
+  self.assertEqual(self.manager.stop(),{'audit_exec':'stopped'})
+  self.view['confirmed']=current;self.manager.confirm(draft)
+  self.assertEqual(self.store.load()['selected'],[])
  def test_confirmation_then_activation_and_owned_stop(self):
   result=self.manager.confirm(self.draft);self.assertEqual(result['confirmed']['selected'],['audit_exec']);self.assertEqual(self.adapter.calls,['start']);self.assertEqual(self.manager.stop(),{'audit_exec':'stopped'})
  def test_empty_choice_never_calls_adapter(self):

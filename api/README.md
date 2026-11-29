@@ -1,258 +1,434 @@
-# Dashboard APIs: pilot, protected history and source setup
+# First Ubuntu development build
 
-The owner accepted D-12a/D-12b for the separate synthetic-only pilot below.
-D-12c now also accepts the bounded protected history entry described at the end
-of this guide; [implementation/acceptance](../docs/validation/m4-history-view-acceptance.md).
-The pilot entry remains synthetic; neither entry is a production deployment. See the
-[mechanism and threat limits](../docs/implementation/dashboard-session-mechanism-review.md)
-and [executed acceptance](../docs/validation/dashboard-session-pilot.md).
+This guide ships with each development package. Check the installed version with
+`dpkg-query -W hids-development`; exact build version, source/native hashes and
+dependency provenance are in `/usr/share/doc/hids-development/BUILD_INPUTS.json`.
+For the latest artifact and scoped acceptance results, consult
+`docs/current-state.md` and `docs/validation/` in the source checkout. Those lab
+records are deliberately not included in the installed runtime package.
 
-## Synthetic entry
+This build supports Ubuntu 26.04 AArch64 with Python 3.14 and systemd. It provides
+explicit process lifecycle collection and an optional exact local SSH journal
+profile → independently validated separate private SQLite stores → a
+root-authorized frozen HTTPS dashboard. It is a development checkpoint, not the
+complete v0.1 security product or a claim of continuous monitoring reliability.
 
-`pilot_sessions.py` owns volatile one-use grants and read-only sessions;
-`pilot_app.py` exposes a closed FastAPI surface; `pilot_service.py` accepts the
-root-created named HTTP/control listeners under the existing unprivileged
-backend identity. `pilot_cli.py` is the root-only control client. None imports
-M3/M4 storage or collector code. That entry exposes no HIDS records or source controls.
+The package contains application/runtime code, the tested native collector,
+prebuilt frontend and license/input provenance. It contains no VM databases,
+source/installation UUIDs, private keys, passwords, grants or vendor browser binary.
+IDs are generated during installation; local leaf/key material is generated only
+when root explicitly prepares/opens the dashboard. No collection is enabled or
+started by installation or reboot. Existing Ubuntu Audit/journal/PAM policy is not
+changed. Existing history and source choices are never automatically removed.
 
-The React/TypeScript page under `frontend/` shows a fixed hostile-text example
-and logout/access-check controls. A new link in the same tab intentionally reloads
-the document, then consumes the one-use grant and removes its URL fragment.
-Tokens stay in memory; a normal refresh cannot reauthorize. SSE remains later work.
+## Install and prepare the browser on Ubuntu
 
-## Reproducible private VM build
-
-Use Ubuntu, private build directories and existing approved service identities.
-`api/requirements-pilot.txt` pins the minimal 14-package runtime closure;
-`requirements-pilot-test.txt` separately pins the automation/component-test
-closure. `requirements-pilot.in` records the two direct runtime requirements.
-The test packages are not copied into the service runtime. Pinning and the recorded
-publisher checks do not establish that a dependency has no vulnerabilities.
+Use the locally verified artifact named in the acceptance record:
 
 ```sh
-python3 -m venv /your/private/build/runtime-venv
-/your/private/build/runtime-venv/bin/pip install -r api/requirements-pilot.txt
-python3 -m venv /your/private/build/venv
-/your/private/build/venv/bin/pip install -r api/requirements-pilot-test.txt
-/your/private/build/venv/bin/python -B -m unittest discover -s tests/unit -p 'test_dashboard*.py'
+sudo apt install ./hids-development_VERSION_arm64.deb
+sudo hids-browser-prepare --from /path/to/extracted/tested-browser
 ```
 
-Build `frontend/` with the recorded private Node 26.13.1 toolchain, using `npm ci
---ignore-scripts` then `npm run build`. Exact dependency resolution/integrity is in
-`frontend/package-lock.json`. Serve only the built assets through the protected
-FastAPI pilot, never a development server as the product. Do not install Mac or
-global VM tools as a side effect of these commands.
+`apt` supplies the declared Ubuntu certificate-tool prerequisite (`libnss3-tools`)
+and normal OS runtime dependencies. The external browser is the exact previously
+tested `Chrome/158.0.8127.18` input from the pinned Playwright 1.65.1 toolchain.
+Obtain/extract that upstream browser separately under its own terms; it is not
+redistributed in the HIDS artifact. This does not establish compatibility with
+other Chrome/Chromium versions or Ubuntu Snap wrappers.
 
-Source snapshots now include TypeScript, CSS, HTML, dependency inputs/locks and
-the explicit access launcher, while excluding generated `dist`, environments and
-`node_modules`. Verify the source manifest before and after acceptance. The
-harness compares each frontend source file against its build input and records
-asset hashes before copying into root-owned runtime paths.
+The browser preparation command checks all 301 input file hashes against
+`BROWSER_INPUTS.json`, rejects extra/symlink/changed files, verifies library
+availability and creates a root-owned copy at `/opt/hids-browser`. It never
+downloads, executes a root browser, changes trust or replaces an existing browser.
+A matching prior copy can be reused. Missing input or libraries fail closed.
+The exact pinned input can be reused on another supported system; the source
+folder's location is not saved and no VM identity is required.
 
-## Explicit Linux 2 acceptance
+## Select collection explicitly
 
-The integration harness is lab-specific: it expects the existing workflow lock,
-M3/M4 private state and historical artifact/source-prefix baseline reports. It
-refuses before provisioning on a mismatched guest UUID/source manifest, active
-M3 pipeline, existing M4 trial config or an unknown prior pilot installation.
-It must run from an active ordinary-user login using sudo, because Ubuntu's Snap
-Firefox/user bus needs that live session. Running the whole harness as a detached
-root system service does not create that user session. No linger/account setting
-change is needed. Browser automation uses a fresh ordinary-user headless Firefox
-profile in that user's scope, never a root browser or their normal profile.
-
-The build directory must contain separate pinned `runtime-venv`/`venv`, verified
-private geckodriver, and `source/frontend/dist` built from the same verified
-snapshot. Then, from that snapshot in the existing Linux 2 login:
+Run from a local terminal with sudo:
 
 ```sh
-sudo python3 -B tests/integration/dashboard_pilot_ubuntu.py \
-  --build /your/private/build \
-  --expected-manifest VERIFIED_SOURCE_MANIFEST_SHA256 \
-  --expected-vm-uuid 46330e53-4a53-4a94-b9d4-0adefd192ab7
+sudo hids-sources status
+sudo hids-sources start-process
 ```
 
-Do not use this harness as an installer on another host. It creates only its own
-root-owned `/opt/hids-dashboard-pilot` runtime, temporary root config and transient
-systemd unit files. No units are enabled. Root-only socket directory 0700/socket
-0600 remain in force; Python does not manage that pathname. The client checks the
-root-protected path and root/designated-backend server UID; the server requires
-UID 0 for every control connection. Prior pilot asset bundles/reports are retained.
-The harness stops its activation and removes its own temporary config/unit files.
-The tested `/opt` runtime is retained inactive; it is not the production install.
+The second command explains retained fields and asks for `START`. It saves the
+process-only choice and initializes only the eligible process adapter through the
+existing setup manager. The collector and backend remain separate unprivileged,
+zero-capability services; root controls the one-use start grant and activation
+lease. Status is metadata only, not payload sampling or proof of complete delivery.
+After a restart, remembered choices are not permission to resume collection.
 
-The fixed manual socket templates use loopback port 18765, matching the example
-root configuration. Changing the lab port requires the listener template and
-root config to agree. No wildcard bind or fallback port. The root terminal-only
-launcher is `packaging/hids-dashboard-access`, copied into that private runtime;
-its two operations are `mint` and `revoke_all`. It refuses piped output. Never
-copy generated URLs/tokens into tickets, logs, command arguments or Git.
+The process source supplies fork/exec/exit, process/thread IDs, available parent
+IDs, native CPU/sequence/raw monotonic values and observation/receipt metadata.
+It supplies no executable/user/arguments/environment enrichment or reliable wall
+activity timestamp. A thread exit must not be interpreted as whole-process exit.
+There is no supported process security rule in this build. Fresh installation
+therefore provides process Activity, not a new process detector or alert feed.
 
-Broader real-data routes, production origin/browser trust, complete dashboard features,
-unattended enablement, installation packages and release acceptance remain
-separate gates. The 30-minute absolute expiry is exercised with a controlled clock;
-the live harness also waits for actual 60-second grant and 300-second idle expiry.
+## Open HIDS without memorizing commands
 
-## Review fixes and new helper boundaries
+On a Linux desktop, search the applications menu for **HIDS**. It opens a terminal
+menu under your ordinary account. In an existing terminal, run `hids-menu` instead.
+A desktop session/terminal and the prepared external browser are prerequisites;
+no desktop environment or browser is installed by the application entry.
 
-[Security-fix evidence](../docs/validation/dashboard-security-fixes.md) supersedes
-the original UI race/timer behavior. Run controller tests with the private Node
-toolchain: `node --test tests/frontend/test_session_client.ts` from the verified
-snapshot root. `test_history_bounds.py` exercises the separate pre-load value
-limits. `history_bounds.py` opens no file and performs no public API projection;
-the separate history adapter now adds schema, hashes, provenance and authorization.
-`tls_leaf.py` supplies explicit leaf/key validation, not a trust-store installer
-or a trust policy. Synthetic TLS/native checks passed; Firefox leaf-peer
-acceptance failed, while the subsequent
-[Chromium no-CA/HTTPS flow passed](../docs/validation/no-ca-browser-comparison.md).
-The API factory now accepts an explicit trusted http/https scheme and rejects
-physical transport/Origin mismatches; request headers cannot select the scheme.
-The existing operator pilot remains synthetic and defaults to HTTP. The actual
-synthetic HTTPS proof was a bounded test harness. The separately approved
-history service is described below and remains manually activated/stopped.
+Choose **1** to open a new saved-activity and source-status snapshot, **2** for a
+readable source check, **3** to request process collection or **4** to request a
+scoped stop. **5** explains fields/limits; **6** archives interrupted choice files
+only after sources stop and explicit ARCHIVE confirmation; **7** guides source choices; **0** closes the menu. Each privileged
+action uses the existing fixed sudo command. HIDS does not store passwords or
+change sudo policy, and does not grant any extra browser permission by opening
+the menu. Source actions retain their separate START/STOP confirmations.
+
+Close the isolated viewer, then choose 1 again to load a new history/status sample.
+This is an explicit root reopening, not a live refresh. Menu/viewer closure does
+not stop independently authorized collection. No action runs on login or reboot.
+
+The readable check separates choices, start requirements and delivery limitations.
+The bounded source-choice history now permits 1,024 immutable revisions; exhausted history,
+unconfirmed ownership and unsatisfied process prerequisites are explained before
+the START prompt. No old choice is recycled or removed. A full choice history
+does not disable scoped Stop. Existing records are never rewritten: revisions
+0–16 retain version 1, while explicit confirmations from revision 17 use version 2.
+Older readers reject extended records; package downgrades remain refused. Pending
+interrupted writes also have a fixed limit, with room checked before confirmation.
+No automatic cleanup, history deletion or source initialization follows upgrade.
+
+If interrupted choice files fill their separate 16-file budget, request a confirmed
+Stop first. Choose **6**, or run `sudo hids-sources archive-pending`. It requires
+stopped managed components and no held ownership, explains the move and requires
+`ARCHIVE`. Only validated interrupted files move to a private root archive under
+`/etc/hids/setup-interrupted`; published choices remain byte-identical. Contents,
+original modes/groups and a manifest are retained. Interrupted archival preserves
+files in the original directory or archive; inspect the private manifest before
+retrying. There are 16 archive slots and no automatic pruning. If archives are full
+or history/modes/ownership are unsafe, stop and arrange a reviewed backup/recovery;
+never delete revisions or bypass validation to start. The operation cannot start
+collection and does not create new selection/activation authority.
+
+## Open the protected snapshot
+
+```sh
+sudo hids-dashboard open --recent-process --temporary-browser-userns
+```
+
+Root explicitly selects up to two recent stored process activations. An ordinary
+isolated browser opens `https://127.0.0.1:18765`; a fresh HOME/NSS/profile trusts
+only this local server leaf. The temporary exact-browser userns permission keeps
+Chromium's namespace/seccomp sandbox and is removed after exit. No CA, global
+trust-store/profile edit, certificate-warning bypass or root browser is used.
+The bootstrap travels through a private pipe, not browser command arguments.
+
+Plain opening requires `dashboard:read`. The separately authorized status mode
+below uses a new `dashboard:inspect` session; existing tokens retain their previous
+scopes. Bootstrap: one use/60 seconds; sessions: five-minute idle,
+30-minute absolute, at most four grants/sessions. Logout/reopening/restart revoke
+old authority. Closing the browser removes only its new transient profile and
+stops the viewer. It does not stop a separately authorized collector.
+
+Ordinary Ctrl-C/failure cleanup stops the viewer and terminates only that launch's
+browser worker/process group. A temporary policy load failure also triggers
+removal and a kernel-state check. If removal cannot be confirmed, the launcher
+refuses and retains its policy file for administrator inspection. Forced SIGKILL
+or a host crash cannot be assumed to run this cleanup.
+
+This is a frozen bounded view: latest 128 process events/128 intervals, 20/page,
+explicit capture time/truncation and historical diagnostics. Observation time and
+storage arrival are not activity chronology. Reopen explicitly to capture newer
+records. The frozen history itself does not assess current monitoring.
+
+### Search the authorized snapshot
+
+Choose **8** in the HIDS menu for a fresh root-authorized history/status snapshot
+with search. Ordinary **1** retains its original paging/status meaning and does not
+grant search. Advanced opening adds `--with-search`; status still separately needs
+`--with-status`. New search scopes do not change older credentials or their rights.
+
+The three search forms inspect the whole loaded authorized family before paging,
+not just the visible 20 rows and not all older disk history. Apply explicit process
+ID/event-type/evaluation/time filters; Clear searches all rows within that same
+snapshot. Time inputs are literal UTC numbers independent of device timezone:
+process observation, Audit import or finding creation, with an inclusive start and
+exclusive end. They are not execution chronology. Finding process/evaluation
+filters refer to its already-loaded triggering Audit event. Matching a PID across
+boots or activations does not establish one process identity.
+
+Applied filters, matching-versus-snapshot counts, capture time and coverage limits
+stay visible. A rejected filter leaves previous results labelled with their actual
+filters. Zero matches is distinct from unavailable and is not a safety verdict.
+Old results cannot overwrite a newer Apply/Clear; logout/expiry clears all search
+state. Search adds no collection, SQLite reads at query time, source control, live
+refresh, export or wider selected history. Newer evidence requires explicit reopen.
+
+### Understand a stored record
+
+Open an event or finding to read its existing stored fields. Finding conditions
+show **Required by rule** separately from **Recorded match value**. An absent match
+value stays Not recorded; opening the view does not rerun a rule. Expand **How to
+interpret this finding** for benign-use possibilities and the single-event limits.
+A match is informational and does not establish intent or malicious behavior.
+
+Audit details distinguish the recorded evaluation state/reason, numeric login/real/
+effective identities and collector-profile availability. Unknown causes stay
+unknown; older unevaluated records are not retroactively evaluated. Process details
+explain absent parents where the notification actually omits them. Expand
+**Historical capture evidence for this interval** for stored flags; those flags
+are not current health or a count of missing events. Original records remain
+available in the collapsed technical section.
+
+### Navigate saved activity
+
+The dashboard has section links, a keyboard skip link, visible focus and separate
+Previous/Next controls for process activity, Audit history and findings. Each
+control loads only the next authorized page of the same frozen snapshot; it does
+not search older retained data or refresh collection. Lists show page and row
+positions. A failed next page leaves the current page readable. Reopening starts
+with a new authorized snapshot. Record details retain their Back to activity link.
+
+Use browser text enlargement as needed; sections and controls wrap at narrow
+widths. The source guide explains the existing terminal actions and refresh limits.
+Close the isolated browser to return to the terminal menu before requesting a
+source action. There are no browser source controls or automatic source changes.
+
+### Guided source choices in the menu
+
+Choose **7** for guided source requirements, local choices and root confirmation.
+It does not preselect a source. Enter eligible source numbers separated by commas,
+or `none`; blank/`cancel` returns without changing choices. Review the selection,
+then type `START` to save and attempt selected initialization, or `SAVE NONE` to
+save empty choices without initializing anything. Ineligible sources are refused.
+Changing active/failed/unconfirmed owned choices requires a confirmed Stop first.
+
+Human input does not hold the source-operation lock. Before mutation, the existing
+manager rechecks saved revision, source requirements and ownership; a changed state
+refuses instead of silently adapting the choice. Initialization is not proven
+current event delivery. Per-source failures remain visible, without automatic
+retry or rollback of a separately initialized source. Empty choices never delete
+retained history. Opening/menu cancellation/reboot still starts nothing.
+
+### Separate setup review screen
+
+The existing separately root-authorized setup screen uses `setup:draft`, not a
+dashboard token. It distinguishes saved choices, local checkbox edits and root
+confirmation. A late review response for older checkbox choices is discarded.
+Changing boxes hides the reference locally; it does not revoke a copy already
+taken elsewhere. Preparing a replacement or logging out invalidates the old server
+draft; references also expire within 60 seconds. The root CLI independently checks
+requirements before saving or starting. This screen is not part of the HIDS menu's
+normal dashboard opening, and no browser source start/stop action is added.
+
+### Optional read-only source status
+
+Add `--with-status` to the explicit root opening command to request one new
+source-metadata snapshot. The new inspection session can read fixed source
+selection, eligibility and assessed component state, separately from saved history.
+Plain opening never samples status or expands old credentials. No source starts,
+logging changes, event sampling or background root daemon follow this option.
+
+Status becomes stale after 30 seconds and refreshes only through another explicit
+root opening. Page reload and service restart do not make old samples fresh.
+Unavailable status does not prevent saved history access. The first producer
+cannot confirm current event delivery, gaps or capacity, and does not assess the
+separate Audit reader. Unknown is not a failure or a claim of complete coverage.
+
+Frozen-view configuration updates preserve a synced byte-exact prior copy and
+atomically publish the complete new config. An interrupted update leaves the old
+or new selection/certificate binding in place; retry requires explicit root launch.
+
+An existing approved M4 store can be included with `--retained-audit`. This only
+shows the existing bounded Audit history/informational finding projection; it
+creates no M4 history, imports/evaluations, Audit plugin/rules or new detector.
+The old 16 unevaluated events stay unevaluated. A missing/failed family leaves the
+other family and authorization usable. Fresh installations have no M4 history.
+
+Explicit source stop:
+
+```sh
+sudo hids-sources stop
+```
+
+Type `STOP` to stop only setup-owned HIDS activations. `hids-dashboard stop` stops
+only the viewer. No automatic deletion: source retention stops at its bounded
+capacity rather than erasing older evidence. Saved selection history is finite
+and never silently recycled.
+
+Stop also revokes a matching unused start authorization after an interrupted
+start. Active termination requires the recorded runtime to match the live service
+invocation. If Stop reports `stop_unconfirmed`, inspect status before retrying;
+unknown active components are left untouched. A failed or unknown component does
+not become a confirmed stop just because an unused authorization was revoked.
+
+## Upgrade, evidence and limits
+
+Stop the viewer and owned collection before installing a new package. Active or
+unmanaged/conflicting installations are refused. The installer preserves source
+IDs, installation IDs, histories, private keys, saved choices and prior config
+revisions. Downgrades are refused. Removal must not erase data/keys/accounts;
+there is no broad purge helper. Existing manual Linux 2 installations are not
+silently converted by this package.
+
+Collector-hash updates retain a durable byte-exact configuration backup and
+atomically replace the active file, preserving source identity and limits on
+retry. If an older interruption left the active config missing with retained
+history or pending metadata, configuration is refused. Preserve those files for
+explicit administrator recovery; do not erase them or generate a new identity
+to get past the refusal.
+
+The first acceptance uses an independent copy-on-write Ubuntu root with private
+PID/mount/network namespaces, shared read-only Ubuntu base and fresh HIDS state
+and roles. That tests packaged dependencies/metadata/HTTPS/restart/upgrade paths;
+it is not a full newly provisioned VM boot. Exact production systemd restrictions
+and ordinary-browser behavior have separate Linux 2 acceptance. Wider hardware,
+other distributions/architectures, browser builds, source coverage, detections,
+resource release thresholds and unattended/release operation remain open.
+
+Build/test commands and immutable report hashes belong in the source checkout's
+`docs/validation/` records, including `combined-dashboard-acceptance.md` and its
+linked follow-ups.
+No commit, push, deployment to another real host or Mac system change follows
+from building these artifacts.
 
 
-## Approved frozen-history entry
+## Optional SSH messages: explicit source and read authority
 
-`history_view.py` loads only the fixed live-v2 M4 store through a private,
-read-only mapping, validates a finite selection and closes SQLite before HTTP.
-`history_app.py` exposes only the D-12c summary/event/finding list/detail contract.
-`history_service.py` accepts the root-created HTTPS/control listeners and refuses
-writable store mappings; `history_cli.py` reuses root-only peer/socket checks.
-History credentials have `history:read`; the pilot default remains `pilot:read`.
-Neither a request body nor query can choose the scope, database, binding or rule.
-The view never starts collection, evaluates events or changes storage.
+Use menu **7** to review source requirements and deliberately select **SSH journal
+messages**, then give its separate **START** confirmation. Menu **4** requests a
+confirmed stop of this setup's owned collection. Installation, saved choices,
+dashboard opening and reboot do not start or restart the reader. Existing Ubuntu
+SSH/journal/PAM/Audit configuration is untouched; missing source requirements
+remain blocked instead of adding logging or privileges automatically.
 
-The manual templates under `packaging/systemd/hids-dashboard-history*` use fixed
-HTTPS port 18765, root-only control permissions, a read-only store mount with other
-HIDS state hidden, zero-capability backend, MemoryMax=256M/TasksMax=32 and a
-ten-minute runtime ceiling. They are not installed/enabled by default. The fixed
-root config is `/etc/hids/dashboard-history.json`: closed version 1, mode
-`frozen-history`, port 18765, expected device/inode, one/two exact binding keys and
-certificate SHA-256. The lab config is root:backend 0440 and is removed on cleanup.
-TLS paths are fixed under `/etc/hids/dashboard-history-tls/`; seven-day CA=false
-IP-127.0.0.1/server-auth leaf, pinned DER hash and root:backend 0440 key under 0750
-parent. Startup and each grant validate it; no CA, renewal or trust fallback.
+Menu **9** opens a fresh root-authorized snapshot including retained SSH entries,
+existing history, status and search. Its fixed CLI equivalent adds all three flags
+`--with-ssh --with-status --with-search`. Menus **1** and **8**, and every older
+credential, gain no SSH access. SSH list paging covers at most 128 selected entries
+from two activations; the shared view remains bounded at 8 MiB. No request searches
+live journals or opens SQLite. Close and reopen for a newer snapshot.
 
-Reuse the pinned runtime/test dependencies and private VM Node tooling above.
-Run `npm run build:history` in a private frontend build copy; its `dist-history`
-is excluded from source snapshots alongside `dist`/node_modules. Run the existing
-14 client tests and `python -B -m unittest discover -s tests/unit -p 'test_history*.py'` with the private test interpreter. Serve the compiled assets
-through FastAPI; never a public development server.
+This first source has a **100 cumulative accepted/rejected record trial limit**,
+4,096 main SQLite pages, 32 activation rows and 256 gap/interruption rows. Storage
+admission reserves room under 64 MiB and a 256 MiB free-space floor. Capacity stops
+this source and retains its history; it is not an unattended retention policy and
+does not automatically prune or raise its limit. The separate private store is
+`/var/lib/hids/ssh/store.sqlite`; previous M2 archives and process/Audit stores are
+not adopted or migrated. Keep those private files out of Git and review packets.
 
-`tests/integration/history_ubuntu.py` is an explicit Linux 2 lab harness, requiring
-the pinned UUID, original preservation reports, inactive collection and existing
-private browser/NSS/runtime fixtures. It takes `--expected-manifest`, `--assets`,
-`--browser-build` and `--tools`. Omit `--real` for synthetic acceptance first;
-`--real` is only for the owner-approved existing two-binding/19-event trial, after
-those gates. It verifies build inputs and asset hashes, provisions fresh root TLS,
-manual units/config and temporary exact-binary AppArmor permission, then stops and
-removes that activation. It reuses the verified root-owned Chromium image instead
-of duplicating it. It is not a general installer for another host.
+Native collection matches only the two approved `_COMM`/`_EXE` SSH producer pairs.
+It retains bounded message text, selected emitter metadata and source timestamps;
+it does not directly collect command arguments, environment or arbitrary journal
+fields. Message text can contain usernames, addresses, secrets and untrusted input.
+Visible escapes identify controls and directional characters. Emitter UID/PID
+belongs to the logging process; it does not identify the person mentioned in text.
+Journal microseconds describe journal timestamps, not proven authentication
+activity time. Entries are not parsed authentication outcomes or security findings.
 
-The root terminal client may be invoked with isolated Python and the trusted
-`/opt/hids-dashboard-history/code` import path, module `api.history_cli`, operation
-`mint` or `revoke_all`. Main refuses piped output. Grant URLs go only to the
-explicitly authorized browser via a private terminal/channel, never command args,
-Git or routine logs. Browser HOME/NSS, XDG and user-data must all be new/private;
-Chromium profile-only separation is insufficient. The trial browser has certificate
-verification and its own sandbox enabled. The ordinary browser/account remains
-entrusted. Existing/system trust, CA import, Mac settings and normal-browser setup
-are outside this trial.
-
-[Exact final evidence](../docs/validation/m4-history-view-acceptance.md) records
-all synthetic/real/browser and independent preservation checks. Payload-bearing
-reports/screenshots remain private in the VM. All current history units/listeners
-are stopped and the config removed; root-owned runtime/TLS and private evidence
-remain retained. A future activation still requires correct root selection and
-new per-session authorization. Search, live updates/health, production lifecycle,
-first-run source selection and release packaging remain open.
+The running nonlogin reader has no capabilities and receives journal/IPC groups
+only for that service. No permanent account membership is added. A compromised
+reader could nevertheless read more journal content than the SSH filter selects;
+the filter minimizes normal output and is not a kernel access boundary. Root's
+one-use authorization, exact peer checks, restart revocation and owned Stop remain
+required. A backend restart cannot inherit collection authority. Cleanup records
+exit evidence before clearing stopped owned failure markers; no process restarts
+or history deletion follow cleanup.
 
 
-## Accepted first-run setup entry (D-14a)
+## Approved R-06 SSH snapshot integration
 
-The [accepted contract](../docs/implementation/first-run-control-review.md) and
-[executed acceptance](../docs/validation/first-run-acceptance.md) cover a separate
-manual setup entry. `setup_preflight.py` runs only as a trusted root one-shot:
-recognized metadata/configuration and intended-reader executable access, no event
-sampling, source/DB-writer initialization, activation-socket probing or logging repair.
-It never calls the lab's source-prefix preservation helper.
+The [SSH contract](../docs/implementation/ssh-source-integration-review.md) is
+owner-approved. The optional source has its own C++ reader, zero-capability
+`hids-journal` service, `hids-ingest` validator/private M2-compatible store and
+root one-use coordinator. `/etc/hids/ssh.json` retains a separate stable source ID;
+only root authorizes a new activation. Managed native configuration is copied to
+root-owned `/run/hids/ssh/source.json`; no general journal collector or Python
+journal read is introduced. Earlier standalone M2 evidence is historical and its
+stores remain separate.
 
-`setup_contract.py` validates the fixed registry, closed snapshot and preferences.
-`setup_sessions.py` adds one volatile 60-second draft/session (four/process), bound
-to the exact assessment and confirmed revision. `setup_app.py` exposes only
-`GET /v0/setup` and `POST /v0/setup/draft`, plus existing authentication routes.
-Its `setup:draft` bearer cannot read history or control collection. No HTTP
-start/stop/save endpoint. `setup_service.py` is unprivileged, hides original HIDS
-state and uses existing manual HTTPS/root-control boundaries and limits.
+A fixed new dashboard config v5 and exact `dashboard:ssh` scope require explicit
+`--with-ssh --with-status --with-search` at root opening (menu 9). Older config
+versions, scopes and menu actions retain their rights. Only this fresh scope can
+read `/v0/ssh`, `/v0/ssh/events` and `/v0/ssh/events/{64hexkey}`. Lists accept only
+cursor paging; old process/Audit/finding search remains available independently.
+SSH message filtering and authentication-outcome rules are not provided.
 
-`setup_cli.py` provides terminal-only `mint`, `revoke_all`, `review`, `confirm/start`
-and `stop`. Invoke it through isolated Python with the trusted root-owned
-`/opt/hids-dashboard-setup/code` import path. Draft references are entered at a
-private prompt, never arguments or logs. Confirmation independently checks current
-facts/revision, persists complete choices and only then invokes eligible fixed
-adapters. There is no arbitrary unit/path/command or privilege escalation from a
-browser bearer. `setup_manager.py` records exact owned Audit activation scope under
-root-only `/run/hids-setup` and refuses unowned/uncertain takeover or edits.
+The loader independently validates immutable M2 identities, selected activations,
+canonical values, envelope fields and storage times. Temporary raw rows may use
+8 MiB because both canonical and envelope text are present; validated SSH data is
+capped at 4 MiB and all frozen families at 8 MiB. Failure or excess SSH data removes
+only the SSH family. Database handles close before serving; pages are at most
+20 rows/64 KiB and complete details at most 32 KiB. Opaque URL keys never expose
+message text or raw journal cursors. Native journal clocks remain lossless
+microsecond strings with explicit time roles.
 
-`setup_store.py` keeps immutable `selection-NNNN.json` files under `/etc/hids/setup`:
-root:backend directory 0750, records 0440, max 16 revisions/4 KiB each, no automatic
-deletion. Pending crash temporaries do not authorize collection. Preferences do not
-automatically resume sources; source-runtime restart needs a fresh root action.
-Viewer restart/logout expires browser grants/drafts, not an independently confirmed
-source. cn_proc/journal controls stay disabled pending their own live/identity gates.
+[Acceptance evidence](../docs/validation/ssh-source-acceptance.md) distinguishes
+synthetic, isolated-package, actual-source and real-browser checks. Existing M2
+schema/protocol and old registry hashes remain accepted; new source eligibility
+requires the trusted managed installation, with no source sampling during setup.
 
-Build with `npm run build:setup` in a private VM frontend copy. `dist-setup` is
-excluded from snapshots. Reuse existing pinned runtime/test closures; run
-`python -B -m unittest discover -s tests/unit -p 'test_setup*.py'`, the scoped
-rotation-guard tests and all 19 client tests. The settled checkpoint additionally
-runs history/auth/M3/M4/workflow regressions. No new runtime framework is introduced.
+## Optional manual SSH informational watchpoint
 
-`tests/integration/setup_ubuntu.py` is Linux-2-specific, not an installer for another
-host. It requires verified manifest/build inputs, original private preservation
-reports/lock, inactive collection and the existing isolated browser/NSS fixtures.
-Arguments: `--expected-manifest`, `--assets` (private frontend `dist-setup`),
-`--browser-build`, `--tools`; omit `--real` for synthetic gates first. Synthetic
-acceptance includes the actual M3 control service against private storage with
-unit/native-presence stubs, actual UID checks, crash/VFS faults, HTTPS browser/root
-PTY confirmation and real draft expiry. `--real` is deliberately restricted to the
-approved empty/blocked-source trial; it must not configure OS logging or make a
-blocked source eligible. Record unavailable gates honestly.
+This default-off watchpoint reports **SSH reported an invalid account name**. It
+matches only the documented `sshd-session` producer and exact supported IPv4/ASCII
+message shape. It does not prove a password check, malicious activity, account
+nonexistence or a responsible person. Unsupported shapes/producers are **unable**,
+not a clean result; ordinary messages can be **no match**. These are not safety
+verdicts. Source clocks remain distinct from proven activity time.
 
-Actual empty preferences remain at revision 2 with no active source. The setup
-viewer/units/listener are stopped and temporary activation removed. Root-owned
-runtime/snapshot, preferences and private evidence remain. The existing history
-entry remains separate and unchanged; no CA, normal-profile trust or default
-service enablement follows. Current implementation is a bounded setup slice;
-usable source deployment, live health, hot edits and packaging remain later work.
+1. Close the viewer and stop managed collection. Choose **10**, then **1**, and
+   separately confirm **PREPARE**. This excludes every old activation and expires
+   after 30 minutes on this boot. It starts neither collection nor evaluation.
+2. Use **7** and its separate **START** confirmation for a new selected SSH interval.
+   Choose **4** and confirm **STOP** when finished.
+3. Choose **10**, then **2**, and separately confirm **EVALUATE**. The current owned,
+   newly prepared stopped interval alone is frozen and evaluated. A pending failure
+   can be explicitly retried on the same boot with the same frozen selection.
+   Completed authority cannot be reused. Old history is never selected implicitly.
+4. Choose **11** to authorize a fresh snapshot containing SSH findings. Choose a
+   finding, then **Triggering SSH entry** for the exact saved message. Menu **9** and
+   all older credentials keep their original rights. The browser cannot prepare,
+   start, stop or evaluate a source. Closing/reopening is needed for a fresh view.
 
-## Process source integration boundary
+Evaluation runs as an ordinary, zero-capability, primary-group-only worker with
+read-only SSH input, no journal/socket access and its own writable derived store.
+Nothing runs automatically at installation, boot or source Stop. Existing source
+records, process/Audit data and OS logging policy are preserved.
 
-The approved process pipeline has an actual installed owned-child acceptance
-record, root-confirmed activation and separate zero-capability services.
-[Evidence](../docs/validation/process-pipeline-acceptance.md). The setup metadata
-registry recognizes the implemented adapter only when its installed code, units,
-identities and inactive state verify. Previous immutable selection catalog hashes
-remain readable; no previous choice starts collection automatically.
+The separate derived store admits at most 100 evaluations/100 findings, 32 interval
+bindings, one rule revision and 512 main pages, with a 16 MiB DB/WAL/SHM/metadata
+budget and 256 MiB free-space reserve. Capacity/permission/contention failures keep
+existing results and pending work; no automatic deletion or limit increase. The
+source's existing lifetime cap remains 100 records/32 activations. A fresh view
+shows at most 32 linked findings from the same two selected SSH activations, in
+pages of 20. Missing selected source entries are explicitly omitted; conflicting
+source digests make findings unavailable while other saved history remains usable.
 
-There is currently **no process event HTTP route**. Existing history:read is
-limited to its accepted M4 projection; it must not silently acquire process data.
-Use `scripts/process_workflow.py` from a verified source snapshot with the existing
-Ubuntu test venv for this source's offline scope. It opens no native subscription.
+No displayed finding does not mean no relevant activity: check manual evaluation
+counts, incomplete intervals, unavailable information, omissions and truncation.
 
+First-use SSH finding storage uses an unpublished `store.sqlite.initializing`
+file and its SQLite sidecars. After a storage interruption, an explicit retry can
+resume a recognized empty initialization; publication happens only after the
+complete empty schema is checkpointed and synced. Unknown staging content, any
+staged result data and orphan public SQLite sidecars are preserved and refused.
+All these files count toward the same 16 MiB budget. Do not delete them or existing
+history to clear an error; keep them for root-authorized diagnosis.
 
-## First installable development workflow
+## Focused SSH watchpoint verification
 
-P-01–P-04 now has bounded acceptance evidence and a local Ubuntu arm64 artifact.
-Start with [the operator guide](../packaging/DEVELOPMENT.md) and
-[immutable source/report details](../docs/validation/combined-dashboard-acceptance.md).
-`combined_dashboard_workflow.py` is the named source-verified synthetic scope.
-It includes the ordinary-user `session_https` phase: private test-only TLS,
-synthetic sessions and empty frozen views, with no store/config reads or global
-trust changes. See [transport evidence](../docs/validation/dashboard-session-transport.md).
-`build_development_deb.py` requires its passed report, explicit native SHA/source/
-report, pinned runtime site-packages and frontend inputs. Both run as an ordinary
-Linux build user and neither collects nor installs. Root-only acceptance harnesses
-remain explicit lab tools, not installers for other hosts. The development package
-keeps scopes separate, sources manual, data local and old state preserved. A fresh
-installation-root pass does not establish a whole new VM boot or full release.
+On a manifest-verified immutable source snapshot,
+`scripts/ssh_watchpoint_workflow.py offline` runs the SSH regression/capacity tier.
+The root-only `filesystem` and `resources` scopes target the approved Linux 2 VM
+and retain protected reports. `resources` uses the installed `.37` worker with
+synthetic stores in isolated transient units; it does not activate real collection,
+mint product grants, change budgets or update the package. All scopes require
+`--expected-manifest` and `--output`. See
+[resource evidence and limitations](../docs/validation/ssh-watchpoint-resources.md).
+
+The separately authorized SSH finding view has its own **SSH findings** section
+shortcut. Rows show their position within the displayed snapshot, and screen
+readers can announce the associated manual evaluation time. Page navigation shows
+the displayed range. A delayed page or detail response preserves a newer keyboard
+focus elsewhere; normal opening and Back-to-row navigation still move focus to the
+selected record or original row. These changes add no collection or access rights.

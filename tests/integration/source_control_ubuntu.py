@@ -60,7 +60,10 @@ v=p.c.decode(p.trusted(p.GRANT,4096,0o600));p.GRANT.unlink()
 s=dict(version=1,source=v['source_id'],activation=v['activation_id'],generation=v['generation'],state='initialized_delivery_unproven',backend_exit=None,collector_exit=None)
 stop=[False];signal.signal(signal.SIGTERM,lambda *_:stop.__setitem__(0,True));p.publish(s)
 while not stop[0]:time.sleep(.02)
-s.update(state='stopped',forced=False,backend_exit=0,collector_exit=0);p.publish(s)
+failed=(p.RUNTIME/'fail-on-stop').exists()
+s['part_invocations']=__import__('json').loads((p.RUNTIME/'part-witness.json').read_text()) if failed else {}
+s.update(state='failed' if failed else 'stopped',forced=False,backend_exit=0,collector_exit=1 if failed else 0);p.publish(s)
+raise SystemExit(1 if failed else 0)
 ''');worker.chmod(0o644)
  try:
   for index,name in enumerate(names):
@@ -94,10 +97,22 @@ s.update(state='stopped',forced=False,backend_exit=0,collector_exit=0);p.publish
    checks['foreign_grant_unchanged']=p.GRANT.read_bytes()==before
    p.GRANT.rename(work/'foreign-grant-retained.json') # retain test input outside active grant path
    grant(entry);system('start',names[0]);bound=wait_state(p.STATUS,entry['activation']);scope=p.runtime_scope()
-   checks['v2_actual_invocation_binding']=bound['version']==2 and bound['runtime_pid']==scope['MainPID'] and bound['runtime_invocation']==scope['InvocationID']
+   checks['v3_actual_invocation_binding']=bound['version']==3 and bound['runtime_pid']==scope['MainPID'] and bound['runtime_invocation']==scope['InvocationID']
    journal(dict(entry,state='initialized_delivery_unproven'))
    with m.root_lock():answer=manager.stop()
    checks['owned_live_runtime_stopped_by_pidfd']=answer=={'proc_lifecycle':'stopped'} and unit(names[0])['ActiveState']=='inactive'
+   # Real failed systemd parts must not trap a fully exited owned interval.
+   grant(entry);system('start',names[0]);wait_state(p.STATUS,entry['activation'])
+   system('start',names[1]);(runtime/'part-witness.json').write_text(json.dumps({names[1]:system('show',names[1],'-p','InvocationID','--value')}));system('kill','--signal=SIGKILL',names[1])
+   deadline=time.monotonic()+5
+   while unit(names[1])['ActiveState']!='failed':
+    assert time.monotonic()<deadline;time.sleep(.02)
+   (runtime/'fail-on-stop').write_text('1');journal(entry)
+   with m.root_lock():answer=manager.stop()
+   outcome=json.loads(p.STATUS.read_text())
+   checks['failed_exited_parts_acknowledged_after_owned_stop']=answer=={'proc_lifecycle':'stopped'} and all(unit(u)['ActiveState']=='inactive' for u in names)
+   checks['failed_delivery_outcome_remains_visible']=outcome['state']=='failed' and outcome['collector_exit']==1 and not outcome['forced']
+   (runtime/'fail-on-stop').rename(work/'fail-on-stop-retained')
    terminal=p.STATUS.read_bytes()
    grant(foreign);system('start',names[0]);wait_state(p.STATUS,foreign['activation']);live=p.runtime_scope()
    p.write_new(runtime/'stale.pending',json.loads(terminal));os.replace(runtime/'stale.pending',p.STATUS)

@@ -1,8 +1,10 @@
-export type SessionView = Readonly<{status:'Locked'|'Authorizing'|'Authorized'; message:string; notice:string; generation:number}>;
+export type SessionView = Readonly<{status:'Locked'|'Authorizing'|'Authorized'; message:string; notice:string; generation:number; statusAccess:boolean; searchAccess:boolean; sshAccess?:boolean; sshFindingsAccess?:boolean; evidenceAccess?:boolean}>;
 type Timing = {now:()=>number; set:(fn:()=>void,ms:number)=>unknown; clear:(id:unknown)=>void};
 const timing: Timing = {now:()=>performance.now(), set:(fn,ms)=>setTimeout(fn,ms), clear:id=>clearTimeout(id as ReturnType<typeof setTimeout>)};
 class Superseded extends Error {}
 class FamilyUnavailable extends Error {}
+class SearchInvalid extends Error {}
+class SearchDenied extends Error {}
 
 // State and credentials are volatile. Every asynchronous continuation must belong
 // to the current authorization generation before it can publish or invalidate.
@@ -12,21 +14,22 @@ export class SessionClient {
   private time: Timing;
   private generation = 0;
   private bearer: string | undefined;
+  private grantedScope: string | undefined;
   private absolute = 0;
   private idle = 0;
   private timer: unknown;
   private pending = new Set<AbortController>();
   private listeners = new Set<()=>void>();
-  private view: SessionView = {status:'Locked',message:'',notice:'',generation:0};
+  private view: SessionView = {status:'Locked',message:'',notice:'',generation:0,statusAccess:false,searchAccess:false};
   constructor(transport: typeof fetch, clock: Timing = timing, mode:'pilot'|'history'|'setup'|'dashboard'='pilot') {this.transport=transport;this.time=clock;this.mode=mode;}
   getSnapshot = () => this.view;
   subscribe = (fn:()=>void) => {this.listeners.add(fn);return ()=>{this.listeners.delete(fn);};};
-  private publish(view:Omit<SessionView,'generation'>) {this.view={...view,generation:this.generation};for(const fn of this.listeners)fn();}
+  private publish(view:Omit<SessionView,'generation'|'statusAccess'|'searchAccess'|'sshAccess'|'sshFindingsAccess'|'evidenceAccess'>) {this.view={...view,generation:this.generation,statusAccess:['dashboard:inspect','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence'].includes(this.grantedScope??''),searchAccess:['dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings'].includes(this.grantedScope??''),sshAccess:['dashboard:ssh','dashboard:ssh-findings'].includes(this.grantedScope??''),sshFindingsAccess:this.grantedScope==='dashboard:ssh-findings',evidenceAccess:this.grantedScope==='dashboard:ssh-evidence'};for(const fn of this.listeners)fn();}
   private clear() {
     ++this.generation;
     for(const controller of this.pending)controller.abort();
     this.pending.clear();this.time.clear(this.timer);this.timer=undefined;
-    this.bearer=undefined;this.absolute=0;this.idle=0;
+    this.bearer=undefined;this.grantedScope=undefined;this.absolute=0;this.idle=0;
   }
   private lock(notice='') {this.clear();this.publish({status:'Locked',message:'',notice});}
   private current(epoch:number) {if(epoch!==this.generation)throw new Superseded();}
@@ -54,6 +57,7 @@ export class SessionClient {
         credentials:'omit',cache:'no-store',redirect:'error'});
       this.current(epoch);
       if(this.mode==='dashboard'&&response.status===404)throw new FamilyUnavailable();
+      if(this.mode==='dashboard'&&/^\/v0\/search\/(process|audit-events|findings)(?:\?|$)/.test(path)){if(response.status===400)throw new SearchInvalid();if([401,403].includes(response.status))throw new SearchDenied();}
       if(!response.ok)throw new Error('denied');
       const value=await response.json();this.current(epoch);return value;
     } finally {this.pending.delete(controller);}
@@ -63,8 +67,8 @@ export class SessionClient {
     this.publish({status:'Authorizing',message:'',notice:''});
     try {
       const data=await this.request('/v0/auth/redeem',epoch,undefined,{grant});
-      if(typeof data.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(data.token)||data.scope!==(this.mode==='setup'?'setup:draft':this.mode+':read')||data.idle_seconds!==300||data.absolute_seconds!==1800)throw new Error('invalid grant');
-      this.bearer=data.token;
+      if(typeof data.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(data.token)||!(this.mode==='dashboard'?['dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence'].includes(data.scope):data.scope===(this.mode==='setup'?'setup:draft':this.mode+':read'))||data.idle_seconds!==300||data.absolute_seconds!==1800)throw new Error('invalid grant');
+      this.bearer=data.token;this.grantedScope=data.scope;
       // Starting the presentation clock before redemption is conservative about
       // network delay. Backend expiry remains independently authoritative.
       this.absolute=started+1_800_000;this.idle=started+300_000;
@@ -88,7 +92,7 @@ export class SessionClient {
   async fetchProtected(path:string):Promise<{generation:number;data:unknown}|undefined> {
     const epoch=this.generation;
     try {
-      if(!((this.mode==='setup'&&path==='/v0/setup')||((this.mode==='history'||this.mode==='dashboard')&&/^\/v0\/history(?:\/(?:events|findings)(?:\/[0-9a-f]{64}|\?cursor=[A-Za-z0-9_-]{1,512})?)?$/.test(path))||(this.mode==='dashboard'&&(path==='/v0/dashboard'||/^\/v0\/process\/events(?:\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|\?cursor=[A-Za-z0-9_-]{1,512})?$/.test(path)))))throw new Error('invalid route');
+      if(!((this.mode==='setup'&&path==='/v0/setup')||((this.mode==='history'||this.mode==='dashboard')&&/^\/v0\/history(?:\/(?:events|findings)(?:\/[0-9a-f]{64}|\?cursor=[A-Za-z0-9_-]{1,512})?)?$/.test(path))||(this.mode==='dashboard'&&(path==='/v0/dashboard'||(this.grantedScope==='dashboard:ssh-findings'&&/^\/v0\/ssh\/findings(?:\/[0-9a-f]{64}|\?cursor=[A-Za-z0-9_-]{1,512})?$/.test(path))||(['dashboard:ssh','dashboard:ssh-findings'].includes(this.grantedScope??'')&&/^\/v0\/ssh(?:\/events(?:\/[0-9a-f]{64}|\?cursor=[A-Za-z0-9_-]{1,512})?)?$/.test(path))||(path==='/v0/ssh-capture-evidence'&&this.grantedScope==='dashboard:ssh-evidence')||(path==='/v0/source-status'&&['dashboard:inspect','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence'].includes(this.grantedScope??''))||/^\/v0\/process\/events(?:\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|\?cursor=[A-Za-z0-9_-]{1,512})?$/.test(path)))))throw new Error('invalid route');
       this.unexpired(epoch);const token=this.bearer;if(!token)throw new Superseded();
       const started=this.time.now();const data:unknown=await this.request(path,epoch,token);
       this.unexpired(epoch);this.idle=Math.min(this.absolute,started+300_000);this.unexpired(epoch);this.arm(epoch);
@@ -98,6 +102,20 @@ export class SessionClient {
         try{this.unexpired(epoch);return {generation:epoch,data:{available:false}};}catch{return undefined;}
       }
       if(epoch===this.generation)this.lock();return undefined;
+    }
+  }
+  async search(family:'process'|'events'|'findings',query:string):Promise<{generation:number;data:unknown}|undefined>{
+    const epoch=this.generation;
+    if(this.mode!=='dashboard'||!this.view.searchAccess||!Object.hasOwn({process:1,events:1,findings:1},family)||query.length>1024)return undefined;
+    const paths={process:'/v0/search/process',events:'/v0/search/audit-events',findings:'/v0/search/findings'};
+    try{
+      this.unexpired(epoch);const token=this.bearer;if(!token)throw new Superseded();const started=this.time.now();
+      const data=await this.request(paths[family]+(query?'?'+query:''),epoch,token);this.unexpired(epoch);
+      this.idle=Math.min(this.absolute,started+300_000);this.unexpired(epoch);this.arm(epoch);return {generation:epoch,data};
+    }catch(error){
+      if(epoch!==this.generation)return undefined;
+      if(error instanceof SearchDenied){this.lock();return undefined;}
+      try{this.unexpired(epoch);return {generation:epoch,data:error instanceof SearchInvalid?{invalid:true}:{available:false}};}catch{return undefined;}
     }
   }
   async stageDraft(body:{assessment_id:string;confirmed_revision:number;selected:string[]}):Promise<{generation:number;data:unknown}|undefined> {

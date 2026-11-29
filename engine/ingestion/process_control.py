@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import select
 import signal
 import socket
@@ -60,7 +61,7 @@ def write_new(path,value,mode=0o600,gid=0):
 
 def publish(value):
     # Root control metadata only; event/IPC/storage contracts remain unchanged.
-    value=dict(value,version=2,runtime_pid=os.getpid(),runtime_invocation=os.environ.get('INVOCATION_ID'))
+    value=dict(value,part_invocations=value.get('part_invocations',{}),version=3,runtime_pid=os.getpid(),runtime_invocation=os.environ.get('INVOCATION_ID'))
     path=RUNTIME/('status-'+str(os.getpid())+'.tmp')
     write_new(path,value);os.replace(path,STATUS)
     fd=os.open(RUNTIME,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
@@ -92,6 +93,16 @@ def runtime_scope():
     value=dict(line.split('=',1) for line in system('show',UNIT,'--property=ActiveState,MainPID,InvocationID').splitlines() if '=' in line)
     c.require(set(value)=={'ActiveState','MainPID','InvocationID'} and value['MainPID'].isdigit())
     value['MainPID']=int(value['MainPID']);return value
+def part_scope(name):
+    c.require(name in PARTS)
+    value=dict(line.split('=',1) for line in system('show',name,'--property=ActiveState,MainPID,InvocationID').splitlines() if '=' in line)
+    c.require(set(value)=={'ActiveState','MainPID','InvocationID'} and value['MainPID'].isdigit())
+    value['MainPID']=int(value['MainPID']);return value
+def remember_part(state,name):
+    c.require(name in PARTS)
+    invocation=system('show',name,'-p','InvocationID','--value');c.require(re.fullmatch('[0-9a-f]{32}',invocation) is not None)
+    state['part_invocations'][name]=invocation
+
 def outcome(name):
     return int(system('show',name,'-p','ExecMainStatus','--value'))
 def wait_inactive(name,seconds):
@@ -113,7 +124,7 @@ def run(cfg,grant,*,binary=None):
     stopped=[False]
     for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,lambda *_:stopped.__setitem__(0,True))
     source=dict(adapter='linux.cn_proc',mode='live',source_id=grant['source_id'],activation_id=grant['activation_id'],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),profile=c.PROFILE);c.scope(source,'live')
-    state=dict(version=1,source=grant['source_id'],activation=grant['activation_id'],generation=grant['generation'],state='starting',backend_exit=None,collector_exit=None)
+    state=dict(version=1,part_invocations={},source=grant['source_id'],activation=grant['activation_id'],generation=grant['generation'],state='starting',backend_exit=None,collector_exit=None)
     publish(state);listener=None;lease=None;ready_fd=None;started=[];pidfds=[]
     try:
         c.require(all(unit_state(name)=='inactive' for name in PARTS))
@@ -126,19 +137,25 @@ def run(cfg,grant,*,binary=None):
         ready_fd=os.open(fifo,os.O_RDWR|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC)
         lease_path=RUNTIME/'lease.sock';c.require(not os.path.lexists(lease_path))
         listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM|socket.SOCK_CLOEXEC);listener.bind(str(lease_path));os.chown(lease_path,0,reader.pw_gid);lease_path.chmod(0o660);listener.listen(1);listener.settimeout(5)
-        system('start','hids-process-backend.socket');started.extend(('hids-process-backend.socket','hids-process-backend.service'))
-        system('start','hids-process-collector.service');started.append('hids-process-collector.service')
-        lease,_=listener.accept();lease.settimeout(2)
-        import struct
-        peer=struct.unpack('3i',lease.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
-        c.require(peer[1]==reader.pw_uid and peer[0]==int(system('show','hids-process-collector.service','-p','MainPID','--value')))
-        lease.sendall(c.dump(dict(source_id=source['source_id'],activation_id=source['activation_id'])).encode('ascii')+b'\n')
+        system('start','hids-process-backend.socket');started.extend(('hids-process-backend.socket','hids-process-backend.service'));remember_part(state,'hids-process-backend.socket')
+        # Socket activation alone lets the collector's first exchange budget
+        # expire while Python and SQLite initialize. Sockets= passes the same
+        # PID-1 listener on an explicit backend start; wait for its existing
+        # READY witness before launching any native source.
+        system('start','hids-process-backend.service')
         data=bytearray();deadline=time.monotonic()+5
         while time.monotonic()<deadline:
             if not select.select([ready_fd],[],[],.05)[0]:continue
             data.extend(os.read(ready_fd,32));c.require(len(data)<=32)
             if b'\n' in data:break
-        c.require(data==b'READY\n')
+        c.require(data==b'READY\n');remember_part(state,'hids-process-backend.service')
+        c.require(not stopped[0])
+        system('start','hids-process-collector.service');started.append('hids-process-collector.service');remember_part(state,'hids-process-collector.service')
+        lease,_=listener.accept();lease.settimeout(2)
+        import struct
+        peer=struct.unpack('3i',lease.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
+        c.require(peer[1]==reader.pw_uid and peer[0]==int(system('show','hids-process-collector.service','-p','MainPID','--value')))
+        lease.sendall(c.dump(dict(source_id=source['source_id'],activation_id=source['activation_id'])).encode('ascii')+b'\n')
         state['state']='initialized_delivery_unproven';publish(state)
         for name in ('hids-process-collector.service','hids-process-backend.service'):
             pid=int(system('show',name,'-p','MainPID','--value'))

@@ -13,7 +13,6 @@ Json exchange_line(Channel&,const std::string& frozen,Deadline);
 struct Peer {unsigned uid,gid,ipc_gid;};
 class UnixChannel final:public Channel {
 public:
-    UnixChannel(std::string path,Peer peer,std::function<bool()> cancel):path_(std::move(path)),peer_(peer),cancel_(std::move(cancel)){}
     UnixChannel(std::string path, Peer peer, std::function<bool()> cancel,
                 unsigned reader_uid, unsigned reader_gid)
         : path_(std::move(path)), peer_(peer), cancel_(std::move(cancel)),
@@ -30,7 +29,7 @@ public:
     int descriptor() const noexcept { return fd_; }
 private:
     std::string path_;Peer peer_;std::function<bool()> cancel_;int fd_=-1;
-    unsigned reader_uid_=997;
+    unsigned reader_uid_;
     std::optional<unsigned> reader_gid_;
 };
 }

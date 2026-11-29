@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -I -B -c 'import sys; sys.path.insert(0,"/opt/hids-ssh-pipeline/code"); from api.ssh_rule_control import main; raise SystemExit(main())'

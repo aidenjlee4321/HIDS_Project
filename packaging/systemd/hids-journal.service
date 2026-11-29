@@ -1,28 +1,29 @@
-# SOURCE ARTIFACT ONLY: root must activate source before starting this unit.
 [Unit]
-Description=HIDS M2 authorized journal reader
-After=hids-ingest.service
-Requires=hids-ingest.service
-
+Description=HIDS native SSH journal reader
 [Service]
 Type=simple
 User=hids-journal
 Group=hids-journal
-DynamicUser=no
-SupplementaryGroups=systemd-journal hids-ipc
-ExecStart=/usr/lib/hids/m2-reader --config /etc/hids/m2.json
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/var/lib/hids/m3 -/var/lib/hids/m4 -/run/hids/m3 -/var/lib/hids/ssh -/var/lib/hids/process
 Restart=no
 UMask=0077
+LimitCORE=0
 NoNewPrivileges=yes
 CapabilityBoundingSet=
 AmbientCapabilities=
+SupplementaryGroups=systemd-journal hids-ipc
 ProtectSystem=strict
 ProtectHome=yes
+PrivateTmp=yes
 PrivateDevices=yes
 ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectControlGroups=yes
 RestrictSUIDSGID=yes
-RestrictAddressFamilies=AF_UNIX
+TimeoutStopSec=8
+MemoryMax=128M
+TasksMax=8
 StandardOutput=null
-# No Install section: deployment/activation is separately authorized.
+StandardError=null
+ExecStart=/opt/hids-ssh-pipeline/journal-reader --managed

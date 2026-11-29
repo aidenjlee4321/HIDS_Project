@@ -33,9 +33,9 @@ std::string cursor(sd_journal* j){char* raw=nullptr;check(sd_journal_get_cursor(
 }
 void LinuxJournalIo::open(){
 #ifdef __linux__
-    if(journal_||getuid()!=997||getuid()!=geteuid()||getgid()!=getegid())throw std::runtime_error("reader_identity");
+    if(journal_||getuid()==0||getuid()!=geteuid()||getgid()!=getegid())throw std::runtime_error("reader_identity");
     const auto* account=getpwnam("hids-journal");
-    if(!account||account->pw_uid!=997||account->pw_gid==0||account->pw_gid!=getgid())throw std::runtime_error("reader_identity");
+    if(!account||account->pw_uid!=getuid()||account->pw_gid==0||account->pw_gid!=getgid())throw std::runtime_error("reader_identity");
     const auto* journal_group=getgrnam("systemd-journal");
     if(!journal_group)throw std::runtime_error("journal_group_missing");
     const auto journal_gid=journal_group->gr_gid;

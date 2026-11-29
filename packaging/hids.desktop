@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HIDS
+Comment=View saved activity and manage explicitly authorized collection
+Exec=/usr/bin/hids-menu
+TryExec=/usr/bin/hids-menu
+Icon=utilities-system-monitor
+Terminal=true
+StartupNotify=false
+Categories=System;Security;
