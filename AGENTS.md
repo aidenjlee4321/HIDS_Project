@@ -28,7 +28,18 @@ new payload fields, privileged reader or broader context/time/argument collectio
 Replacement acceptance passed on November 28; `.59` is installed. Preserve the
 `.49` artifact and every failed receipt. Git/Mac rules remain.
 
-Latest validated installed **`.59`**: [accepted SSH capture evidence](docs/validation/ssh-capture-evidence-acceptance.md).
+Latest presentation checkpoint **`.60`** is installed and tested; see
+[portfolio polish evidence](docs/validation/portfolio-polish.md). Numeric menu
+bindings, scopes, source/rule meanings and confirmations are unchanged. Preserve
+all 22 Desktop installers and real state. December 1: two consecutive short-script
+keyboard runs through menu 11 passed with capture off; launch through GNOME's HIDS
+application entry rather than Ctrl+Alt+T. Pointer/fast text remains unreliable.
+The longer menu 2 → 1 → 11 → 12 route has not passed twice; keep that P1 gate open
+and do not claim human/screen-reader acceptance. Final preservation passed 25 checks
+again at `/opt/hids-final60.vbxaf10a/report.json` after the owner's restart/rehearsals.
+New work is uncommitted; no new commit/push or Mac-system approval follows.
+
+Previous validated installed **`.59`**: [accepted SSH capture evidence](docs/validation/ssh-capture-evidence-acceptance.md).
 Passed 433 Python / 65 client / 13 HTTPS, private IPC28, seven browser phases,
 fresh18 / upgrade20, installed25 / browser18+8 / evidence15 and final23 checks.
 Live23 guest /10 outer used isolated guest source/API plus native Linux 2 sandboxed

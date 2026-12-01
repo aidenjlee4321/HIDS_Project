@@ -38,19 +38,26 @@ Use 7 for guided source choices with a separate START or SAVE NONE confirmation.
 Use 6 only to archive interrupted choice files after sources stop; no file is deleted.
 '''
 MENU='''
-HIDS
-1  Open a new activity and source-status snapshot
-2  Check sources, saved choices and start requirements
-3  Start process collection (requires START confirmation)
-4  Stop this setup's collection (requires STOP confirmation)
-5  Explain collected information and limits
+HIDS · saved activity
+
+VIEW SAVED ACTIVITY (starts no collection)
+1  Open activity and source-status snapshot
+8  Open snapshot with search
+9  Include saved SSH messages
+11 Include saved SSH findings
+12 Check SSH capture evidence (separate sample)
+
+CHECK OR STOP
+2  Check sources, saved choices and requirements
+4  Stop this setup's collection (separate STOP confirmation)
+
+COLLECTION AND MAINTENANCE (separate confirmations)
+7  Choose sources with guided review
+3  Start process collection (separate START confirmation)
+10 Prepare/evaluate the informational SSH watchpoint
 6  Archive interrupted choice files (stopped sources; preserves contents)
-7  Choose sources with guided review (separate confirmation)
-8  Open a new snapshot with search (fresh authorization)
-9  Open a new snapshot including saved SSH messages (fresh authorization)
-10 Prepare/evaluate the informational SSH watchpoint (separate confirmations)
-11 Open saved SSH findings (fresh authorization)
-12 Open an SSH capture-evidence sample (fresh authorization)
+
+5  Explain collected information and limits
 0  Close this menu (collection unchanged)
 '''
 

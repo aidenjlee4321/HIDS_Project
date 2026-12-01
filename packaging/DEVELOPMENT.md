@@ -75,6 +75,11 @@ menu under your ordinary account. In an existing terminal, run `hids-menu` inste
 A desktop session/terminal and the prepared external browser are prerequisites;
 no desktop environment or browser is installed by the application entry.
 
+The menu groups viewing, source checks/Stop, and collection/maintenance. Existing
+numeric shortcuts and separate confirmations remain unchanged. Viewing actions
+request fresh authorization and do not start collection. **12** opens the separate
+SSH capture-evidence sample without saved SSH messages.
+
 Choose **1** to open a new saved-activity and source-status snapshot, **2** for a
 readable source check, **3** to request process collection or **4** to request a
 scoped stop. **5** explains fields/limits; **6** archives interrupted choice files

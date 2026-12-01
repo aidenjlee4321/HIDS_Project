@@ -4,7 +4,180 @@
 a general-purpose product release is a distant goal. No new feature work is
 needed unless it removes a demonstrated obstacle to this walkthrough.
 
-## Acceptance checklist
+[Remaining roadmap](#remaining-roadmap) · [Demo walkthrough](#demo-walkthrough) · [Verified baseline](#baseline-acceptance-checklist--59)
+
+## Remaining roadmap
+
+Updated December 1, 2026.
+
+**Destination:** a reliable, understandable portfolio demonstration with a short
+recording and accurate repository materials. General product readiness remains
+deferred. This is a plan; documenting a phase does not mark it implemented or
+authorize publication, new data access, collection or rule meanings.
+
+### Starting point
+
+- `.60` presentation polish is now installed and tested; [execution record](validation/portfolio-polish.md). Local checkpoint `6096535` still contains the preceding `.59`; new changes are uncommitted and nothing has been pushed.
+- The latest actual-data browser demonstration passed 18 walkthrough checks and
+  six SSH-evidence checks. Its screens were visually inspected. Record details,
+  search, finding-to-source navigation, expiry and logout worked.
+- The interactive terminal-menu attempt encountered unreliable forwarded keyboard
+  input. A subsequent VM restart was observed; its cause is unconfirmed. After
+  disk unlock, package integrity, original data, empty choices and stopped services
+  were checked again. Kernel `7.0.0-44-generic` was observed after recovery.
+- These observations do not establish a successful manual presentation or a new
+  full reboot-acceptance result. The exact older receipts remain separately pinned.
+
+| Order | Deliverable | Completion gate |
+| --- | --- | --- |
+| P1 | Reliable interactive demo environment | Two uninterrupted walkthroughs using the normal menu/browser route |
+| P2 | Activity-first landing page | Authorized snapshot information is useful above the fold; accessibility and scope checks pass |
+| P3 | Simpler operator menu | Common viewing actions are easy to find; existing command/authorization behavior is preserved |
+| P4 | Reviewed 2–3 minute demo recording | The final tested build is shown clearly, with private information excluded |
+| P5 | Publication-ready repository | Claims, links and media match the build; owner approves the exact commit/push |
+
+P1 takes priority. Drafting the P2/P3 layouts can proceed while diagnosing the VM,
+but their installed acceptance requires a usable environment. Freeze the recording
+only after P1–P3 pass. Complete publication preparation before requesting Git approval.
+
+### Execution status — December 1
+
+P2/P3 are implemented and packaged in `.60`, with the regression, synthetic browser,
+fresh/upgrade, installed browser and expiry checks passing. Two consecutive
+short-script agent-operated keyboard rehearsals passed through menu 11, process
+detail, SSH finding/original message, stale status, logout and revocation with UTM
+capture off. P1 remains open for two complete runs of the longer menu 2 → 1 → 11 → 12
+walkthrough. Pointer/fast text forwarding remains unreliable; use the GNOME HIDS
+application entry instead of the terminal shortcut associated with capture.
+A reviewed private 2:20 automated recording and matching captions are prepared;
+they do not establish human or screen-reader acceptance or authorize publication.
+Post-restart/rehearsal independent preservation passed all 25 checks.
+See the [execution record](validation/portfolio-polish.md) for exact evidence and limits.
+
+### P1 — Make the interactive demonstration repeatable
+
+1. Preserve the existing installer, records, keys, choices and failed receipts.
+   Inspect available VM/OS evidence around the input failures and restart before
+   attributing either to HIDS or changing the environment.
+2. Check the normal login, terminal focus, modifier-key release, password entry,
+   menu launch and isolated-browser launch. Keep a distinction between automation
+   input faults, desktop faults and application failures.
+3. Run the read-only walkthrough below through the ordinary menu/browser route.
+   Repeat it once without hidden recovery steps. Check that viewing starts no
+   source, logout removes access, and browser closure leaves viewing stopped.
+4. Verify the data/choice baseline and package afterward. Record the actual build,
+   kernel, access route and any remaining uncertainty; retain the passing automated
+   browser demonstration as separate evidence.
+
+**Done when:** two interactive runs complete without unexplained interruption,
+authentication-entry problems or TLS-warning workarounds, with data unchanged and
+sources stopped. Mark anything that still requires presenter participation honestly;
+an automated browser pass does not close the manual gate. If the environment needs
+a disruptive repair, prepare a reversible proposal and apply the standing approval
+rules rather than treating this roadmap as blanket permission.
+
+### P2 — Put useful saved activity on the first screen
+
+1. Sketch a compact first screen using the existing authorized snapshot: available
+   record/finding counts, clear links to activity and findings, and a concise
+   indication that this is saved history.
+2. Move lengthy source guidance and technical explanations into clearly labelled
+   expandable sections. Keep essential snapshot, missing-information and stale/
+   unknown-state limitations visible near the information they qualify.
+3. Derive counts and summaries only from the existing bounded authorized view.
+   Label any truncation or snapshot limits. Do not add disk-history scans, infer
+   collection health, or call observation/storage time the actual activity time.
+4. Verify desktop and narrow/enlarged-text layouts, keyboard order, visible focus,
+   record/finding navigation, empty/unavailable states, logout and real expiry.
+
+**Done when:** a reviewer can understand the project and find meaningful saved
+activity within one minute, without scrolling through long explanatory text first.
+Existing scopes, field meanings and freshness rules remain unchanged. Review the
+changed frontend with the restricted Copilot workflow and independently check its
+findings. Package and verify the resulting build before replacing the accepted one.
+
+### P3 — Make common menu actions easy to find
+
+1. Put activity viewing, findings viewing and source requirements in a short,
+   clearly labelled viewing group. Group advanced setup, archival and evaluation
+   operations separately; keep the scoped Stop action easy to reach.
+2. Reuse the existing fixed commands and explicit scope flags. Retain established
+   numeric shortcuts where practical. If navigation changes, update the menu help,
+   installed guide, walkthrough and affected tests together.
+3. Preserve ordinary-user execution, fresh root authorization and separate START,
+   STOP and evaluation confirmations. A simpler label must not silently authorize
+   broader history access, start collection or evaluate old records.
+4. Exercise selection, cancellation, invalid input, interrupted authorization,
+   browser closure and return to the menu through the actual interactive route.
+
+**Done when:** viewing actions are understandable without reading all twelve
+operations, advanced actions remain reachable, and existing safety/access behavior
+passes its checks. Obtain a focused Copilot review of changed menu/launcher source;
+keep the current reviewer restrictions intact.
+
+### P4 — Produce the short demonstration
+
+1. Freeze one passing installed artifact after P2/P3, preserving its predecessor.
+   Update its version, checksum and receipt references; do not record changed UI
+   while describing it as the older `.59` artifact.
+2. Rehearse a 2–3 minute script: purpose and boundaries; one saved process record;
+   one informational finding and its triggering entry; honest status limitations;
+   logout and closure. Identify the records as historical controlled lab examples.
+3. Capture only the app content needed for that story. Complete authentication
+   privately; exclude passwords, bootstrap links, tokens, private keys and unrelated
+   desktop content. Inspect actual source text before including it in public media.
+4. Review the recording for legibility, pacing and accurate labels. If a wait is
+   edited out, label the elapsed time. Do not portray a synthetic fixture or a
+   pre-existing finding as newly collected/evaluated live.
+5. Keep the reviewed recording private until publication is approved, and verify
+   stopped services and preserved data after capture.
+
+**Done when:** the complete recording is readable, accurate, locally playable and
+matched to the final tested build. Prefer existing VM/browser capture capabilities.
+Ask before any required Mac system setting, installation or permission change;
+project/temporary-output approval alone does not authorize those changes.
+
+### P5 — Finish the repository and publication handoff
+
+1. Align the README, architecture explanation, prerequisites, walkthrough, current
+   state and resume/interview notes with the exact recorded build. Distinguish
+   implemented, experimental and deferred features, and explain AI assistance
+   and personal contribution accurately.
+2. Review screenshots/video and repository contents for private information; verify
+   links and clearly identify synthetic media. State whether an installer is
+   actually available rather than implying a hosted download exists.
+3. Complete the affected test tiers and one final installed-demo/preservation pass.
+   Record failures and corrections without relabelling earlier evidence. Reuse
+   unchanged historical receipts with their original versions instead of rerunning
+   unrelated suites after every wording change.
+4. Prepare a concrete reviewable checkpoint. Request approval for its exact local
+   commit and push to `aidenjlee4321/HIDS_Project` on `main`. The earlier approval
+   for commit `6096535` does not authorize another commit or a push.
+5. After approval, verify the commit and remote result, and check any published
+   media/link from a reviewer's perspective. Publishing a release asset or video
+   elsewhere needs its own intended destination and authorization.
+
+**Done when:** the approved repository presentation and recording agree, public
+links work, known limits are easy to find, and the owner can explain the demonstrated
+design choices. Then stop feature expansion and reassess the project's value and
+next investment with the owner.
+
+### Execution and stopping rules
+
+Use small reversible changes and the existing verified workflow. Review relevant
+source changes with Copilot; never provide credentials or native security records,
+and do not claim review of files excluded by its allowlist. Run checks appropriate
+to the change, then verify the integrated artifact before a new handoff. Preserve
+old installers and all historical evidence. Do not reset an evidence baseline or
+change OS logging to make a test pass.
+
+Continue routine diagnosis and implementation within existing approvals. Pause for
+commits/pushes, fundamental architecture/access/value decisions, Mac system changes,
+or a blocker requiring owner action. At 18% weekly usage remaining, notify and pause
+as agreed; an owner instruction to resume continues work. This planning task itself
+does not begin P1–P5 implementation or authorize another Git operation.
+
+## Baseline acceptance checklist — `.59`
 
 - [x] Close `.59` live SSH evidence acceptance and restricted runtime Copilot review.
 - [x] Promote the passing build and verify original data/keys/empty choices,
@@ -29,9 +202,11 @@ The live SSH source/API/native-browser test passed in its explicitly labelled sp
 lab topology. Native process first-install/capture/browser/reboot receipts remain
 `.47`; do not describe them as a `.59` rerun.
 
+<a id="demo-walkthrough"></a>
+
 ## First five-minute presentation — preserved lab history
 
-Use the dedicated Linux 2 lab VM, already prepared with `.59`. Keep collection
+Use the dedicated Linux 2 lab VM, already prepared with `.60`. Keep collection
 stopped and its historical test records intact. This presentation demonstrates
 saved observations and previously produced findings; it does not pretend to
 create events or findings live. Public images remain synthetic unless separately

@@ -60,3 +60,8 @@ button:disabled { background: #34445c; color: #dce5f3; cursor: default; }
 button { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
 .record-fields dt, summary { overflow-wrap: anywhere; }
 button[aria-disabled="true"] { background: #34445c; color: #dce5f3; cursor: default; }
+
+/* Saved-history summary stays ahead of the longer source explanations. */
+.snapshot-counts { padding: 1rem; background: #172237; border: 1px solid #34445c; border-radius: .5rem; font-weight: 650; }
+.source-instructions { margin: 1rem 0; border-top: 1px solid #34445c; padding-top: .5rem; }
+.source-instructions summary { cursor: pointer; padding: .75rem 0; min-height: 2rem; }

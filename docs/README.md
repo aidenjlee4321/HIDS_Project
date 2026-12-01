@@ -1,10 +1,15 @@
 # Portfolio entry points
 
+Current portfolio polish: [installed `.60`, validation and remaining presentation gates](validation/portfolio-polish.md).
+
 [Project overview](../README.md) · [Portfolio demonstration plan](PORTFOLIO_DEMO.md) · [Current state](current-state.md)
+
+Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 
 # HIDS Documentation
 
-Latest installed **`.59`**: [accepted explicit SSH capture-evidence snapshot and exact test topology](validation/ssh-capture-evidence-acceptance.md).
+Latest installed **`.60`**: [portfolio readability, menu, private recording and rehearsal evidence](validation/portfolio-polish.md).
+Preceding **`.59`**: [accepted explicit SSH capture-evidence snapshot and exact test topology](validation/ssh-capture-evidence-acceptance.md).
 Prior **`.49`**: [accurate SSH source coverage and manual-watchpoint guidance](validation/source-coverage-wording.md).
 Prior **`.48`**: [SSH evaluator deadline correction](validation/ssh-watchpoint-deadline.md)
 and [current-build controlled resource acceptance](validation/ssh-watchpoint-current-build-resources.md).

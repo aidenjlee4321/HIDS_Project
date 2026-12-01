@@ -4,6 +4,37 @@ Start here for ongoing work. Read the linked authority for the area being change
 use chronological chat/evidence only when a decision or result needs tracing.
 This summary does not override the owner, AGENTS.md or accepted decisions.
 
+## Current portfolio work — December 1, 2026
+
+Installed **`.60`** puts saved counts/activity ahead of the long source explanations,
+adds a keyboard disclosure for source instructions, and groups menu actions without
+changing numeric shortcuts, commands, scopes or confirmations. [Exact artifact,
+Copilot review, checks and retained intermediate failures](validation/portfolio-polish.md).
+Passed 433 Python/65 client/13 HTTPS, seven synthetic browser phases, isolated
+fresh18/upgrade20, installed25/browser18+8 and SSH evidence15. All 22 Desktop
+installers are preserved; a private Mac copy of `.60` is checksum-verified.
+
+Local checkpoint `6096535` contains the preceding accepted `.59` work. These new
+changes remain uncommitted and nothing has been pushed. Follow the
+[remaining portfolio roadmap](PORTFOLIO_DEMO.md#remaining-roadmap): P2/P3 implementation
+is installed and tested. Two consecutive short-script keyboard rehearsals passed
+via ordinary menu 11, including process details, SSH finding/original message,
+stale status, logout and confirmed revocation. P1's longer menu 2 → 1 → 11 → 12
+walkthrough has not been completed twice; that gate remains open. No human presenter
+or screen-reader pass is claimed. Forwarded pointer/fast text input remains
+unreliable. Launching through GNOME's HIDS application entry avoids the terminal
+shortcut associated with UTM capture; Capture Input stayed off during these runs.
+The owner reported restarting the VM because of mouse capture. An earlier orderly
+poweroff's initiator is still unconfirmed. No agent reboot, kernel/boot or Mac-setting
+change was made.
+
+A private automated recording passed six content/five controller checks. The
+independent final proof passed 25 checks (789 files/one symlink; all original
+state/choices and 22 installers intact; all services stopped and authority absent),
+repeated after the December 1 restart/rehearsals at `/opt/hids-final60.vbxaf10a/report.json`.
+A reviewed 2:20 copy and matching captions are private; publication and a new
+commit/push remain separately gated. See the linked execution record.
+
 ## Portfolio priority — November 23, 2026
 
 The owner's primary goal is now a presentable portfolio project. General product
@@ -25,9 +56,9 @@ policy change was made. At that resumption the installed version was `.49`; all 
 observed stopped. The accepted `.59` update is recorded below. A text-console boot does not prove desktop or default reboot
 reliability. Previously documented `.42` evidence remains historical.
 
-## Current checkpoint — November 28, 2026
+## Previous checkpoint — November 28, 2026
 
-**Latest validated installed build: `.59`.** The approved SSH capture-evidence
+**Previous validated installed build: `.59`.** The approved SSH capture-evidence
 extension is accepted and installed. [Exact acceptance and preserved failures](validation/ssh-capture-evidence-acceptance.md).
 Menu **12** opens a separately root-authorized, read-only activation-scoped SSH
 metadata sample. It adds no SSH messages, findings, search or collection control.

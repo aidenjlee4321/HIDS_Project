@@ -32,9 +32,13 @@ portfolio demonstration; broader product development is deferred.
 
 The Linux Audit pipeline also has scoped lab acceptance and retained-history
 presentation. A fresh installation does not manufacture that lab's Audit history.
-Installed `.59` also provides a separately root-authorized, 30-second SSH
+Installed `.60` retains a separately root-authorized, 30-second SSH
 capture-evidence sample. It describes observations since activation began,
 not recent activity, complete capture or a health verdict.
+
+The current portfolio build also brings saved activity ahead of long explanations
+and groups the operator menu while preserving existing permissions and confirmations.
+[Validation and remaining presentation gates](docs/validation/portfolio-polish.md).
 
 ## Interface example
 
