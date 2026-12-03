@@ -7,6 +7,9 @@ import subprocess
 import sys
 
 ACTIONS={
+ '13':('/usr/bin/hids-sources','start-process-context'),
+ '15':('/usr/bin/hids-dashboard','open','--with-process-investigation','--temporary-browser-userns'),
+ '14':('/usr/bin/hids-dashboard','open','--with-process-context','--temporary-browser-userns'),
  '12':('/usr/bin/hids-dashboard','open','--recent-process','--retained-audit','--with-status','--with-ssh-evidence','--temporary-browser-userns'),
  '1':('/usr/bin/hids-dashboard','open','--recent-process','--retained-audit','--with-status','--temporary-browser-userns'),
  '2':('/usr/bin/hids-sources','overview'),
@@ -22,7 +25,10 @@ ACTIONS={
 PROMPT='HIDS authorization (Linux password): '
 HELP='''HIDS collects only after explicit root authorization and a START confirmation.
 Process activity contains native fork/execution/exit and process/thread IDs.
-Executable paths, user identities, arguments and calendar activity time are absent.
+Ordinary process collection omits executable paths, user identities, arguments and calendar activity time.
+13 separately offers future-interval sampled executable-link bytes and numeric UIDs.
+Its extra SAMPLE CONTEXT consent is never remembered; no arguments or historical actor identity is inferred.
+14 opens a separately authorized context-only snapshot and starts no collection.
 Existing approved Audit history may be viewed; this menu does not configure Audit.
 Optional SSH collection requires selection and START in 7; it has a 100-record trial budget.
 Messages can contain usernames, addresses and sensitive text; the service journal group
@@ -46,6 +52,8 @@ VIEW SAVED ACTIVITY (starts no collection)
 9  Include saved SSH messages
 11 Include saved SSH findings
 12 Check SSH capture evidence (separate sample)
+14 Open sampled process context (separate authorization)
+15 Open process observations workspace (separate authorization)
 
 CHECK OR STOP
 2  Check sources, saved choices and requirements
@@ -54,6 +62,7 @@ CHECK OR STOP
 COLLECTION AND MAINTENANCE (separate confirmations)
 7  Choose sources with guided review
 3  Start process collection (separate START confirmation)
+13 Start process with optional context (separate SAMPLE CONTEXT and START)
 10 Prepare/evaluate the informational SSH watchpoint
 6  Archive interrupted choice files (stopped sources; preserves contents)
 
@@ -68,7 +77,7 @@ def main():
  print('Opening/checking does not start collection. Closing does not stop a collector.')
  try:
   while True:
-   print(MENU);choice=input('Choose 0–12: ').strip()
+   print(MENU);choice=input('Choose 0–15: ').strip()
    if choice=='0':return 0
    if choice=='5':print(HELP);continue
    if choice not in ACTIONS:print('Choose one of the listed numbers.');continue

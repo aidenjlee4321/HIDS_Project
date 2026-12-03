@@ -14,11 +14,16 @@ export function SnapshotSearch({session,generation,onSelect,onInteract,intent}:{
 function SearchFamily({session,generation,family,onSelect,onInteract,intent}:{session:SessionClient;generation:number;family:Family;onSelect:(path:string,origin:HTMLButtonElement)=>void;onInteract:()=>number;intent:()=>number}){
  const [edited,setEdited]=useState<Filters>({}),[result,setResult]=useState<Result>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const pager=useRef(new SearchPages(family)),request=useRef(0),heading=useRef<HTMLHeadingElement>(null);
+ const resultFocus=useRef<{request:number;intent:number;origin:Element|null}|null>(null);
  useEffect(()=>()=>{++request.current;pager.current.reset();},[]);
+ useEffect(()=>{
+  const focus=resultFocus.current,active=session.getSnapshot();
+  if(focus&&focus.request===request.current&&focus.intent===intent()&&active.status==='Authorized'&&active.generation===generation&&(document.activeElement===focus.origin||document.activeElement===document.body)){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start'});}
+ },[result]);
  const edit=(key:string,value:string)=>{onInteract();setEdited(v=>({...v,[key]:value}));};
  async function search(move:'first'|'next'|'previous',clear=false){
   const active=session.getSnapshot();if(active.status!=='Authorized'||active.generation!==generation||!active.searchAccess)return;
-  const id=++request.current,focus=onInteract();let candidate=pager.current,ticket:ReturnType<SearchPages['begin']>;
+  const id=++request.current,focus=onInteract(),origin=document.activeElement;let candidate=pager.current,ticket:ReturnType<SearchPages['begin']>;
   try{
    if(move==='first'){
     const value=clear?{}:Object.fromEntries(Object.entries(edited).map(([k,v])=>[k,k==='from'||k==='before'?utc(v):v]));
@@ -33,9 +38,8 @@ function SearchFamily({session,generation,family,onSelect,onInteract,intent}:{se
   const value=reply?.data as any;
   if(!reply||reply.generation!==generation||value?.available===false){setError('Search unavailable. Any previous results below still use their displayed applied filters. Other saved activity remains accessible.');return;}
   if(value?.invalid===true){setError('These filters were rejected. Correct them and apply again; previous results keep their displayed filters.');return;}
-  try{const accepted=candidate.accept(ticket,value);if(!accepted)throw Error();pager.current=candidate;setResult(accepted);}
+  try{const accepted=candidate.accept(ticket,value);if(!accepted)throw Error();pager.current=candidate;resultFocus.current={request:id,intent:focus,origin};setResult(accepted);}
   catch{setError('Search response unavailable. Previous results keep their displayed filters.');return;}
-  if(intent()===focus){requestAnimationFrame(()=>{if(id===request.current&&intent()===focus){heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start'});}});}
  }
  return <section className="search-family" aria-labelledby={'search-'+family} data-testid={'search-'+family}>
  <h3 id={'search-'+family}>{titles[family]}</h3><form autoComplete="off" onSubmit={e=>{e.preventDefault();void search('first');}}>

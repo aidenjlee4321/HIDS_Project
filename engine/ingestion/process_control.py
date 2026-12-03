@@ -61,7 +61,7 @@ def write_new(path,value,mode=0o600,gid=0):
 
 def publish(value):
     # Root control metadata only; event/IPC/storage contracts remain unchanged.
-    value=dict(value,part_invocations=value.get('part_invocations',{}),version=3,runtime_pid=os.getpid(),runtime_invocation=os.environ.get('INVOCATION_ID'))
+    value=dict(value,part_invocations=value.get('part_invocations',{}),version=4 if 'context_activation' in value else 3,runtime_pid=os.getpid(),runtime_invocation=os.environ.get('INVOCATION_ID'))
     path=RUNTIME/('status-'+str(os.getpid())+'.tmp')
     write_new(path,value);os.replace(path,STATUS)
     fd=os.open(RUNTIME,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
@@ -96,6 +96,9 @@ def runtime_scope():
 def part_scope(name):
     c.require(name in PARTS)
     value=dict(line.split('=',1) for line in system('show',name,'--property=ActiveState,MainPID,InvocationID').splitlines() if '=' in line)
+    # Socket units have no process property. Keep the exact invocation witness
+    # while representing their absent MainPID as zero, as for context sockets.
+    if name=='hids-process-backend.socket' and set(value)=={'ActiveState','InvocationID'}:value['MainPID']='0'
     c.require(set(value)=={'ActiveState','MainPID','InvocationID'} and value['MainPID'].isdigit())
     value['MainPID']=int(value['MainPID']);return value
 def remember_part(state,name):
@@ -125,7 +128,7 @@ def run(cfg,grant,*,binary=None):
     for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,lambda *_:stopped.__setitem__(0,True))
     source=dict(adapter='linux.cn_proc',mode='live',source_id=grant['source_id'],activation_id=grant['activation_id'],boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),profile=c.PROFILE);c.scope(source,'live')
     state=dict(version=1,part_invocations={},source=grant['source_id'],activation=grant['activation_id'],generation=grant['generation'],state='starting',backend_exit=None,collector_exit=None)
-    publish(state);listener=None;lease=None;ready_fd=None;started=[];pidfds=[]
+    publish(state);listener=None;lease=None;ready_fd=None;started=[];pidfds=[];context_workers=None;context_stopped=True
     try:
         c.require(all(unit_state(name)=='inactive' for name in PARTS))
         s=BACKEND_RUNTIME.lstat();c.require(s.st_uid==0 and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o750 and s.st_gid==backend.pw_gid)
@@ -137,6 +140,22 @@ def run(cfg,grant,*,binary=None):
         ready_fd=os.open(fifo,os.O_RDWR|os.O_NONBLOCK|os.O_NOFOLLOW|os.O_CLOEXEC)
         lease_path=RUNTIME/'lease.sock';c.require(not os.path.lexists(lease_path))
         listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM|socket.SOCK_CLOEXEC);listener.bind(str(lease_path));os.chown(lease_path,0,reader.pw_gid);lease_path.chmod(0o660);listener.listen(1);listener.settimeout(5)
+        # Optional cold setup must finish before the core backend begins its
+        # existing ten-second collector-connection allowance. No core deadline
+        # is extended, and optional refusal still leaves lifecycle startup free.
+        from engine.ingestion import context_control
+        try:context_workers=context_control.consume(grant,source)
+        except Exception:
+            # Optional control refusal must not prevent lifecycle startup.
+            context_stopped=False;state['context_activation']=grant['activation_id'];publish(state)
+        if context_workers is not None:
+            state['context_activation']=context_workers.source['activation_id'];publish(state)
+            try:context_workers.start()
+            except Exception:
+                try:context_stopped=context_workers.stop('startup_failed')
+                except Exception:context_stopped=False
+                context_workers=None
+        c.require(not stopped[0])
         system('start','hids-process-backend.socket');started.extend(('hids-process-backend.socket','hids-process-backend.service'));remember_part(state,'hids-process-backend.socket')
         # Socket activation alone lets the collector's first exchange budget
         # expire while Python and SQLite initialize. Sockets= passes the same
@@ -162,9 +181,16 @@ def run(cfg,grant,*,binary=None):
             if pid>0:pidfds.append(os.pidfd_open(pid))
         while not stopped[0]:
             if not pidfds or select.select(pidfds,[],[],.1)[0]:break
+            if context_workers is not None and not context_workers.poll():
+                try:context_stopped=context_workers.stop('optional_worker_failed_or_expired')
+                except Exception:context_stopped=False
+                context_workers=None
     finally:
+        if context_workers is not None:
+            try:context_stopped=context_workers.stop()
+            except Exception:context_stopped=False
         if lease is not None:lease.close()
-        forced=False
+        forced=not context_stopped
         for name in ('hids-process-collector.service','hids-process-backend.service'):
             if name in started:
                 forced=wait_inactive(name,4) or forced

@@ -130,7 +130,7 @@ class ProcessRows(BoundedRows):
             if self.db.in_transaction:self.db.execute('ROLLBACK')
 
 
-def _load(path,selected,identity):
+def _load(path,selected,identity,*,budget=None):
     db=None;started=time.monotonic()
     try:
         selection(selected);_private(path.parent,True)
@@ -140,7 +140,7 @@ def _load(path,selected,identity):
         _require({p.name for p in path.parent.iterdir()}<={'store.sqlite','store.sqlite-wal','store.sqlite-shm'})
         files={p:_private(p) for p in (path,Path(str(path)+'-wal'),Path(str(path)+'-shm'))}
         db=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,isolation_level=None,timeout=.05)
-        reader=ProcessRows(db);reader.deadline=started+2
+        reader=ProcessRows(db,budget=budget);reader.deadline=budget.deadline if budget is not None else started+2
         def validate():
             _require(db.execute('PRAGMA application_id').fetchone()==(APP_ID,) and db.execute('PRAGMA user_version').fetchone()==(SCHEMA_VERSION,) and db.execute('PRAGMA journal_mode').fetchone()==('wal',))
             schema=db.execute("SELECT typeof(sql),length(CAST(sql AS BLOB)),substr(sql,1,8193),substr(type,1,33),substr(name,1,65) FROM sqlite_master WHERE name NOT GLOB 'sqlite_*' LIMIT 5").fetchall()

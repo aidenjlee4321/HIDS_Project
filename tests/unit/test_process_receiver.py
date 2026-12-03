@@ -53,6 +53,11 @@ class ReceiverTests(unittest.TestCase):
             e=fixture();self.assertEqual(self.exchange(s,e)['result'],'stored');self.assertEqual(self.exchange(s,e)['result'],'duplicate')
             e['native']['connector_sequence']=1;self.assertEqual(self.exchange(s,e)['code'],'id_conflict')
         self.finish();self.assertEqual(len(self.rows()),1)
+    def test_optional_context_exceptions_preserve_all_lifecycle_rows_and_clean_stop(self):
+        self.start();p=subprocess.run([os.environ['HIDS_PROCESS_SENDER'],str(self.socket),str(os.getuid()),'--broken-context'],capture_output=True,timeout=10)
+        self.assertEqual(p.returncode,0,p.stderr);self.finish();self.assertFalse(self.errors)
+        self.assertEqual(len(self.rows()),3)
+        with sqlite3.connect(self.path) as db:self.assertEqual(db.execute('SELECT incomplete,stopped,reason FROM process_intervals').fetchone(),(0,1,'stopped'))
     def test_after_commit_failure_resolves_before_ack_without_second_insert(self):
         calls=[]
         def fault(stage):

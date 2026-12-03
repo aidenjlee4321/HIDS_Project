@@ -52,7 +52,7 @@ class Sessions:
     CAPACITY = 4
 
     def __init__(self, *, clock=time.monotonic, random=secrets.token_bytes, scope='pilot:read'):
-        if scope not in ('pilot:read','history:read','setup:draft','dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence'):raise Denied()
+        if scope not in ('pilot:read','history:read','setup:draft','dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence','process-context:read','process-investigation:read'):raise Denied()
         self.scope=scope
         self._clock, self._random = clock, random
         self._lock = threading.Lock()

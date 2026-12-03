@@ -1,0 +1,71 @@
+"""CE-3A intercepted synthetic UI; no listeners, OS collection or native records."""
+import argparse,json,os,shutil,sys,tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--expected-manifest',required=True);p.add_argument('--assets',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();assert os.getuid()!=0
+    sys.path[:0]=[str(ROOT),str(ROOT/'scripts'),str(ROOT/'tests/unit')]
+    import dev
+    from test_investigation_view import fixture
+    from api.investigation_view import InvestigationView,PREFIX
+    dev.verify(ROOT,a.expected_manifest);process,context=fixture(change=lambda v,r:v['cause'].update(tid=43) if r['ordinal']==25 else None);process.truncated=True;view=InvestigationView(process,context);partial=InvestigationView(process,None)
+    work=Path(tempfile.mkdtemp(prefix='investigation-browser.',dir=dev.private_dir(a.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
+    checks={};stage='setup';browser=None;requests=[];mode=dict(scope='dashboard:read',denied=False,partial=False)
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch_persistent_context(str(home/'profile'),executable_path='/opt/hids-browser/chrome',headless=True,chromium_sandbox=True,viewport=dict(width=1100,height=800),env=dict(os.environ,HOME=str(home),XDG_DATA_HOME=str(home/'.local/share'),XDG_CONFIG_HOME=str(home/'.config'),XDG_CACHE_HOME=str(home/'.cache')))
+            def route(r):
+                url=urlsplit(r.request.url);path=url.path
+                if url.netloc!='hids-investigation.invalid':return r.abort()
+                requests.append(path);current=partial if mode['partial'] else view
+                if path=='/':return r.fulfill(path=str(a.assets/'dashboard.html'),content_type='text/html')
+                if path.startswith('/assets/'):
+                    file=a.assets/path.lstrip('/');assert file.resolve().is_relative_to(a.assets)
+                    return r.fulfill(path=str(file),content_type='text/javascript' if file.suffix=='.js' else 'text/css')
+                if path=='/v0/auth/redeem':return r.fulfill(json=dict(token='B'*43,scope=mode['scope'],idle_seconds=300,absolute_seconds=1800))
+                if path=='/v0/auth/logout':return r.fulfill(json=dict(logged_out=True))
+                if path=='/v0/dashboard':return r.fulfill(json=dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',**({'investigation':dict(available=True,snapshot=current.summary())} if mode['scope']=='process-investigation:read' else {'process':dict(available=False),'history':dict(available=False)})))
+                if not path.startswith(PREFIX):return r.fulfill(status=404,json=dict(error='unavailable'))
+                if mode['denied']:return r.fulfill(status=403,json=dict(error='denied'))
+                parts=path[len(PREFIX):].strip('/').split('/');token='B'*43
+                if path==PREFIX:value=current.summary()
+                elif parts==['page']:value=current.continuation(token,url.query[7:])
+                elif len(parts)==1:value=current.page(parts[0],token,url.query[7:] if url.query else None)
+                elif len(parts)==2:value=current.detail(parts[0],parts[1],token)
+                elif parts[0]=='events' and parts[2]=='samples':value=current.page('event-samples',token,key=parts[1])
+                elif parts[0]=='groups' and parts[2]=='events':value=current.page('group-events',token,key=current.group_number(parts[1],token))
+                else:return r.fulfill(status=404,json=dict(error='unavailable'))
+                return r.fulfill(json=value)
+            browser.route('**/*',route)
+            browser.add_init_script('''(()=>{const real=window.fetch.bind(window);window.hidsDelay=false;window.hidsWaiting=false;window.fetch=async(...args)=>{const r=await real(...args);if(window.hidsDelay&&/^\\/v0\\/process-investigation\\/events\\/[^/]+$/.test(String(args[0]))){const text=await r.text();window.hidsWaiting=true;await new Promise(resolve=>window.hidsRelease=resolve);return new Response(text,{status:r.status,headers:r.headers});}return r;};})();''')
+            page=browser.new_page();page.set_default_timeout(10000)
+            def open_session():page.goto('https://hids-investigation.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized')
+            open_session();checks['old_scope_no_investigation_ui_or_fetch']=page.locator('#process-observations').count()==0 and not any(x.startswith(PREFIX) for x in requests)
+            mode['scope']='process-investigation:read';open_session();section=page.get_by_role('region',name='Process observations',exact=True);expect(section.get_by_text('Lifecycle observations',exact=True)).to_be_visible();expect(section).to_contain_text('frozen separately');expect(section).to_contain_text('Snapshot shortened');expect(section).to_contain_text('Optional context sampling can stop when its time or resource limits are exceeded');checks['fresh_scope_separate_ordering_and_truncation']=True
+            stage='timeline_pages';nav=section.get_by_role('navigation',name='events pages',exact=True);buttons=section.locator(':scope > section').first.locator('ul button');expect(buttons).to_have_count(20);nav.get_by_role('button',name='Next',exact=True).click();expect(buttons).to_have_count(5);expect(nav.get_by_role('button',name='Next',exact=True)).to_be_disabled();checks['bounded_timeline_pages']=True
+            stage='event_dossier';row=buttons.last;row.focus();page.keyboard.press('Enter');panel=page.get_by_role('region',name='Selected investigation record',exact=True);expect(panel).to_be_focused();expect(panel).to_contain_text('18446744073709551615');expect(panel).to_contain_text('Reported process / thread');expect(panel).to_contain_text('Activity wall time');checks['keyboard_event_and_lossless_time_roles']=True
+            samples=panel.locator('ul button');expect(samples).to_have_count(20);samples.first.focus();page.keyboard.press('Enter');expect(panel).to_contain_text('Historical event association: Unverified');expect(panel).to_contain_text('\\xff\\x0a\\x1b');expect(panel).to_contain_text('Sampled real numeric UID');checks['sample_card_and_hostile_bytes_are_not_actors']=page.locator('img').count()==0 and not page.evaluate('window.hidsInjected===true')
+            panel.get_by_role('button',name='Back to prior observation',exact=True).click();expect(panel).to_be_focused();panel.get_by_role('button',name='Back to selected row',exact=True).click();expect(row).to_be_focused();checks['nested_and_row_focus_return']=True
+            stage='numbers';section.get_by_role('button',name='Reported PIDs',exact=True).click();section.get_by_role('button',name='Browse reported PID 41 · 25 observations',exact=True).click();expect(panel).to_contain_text('same PID may have been reused');expect(panel.get_by_role('navigation',name='group-events pages')).to_be_visible();checks['number_navigation_does_not_create_identity']=True
+            stage='parent_facts';section.get_by_role('button',name='Reported parent numbers',exact=True).click();expect(section).to_contain_text('Reported parent TGID 29 / TID 30');expect(section).to_contain_text('No matching observations in this snapshot');checks['reported_parent_fields_not_entity_edges']=True
+            stage='unlinked';section.get_by_role('button',name='Unlinked samples',exact=True).click();expect(section).to_contain_text('Request event is not included in this snapshot');checks['unmatched_requests_are_visible']=True
+            stage='reflow';page.set_viewport_size(dict(width=375,height=800));page.evaluate("document.documentElement.style.fontSize='200%'");section.get_by_role('button',name='Event timeline',exact=True).click();expect(section.get_by_role('navigation',name='events pages')).to_be_visible();checks['narrow_200_percent_reflow']=page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            stage='late_logout';page.evaluate('window.hidsDelay=true');section.get_by_role('button',name='Inspect fork · Reported PID 41 · TID 42',exact=True).first.click();page.wait_for_function('window.hidsWaiting===true');page.get_by_role('button',name='Log out',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');page.evaluate('window.hidsRelease()');checks['late_response_cannot_restore_after_logout']=page.get_by_role('region',name='Selected investigation record').count()==0 and page.locator('#process-observations').count()==0
+            stage='partial';mode['partial']=True;open_session();expect(section).to_contain_text('Context: Unavailable / Unknown');checks['unavailable_context_preserves_lifecycle']=True
+            stage='denied';mode['denied']=True;page.goto('https://hids-investigation.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Locked');checks['route_denial_locks_exclusive_session']=True
+            assert all(checks.values());report=dict(result='passed',synthetic_only=True,checks=checks)
+    except Exception as exc:
+        import traceback
+        report=dict(result='failed',synthetic_only=True,checks=checks,stage=stage,error_type=type(exc).__name__);(work/'failure.txt').write_text(traceback.format_exc())
+    finally:
+        if browser:
+            try:browser.close()
+            except Exception:pass  # Playwright's context manager already stopped it.
+        if home.exists():shutil.rmtree(home)
+        (work/'report.json').write_text(json.dumps(report,indent=2))
+    print(json.dumps(dict(report=str(work/'report.json'),**report)));return int(report['result']!='passed')
+if __name__=='__main__':raise SystemExit(main())

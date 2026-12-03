@@ -76,7 +76,8 @@ class ContractTests(unittest.TestCase):
 
 class StorageTests(unittest.TestCase):
     def setUp(self):
-        os.umask(0o077)
+        previous_umask = os.umask(0o077)
+        self.addCleanup(os.umask, previous_umask)
         self.directory = Path(tempfile.mkdtemp(prefix="hids-m1-unit-", dir="/private/tmp" if os.path.isdir('/private/tmp') else '/tmp'))
         self.path = self.directory / "pilot ?#%é.sqlite"
         self.store = Store(self.path)

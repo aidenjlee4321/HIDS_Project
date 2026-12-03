@@ -1,5 +1,6 @@
 #include "hids/process/runtime.hpp"
 #include "hids/linux_process_connector.hpp"
+#include "hids/context/client.hpp"
 #include <charconv>
 #include <csignal>
 #include <sys/random.h>
@@ -38,8 +39,13 @@ int main(int argc,char** argv){
   if(std::signal(SIGTERM,stop)==SIG_ERR||std::signal(SIGINT,stop)==SIG_ERR||std::signal(SIGHUP,stop)==SIG_ERR)return 2;
   auto stopped=[&](){return cancelled||processlive::grant_closed(grant);};
   const auto producer=pilot::uuid_v4([](void* p,std::size_t n)->ssize_t{return ::getrandom(p,n,0);});
+  // Finish optional cold setup before opening the lifecycle connection: its
+  // receiver's existing idle/first-ACK budgets belong to lifecycle delivery.
+  context::Emitter context_emitter;context_emitter.initialize(source);
   processlive::Stream stream(config.at("socket").get<std::string>(),0,stopped);
   process::LinuxConnectorIo io;processlive::Queue queue;
+  auto context_observer=[&](const auto& event){context_emitter.observe(event);};
+  auto context_tick=[&](){context_emitter.tick();};
 #ifdef HIDS_PROCESS_ACCEPTANCE
   const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(8);
   auto started=[&](){
@@ -48,9 +54,9 @@ int main(int argc,char** argv){
    queue.owned_fixture=child;
   };
   auto completed=[&](){if(std::chrono::steady_clock::now()>deadline)throw pilot::Invalid("source_failed");return queue.fixture_bits==7&&queue.size()==0;};
-  result=processlive::run(io,stream,queue,source,producer,stopped,started,completed);
+  result=processlive::run(io,stream,queue,source,producer,stopped,started,completed,context_observer,context_tick);
 #else
-  result=processlive::run(io,stream,queue,source,producer,stopped);
+  result=processlive::run(io,stream,queue,source,producer,stopped,{},{},context_observer,context_tick);
 #endif
  }catch(...){result=2;}
  if(child>0){

@@ -23,10 +23,12 @@ SPECS = {
 class BoundedRows:
     MAX_BYTES = 4*1024*1024
     SPECS = SPECS
-    def __init__(self, db, *, clock=time.monotonic):
-        self.db, self.clock = db, clock
-        self.deadline=clock()+2; self.used=0
+    def __init__(self, db, *, clock=time.monotonic, budget=None):
+        self.db, self.clock = db, budget.clock if budget is not None else clock
+        self.budget=budget
+        self.deadline=budget.deadline if budget is not None else clock()+2; self.used=0
     def check(self):
+        if self.budget is not None:self.budget.check()
         if self.clock()>=self.deadline:raise BoundsError('view budget exceeded')
     def _read(self, table, where, args, *, order_by="", truncate=False):
         # Only internal callers pass the fixed predicates below. No SQL text is
@@ -54,7 +56,9 @@ class BoundedRows:
                         text=raw.decode('utf-8',errors='strict')
                         value[name]=int(text) if kind=='integer' else text
                     except (ValueError,UnicodeError):raise BoundsError('invalid field encoding') from None
-                self.used+=len(json.dumps(value,ensure_ascii=True,allow_nan=False,separators=(',',':')).encode('ascii'))
+                size=len(json.dumps(value,ensure_ascii=True,allow_nan=False,separators=(',',':')).encode('ascii'))
+                if self.budget is not None:self.budget.consume(size)
+                self.used+=size
                 if self.used>self.MAX_BYTES:raise BoundsError('serialized view budget exceeded')
                 result.append(value)
             return result

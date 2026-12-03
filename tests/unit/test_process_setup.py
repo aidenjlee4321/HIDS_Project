@@ -10,6 +10,14 @@ from api.setup_manager import _Manager,ProcessAdapter
 from test_setup import fixture
 
 class IntegrationTests(unittest.TestCase):
+    def test_socket_scope_preserves_identity_without_a_process_property(self):
+        from engine.ingestion import process_control as p
+        identity='a'*32;raw='ActiveState=failed\nInvocationID='+identity+'\n'
+        with patch.object(p,'system',return_value=raw):
+            self.assertEqual(p.part_scope('hids-process-backend.socket'),dict(ActiveState='failed',MainPID=0,InvocationID=identity))
+            with self.assertRaises(p.c.Invalid):p.part_scope('hids-process-backend.service')
+        with patch.object(p,'system',return_value='ActiveState=failed\n'):
+            with self.assertRaises(p.c.Invalid):p.part_scope('hids-process-backend.socket')
     def test_old_catalog_choices_remain_readable_without_rewrite(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d).resolve();p.chmod(0o750);record=dict(version=1,revision=1,selected=[],registry_sha256=LEGACY_REGISTRY_HASH)

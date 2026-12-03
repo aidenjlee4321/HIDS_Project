@@ -25,12 +25,17 @@ struct Io final:process::ConnectorIo{
  }
 };
 int main(int argc,char** argv){
- if(argc!=3)return 2;
+ if(argc!=3&&argc!=4)return 2;
  try{
   unsigned peer=0;const std::string_view arg=argv[2];const auto p=std::from_chars(arg.data(),arg.data()+arg.size(),peer);if(p.ec!=std::errc{}||p.ptr!=arg.data()+arg.size())return 2;
   const processlive::Json source={{"adapter","linux.cn_proc"},{"mode","synthetic"},{"source_id","11000000-0000-4000-8000-000000000001"},{"activation_id","22000000-0000-4000-8000-000000000002"},{"boot_id","33000000-0000-4000-8000-000000000003"},{"profile","linux.cn_proc.lifecycle/1"}};
   processlive::Stream stream(argv[1],peer,[](){return false;});Io io;processlive::Queue queue;
-  const int result=processlive::run(io,stream,queue,source,"44000000-0000-4000-8000-000000000004",[](){return false;},{},[&](){return io.count==3&&queue.size()==0;});
+  unsigned optional_events=0,optional_ticks=0;const bool broken=argc==4&&std::string_view(argv[3])=="--broken-context";
+  if(argc==4&&!broken)return 2;
+  auto observer=[&](const auto&){++optional_events;if(broken)throw pilot::Invalid();};
+  auto tick=[&](){++optional_ticks;if(broken)throw pilot::Invalid();};
+  const int result=processlive::run(io,stream,queue,source,"44000000-0000-4000-8000-000000000004",[](){return false;},{},[&](){return io.count==3&&queue.size()==0;},observer,tick);
+  if(optional_events!=3||optional_ticks==0)return 4;
   if(io.opens!=1||io.sends!=2||io.closes!=1)return 3;
   return result;
  }catch(...){return 2;}

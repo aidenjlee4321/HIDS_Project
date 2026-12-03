@@ -120,6 +120,7 @@ class AuditAdapter:
   return all(not self.active(u) for u in setup_preflight.AUDIT_UNITS)
 
 class ProcessAdapter:
+ def __init__(self,with_context=False):self.with_context=with_context
  @contextlib.contextmanager
  def owner_lock(self):
   from engine.ingestion import process_control as p
@@ -132,6 +133,8 @@ class ProcessAdapter:
  def cancel_pending(self,entry):
   from engine.ingestion import process_control as p
   with self.owner_lock():
+   from engine.ingestion import context_control
+   context_control.cancel_pending(entry)
    try:grant=p.c.decode(p.trusted(p.GRANT,4096,0o600))
    except FileNotFoundError:return False
    p.c.keys(grant,'version source_id activation_id generation expires')
@@ -150,6 +153,9 @@ class ProcessAdapter:
  def initialize(self,entry):
   from engine.ingestion import process_control as p
   require(setup_preflight.unit(p.UNIT).get('ActiveState')=='inactive')
+  if self.with_context:
+   from engine.ingestion import context_control
+   context_control.authorize(entry)
   p.authorize(entry)
   subprocess.run(['/usr/bin/systemctl','start',p.UNIT],check=True,capture_output=True,timeout=8)
   end=time.monotonic()+5
@@ -166,6 +172,7 @@ class ProcessAdapter:
   return 'initialization_unconfirmed'
  def stop(self,entry):
   from engine.ingestion import process_control as p
+  from engine.ingestion import context_control
   try:
    if self.cancel_pending(entry):return True
   except BlockingIOError:pass # An active owner is checked by live invocation below.
@@ -174,13 +181,13 @@ class ProcessAdapter:
   scope=p.runtime_scope()
   if scope['ActiveState']=='active':
    import re
-   require(state.get('version') in (2,3) and type(state.get('runtime_pid')) is int and state['runtime_pid']>0 and type(state.get('runtime_invocation')) is str and re.fullmatch('[0-9a-f]{32}',state['runtime_invocation']))
+   require(state.get('version') in (2,3,4) and type(state.get('runtime_pid')) is int and state['runtime_pid']>0 and type(state.get('runtime_invocation')) is str and re.fullmatch('[0-9a-f]{32}',state['runtime_invocation']))
    require(state['runtime_pid']==scope['MainPID'] and state['runtime_invocation']==scope['InvocationID'])
    fd=os.pidfd_open(scope['MainPID'])
    try:
     require(p.runtime_scope()==scope)
     signal.pidfd_send_signal(fd,signal.SIGTERM)
-    require(bool(select.select([fd],[],[],15)[0]))
+    require(bool(select.select([fd],[],[],30 if state.get('context_activation') else 15)[0]))
    finally:os.close(fd)
   with self.owner_lock():
    deadline=time.monotonic()+2;scope=p.runtime_scope()
@@ -200,7 +207,7 @@ class ProcessAdapter:
     require(state.get('runtime_invocation')==scope['InvocationID'])
    failed=[u for u,v in parts.items() if v=='failed']
    if failed:
-    require(scope['ActiveState']=='failed' and state.get('version')==3 and state['state']=='failed')
+    require(scope['ActiveState']=='failed' and state.get('version') in (3,4) and state['state']=='failed')
     import re
     witnesses=state.get('part_invocations');require(type(witnesses) is dict and set(witnesses)<=set(p.PARTS))
     require(all(type(v) is str and re.fullmatch('[0-9a-f]{32}',v) for v in witnesses.values()))
@@ -210,7 +217,8 @@ class ProcessAdapter:
    require(all(setup_preflight.unit(u).get('ActiveState')=='inactive' for u in p.PARTS))
    if scope['ActiveState']=='failed':
     subprocess.run(['/usr/bin/systemctl','reset-failed',p.UNIT],check=True,capture_output=True,timeout=3)
-   return state['state'] in ('stopped','failed') and not state.get('forced',True)
+   context_control.cancel_pending(entry)
+   return state['state'] in ('stopped','failed') and not state.get('forced',True) and context_control.stopped_for(entry['activation'],required=bool(state.get('context_activation')))
 
 class SshAdapter:
  @contextlib.contextmanager
@@ -339,6 +347,6 @@ class _Manager:
    entry['state']='stopped' if confirmed else 'stop_unconfirmed';self.ownership.write(owned)
   return {s:e['state'] for s,e in owned['instances'].items()}
 
-def manager():
+def manager(*,with_context=False):
  require(os.getuid()==0 and os.geteuid()==0)
- return _Manager(root_store(),Ownership(),setup_preflight.assess,{'audit_exec':AuditAdapter(),'proc_lifecycle':ProcessAdapter(),'journal_auth':SshAdapter()})
+ return _Manager(root_store(),Ownership(),setup_preflight.assess,{'audit_exec':AuditAdapter(),'proc_lifecycle':ProcessAdapter(with_context=with_context),'journal_auth':SshAdapter()})

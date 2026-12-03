@@ -4,6 +4,39 @@ Start here for ongoing work. Read the linked authority for the area being change
 use chronological chat/evidence only when a decision or result needs tracing.
 This summary does not override the owner, AGENTS.md or accepted decisions.
 
+**December 2 execution priority:** follow the owner's
+[ranked limitation plan](implementation/product-utility-roadmap.md#current-limitation-priorities).
+Reliability measurement/fixes, existing-data accessibility/clarity, supported-lab
+reproducibility and private portfolio preparation precede new feature decisions.
+Prepare evidence/proposals independently; all actions requiring owner input go
+to the lowest-priority queue, except the owner's subsequent requirement for a
+tested, reviewed commit/push checkpoint between every completed step. Prepare
+that exact checkpoint and obtain the standing Git approval before proceeding to
+the next step. Other pending approvals do not block unrelated work.
+Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
+
+## Reliability priority 1 — December 2, 2026
+
+Optional **`.83`** completes the bounded reliability measurement/fix step; see
+[exact results, failures and limitations](validation/process-context-reliability.md).
+The CAP_CHOWN-only coordinator can now confirm verified exit after a denied signal;
+surviving/unknown workers still refuse confirmation. Final checks include sockets,
+and retained pidfds require matching live service/cgroup/MainPID witnesses. No new
+privilege, collection field, source meaning, access scope or deadline allowance.
+
+Passed 885 Python / 17 dashboard phases, explicitly verified reuse of 28 native
+phases, fresh18/upgrade20, ten controlled scenarios (39 scenario/17 outer checks),
+52 installed/seven actual HTTPS browser checks, a 34.200-second unassisted
+preservation reboot and a post-boot quiet subset (17 outer/four scenario checks).
+The full post-boot repeat refused test headroom before collecting; no cap/history
+was changed. Burst/rapid-exit sampling gaps remain measured, not called lossless.
+All eight final controller checks passed. The separate VM is stopped/retained,
+private lab output about 4.94 GiB within 12 GiB. Original `.60` preservation passed
+25 checks again at `/opt/hids-final60.hctqwvcr/report.json`, with all original
+state and 22 installers intact. Work is uncommitted on `extra-development`.
+Next: obtain the exact per-step commit/push approval, verify the remote checkpoint,
+then begin priority 2 accessibility/clarity using existing information.
+
 ## Current portfolio work — December 1, 2026
 
 Installed **`.60`** puts saved counts/activity ahead of the long source explanations,
@@ -14,8 +47,9 @@ Passed 433 Python/65 client/13 HTTPS, seven synthetic browser phases, isolated
 fresh18/upgrade20, installed25/browser18+8 and SSH evidence15. All 22 Desktop
 installers are preserved; a private Mac copy of `.60` is checksum-verified.
 
-Local checkpoint `6096535` contains the preceding accepted `.59` work. These new
-changes remain uncommitted and nothing has been pushed. Follow the
+Portfolio checkpoint `d8f4e19` and preceding `6096535` were committed and pushed to
+`main` with the owner's approval. Further development is on the owner-requested
+local branch `extra-development`. Follow the
 [remaining portfolio roadmap](PORTFOLIO_DEMO.md#remaining-roadmap): P2/P3 implementation
 is installed and tested. Two consecutive short-script keyboard rehearsals passed
 via ordinary menu 11, including process details, SSH finding/original message,
@@ -32,8 +66,113 @@ A private automated recording passed six content/five controller checks. The
 independent final proof passed 25 checks (789 files/one symlink; all original
 state/choices and 22 installers intact; all services stopped and authority absent),
 repeated after the December 1 restart/rehearsals at `/opt/hids-final60.vbxaf10a/report.json`.
-A reviewed 2:20 copy and matching captions are private; publication and a new
-commit/push remain separately gated. See the linked execution record.
+A reviewed 2:20 copy and matching captions are private; media publication and any
+further commit/push remain separately gated. See the linked execution record.
+
+## Optional process context planning — December 1, 2026
+
+The owner requested a [context expansion plan](implementation/process-context-expansion-plan.md)
+on `extra-development`, then requested a more ambitious roadmap. It now targets
+a process investigation workspace: context foundation, observed timeline and
+reviewed relationships, execution-environment/provenance panels, richer search,
+optional R-08 arguments and reproducible scenarios. Expanded controlled research
+precedes a concrete R-04 collection/privacy/contract/view decision; later milestones
+have their own identity/access/privacy reviews. The later exact foundation approval
+below permits its bounded implementation; broader context remains unapproved.
+The first [fixture-only research increment](validation/process-context-expansion-research.md)
+is implemented: 21 offline cases, three owned-child sampling runs, quick/leader
+exit and controlled cross-account access. Final normal acceptance passed 13 checks;
+an intentionally failed fixture run passed all 12 applicable cleanup/preservation
+checks while retaining its failed result. Final independent `.60` preservation
+passed 25 checks at `/opt/hids-final60.bntx_ppe/report.json`. Copilot reviewed the
+final native source, reporting no concrete defect. The Python controller remains
+outside its allowed packet prefix and was checked independently. No product runtime
+change, new collection grant, install or Git publication was made.
+
+The [identity/pressure continuation](validation/process-context-identity-pressure.md)
+now passed 21 guarded checks, including nonleader exec, reparenting, a controlled
+credential drop, 12 synthetic binding examples, IO/FD/allocation faults and
+separate-queue overload. Deliberately failed ordinary/credential fixture runs
+retained failed status with all 18/19 applicable checks passing. Copilot reviewed
+the final anchored native source/model with no concrete defect after its design
+review prompted explicit revocation/capacity clarifications. Final independent
+`.60` preservation again passed all 25 checks at `/opt/hids-final60.gjgyli0q/report.json`.
+The resulting
+[R-04 foundation decision packet](implementation/process-context-foundation-review.md)
+proposes default-off sampled observations, separate unprivileged reader/backend,
+private store and fresh view scope. The owner **approved the exact packet** on
+December 1 for implementation and disposable controlled Ubuntu guest acceptance.
+The scoped foundation is now implemented and accepted in the separately approved
+test VM, as recorded below. Original-workload context activation, arguments,
+graph/rule meanings, other Mac changes and commits/pushes remain excluded.
+Preserve installed `.60` and its real state.
+
+The [implementation/acceptance record](validation/process-context-foundation.md)
+tracks the current work and failed attempts. Native/Python/HTTP/client regressions,
+eight synthetic browser phases, real SQLite FULL/eight process-crash boundaries,
+read-only/free-space refusals, zero-capability control-metadata access and native
+producer IPC have passed their scoped gates. Candidate `.75` passed native /
+dashboard workflows, isolated fresh18/upgrade20, 861 Python, 319 native sampler and
+1,883 cross-language cases. The earlier nested-guest supervision failures remain
+failed; no product timing/resource limit was enlarged.
+
+The owner subsequently approved the exact separate Mac-side UTM VM request.
+[Native-VM acceptance](validation/process-context-native-vm-acceptance.md) passed
+two complete **42-check** actual context trials: fresh consent, actual sampled
+values/provenance, zero-capability roles/resources, old-token denial, frozen HTTPS,
+confirmed Stop, filesystem isolation, reader-crash/core-continuation and ordinary
+Start without reused context consent. After a documented UTM 5.0.8 reboot failure,
+a compatibility setting on only the new VM preserved HVF/two CPUs/2 GiB and passed
+the second complete trial plus **two unassisted reboots** with exact retained
+data/IDs/keys/choices and no collection restart. Failed/assisted attempts stay
+distinct. No original VM activation, reboot or configuration change occurred.
+
+The new test VM and earlier emulator are stopped and retained. Private test
+outputs are about 4.50 GiB, within 12 GiB; credentials are private and the whole
+lab directory is verified ignored by the enclosing home Git repository. Linux 2
+still runs installed `.60` with collection stopped. Independent original
+preservation passed all **25** checks again at
+`/opt/hids-final60.ivn05v4i/report.json`, including the exact installed payload,
+original records/keys/empty revision-26 choices and all 22 installers. The final
+runtime inputs match the tested `.75`; later changes are documentation only.
+All work remains uncommitted on `extra-development`. CE-3 relationships/composed
+access and wider fields need a separate review; this is no event-time identity or
+whole-product release claim.
+
+December 2: the [CE-3A process investigation packet](implementation/process-investigation-review.md)
+was prepared and received restricted Copilot design review with no concrete defect.
+It proposes event dossiers, request-linked sample cards, storage-order browsing
+and explicitly number-based navigation over a new exclusive combined read scope.
+No entity/lifetime/verified-parent claim, graph, new collection or rule is proposed.
+The owner subsequently answered continue to the explicit implementation/new-
+permission request, approving this exact bounded slice and its controlled tests.
+[Implementation and verification](validation/process-investigation-implementation.md)
+passed bounded functional acceptance on candidate **`.77`**: 876 Python tests,
+17 dashboard workflow phases, nine synthetic browser phases, fresh18/upgrade20,
+51 installed checks and seven actual sandboxed HTTPS browser assertions. The new
+exclusive scope supplies event dossiers, exact request-linked sample cards and
+number-only/recorded-parent browsing. A warm repeated source trial hit the existing
+50-ms supervision target and failed closed; the final quiet-start trial passed.
+This is not continuous-sampling reliability, an entity graph or original Linux 2
+workload activation. Stable `.60` remains installed there; see the linked evidence
+for failed receipts, exact pins, retained-data and cleanup results.
+The final 30.981-second unassisted reboot retained all data with no authority;
+the test VM is now powered off and retained. Original `.60` final25 passed again
+at `/opt/hids-final60.07xcdln_/report.json`, with all 22 installers and original
+records/keys/empty choices intact. Work remains uncommitted on `extra-development`.
+
+December 2 timing follow-up **`.80`** passed [bounded receipt/scheduling acceptance](validation/process-context-deadline.md).
+Complete reader replies are timed before backend validation, and a sample cannot
+claim to end after its reply arrived. The optional slice now refills every 2 ms
+at the same 50% CPU allowance; native20-ms / reader50-ms / age250-ms, memory/tasks,
+admission, fields, privileges and source/rule meanings stay unchanged. Passed
+882 Python / 17 dashboard phases, fresh18/upgrade20, twelve installed IPC cases,
+two uninstrumented full 52-check live trials with seven browser assertions each,
+and two unassisted preservation reboots. The byte-identical nine-phase frontend
+receipt was reused explicitly. Earlier failures remain failed; this is best-effort
+controlled acceptance, not lossless/continuous monitoring. The test VM is now
+powered off and retained; original `.60` final25 passed again at
+`/opt/hids-final60.ycll3uhp/report.json`. No commit/push or original promotion.
 
 ## Portfolio priority — November 23, 2026
 

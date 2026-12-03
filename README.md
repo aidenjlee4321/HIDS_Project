@@ -40,6 +40,24 @@ The current portfolio build also brings saved activity ahead of long explanation
 and groups the operator menu while preserving existing permissions and confirmations.
 [Validation and remaining presentation gates](docs/validation/portfolio-polish.md).
 
+Further work on `extra-development` adds optional, separately authorized sampled
+executable and numeric-user observations in a protected context view. The
+[controlled Ubuntu acceptance](docs/validation/process-context-native-vm-acceptance.md)
+passed actual sampling, isolation, reader-failure recovery and reboot checks.
+Observation times, field availability and unverified historical association stay
+explicit. The installed `.60` portfolio checkpoint remains preserved.
+The separately authorized [process investigation workspace](docs/validation/process-investigation-implementation.md)
+now adds event dossiers, exact request-linked sample cards and explicitly number-based
+navigation. Controlled `.77` acceptance passed; a retained warm-run sampling timeout
+limits reliability claims. No process lifetime, verified parent entity or new rule is inferred.
+The [`.80` timing follow-up](docs/validation/process-context-deadline.md) adds complete-reply
+validation and finer scheduling at the same resource allowance; two ordinary
+controlled live/browser runs and reboot-preservation checks passed.
+The [`.83` reliability follow-up](docs/validation/process-context-reliability.md)
+adds verified worker ownership and Stop confirmation without extra privileges.
+Its ten-case workload matrix, actual HTTPS trial and post-boot quiet check passed;
+rapid-exit/burst gaps and bounded storage remain explicit limitations.
+
 ## Interface example
 
 ![Dashboard process detail showing a synthetic exit event and explicit missing-data limitations](docs/images/synthetic-process-detail.png)

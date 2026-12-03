@@ -21,7 +21,8 @@ void status_ack(const Json& reply,const std::string& producer){
 std::string identifier(){return pilot::uuid_v4([](void* p,std::size_t n)->ssize_t{return ::getrandom(p,n,0);});}
 }
 int run(process::ConnectorIo& io,Stream& stream,Queue& queue,const Json& source,const std::string& producer,
- const std::function<bool()>& cancelled,const std::function<void()>& started,const std::function<bool()>& completed){
+ const std::function<bool()>& cancelled,const std::function<void()>& started,const std::function<bool()>& completed,
+ const std::function<void(const Json&)>& optional_observer,const std::function<void()>& optional_tick){
  process::Collector collector(io,queue);const char* reason="stopped";bool failure=false;
  try{
   status_ack(stream.exchange(status(queue,source,producer,false,"none",false)),producer);
@@ -30,6 +31,8 @@ int run(process::ConnectorIo& io,Stream& stream,Queue& queue,const Json& source,
   if(started)started();
   auto heartbeat=std::chrono::steady_clock::now();
   while(!cancelled()){
+   // Optional work is outside the native callback and cannot fail this source.
+   if(optional_tick)try{optional_tick();}catch(...){}
    collector.poll_once(std::chrono::milliseconds(10));
    if(queue.failed)throw pilot::Invalid(queue.reason);
    if(queue.status.state==process::State::unavailable)throw pilot::Invalid("source_failed");
@@ -46,6 +49,7 @@ int run(process::ConnectorIo& io,Stream& stream,Queue& queue,const Json& source,
     const Json stored={{"protocol_version",1},{"message_type","ack"},{"event_id",event["event_id"]},{"result","stored"}};
     auto duplicate=stored;duplicate["result"]="duplicate";
     if(reply.dump()!=stored.dump()&&reply.dump()!=duplicate.dump())throw pilot::Invalid("transport_failed");
+    if(optional_observer)try{optional_observer(event);}catch(...){}
    }
    if(completed&&completed())break;
    if(std::chrono::steady_clock::now()-heartbeat>=std::chrono::seconds(1)){

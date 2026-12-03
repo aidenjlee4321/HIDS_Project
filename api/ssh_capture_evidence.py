@@ -148,9 +148,15 @@ def capture(sample_id,*,started,checked_at,boot,entry,selected):
 
 MOUNT_DIR=Path('/run/systemd/system/hids-dashboard.service.d')
 MOUNT_TEXT='[Service]\nBindReadOnlyPaths=-/etc/hids/dashboard-ssh-evidence.json\n'
-def configure_mount(enabled):
+def configure_mount(enabled,*,context=False,investigation=False):
     """Own fixed volatile drop-in only; never modify unknown overrides."""
-    path=MOUNT_DIR/'50-hids-ssh-evidence.conf';pending=MOUNT_DIR/'50-hids-ssh-evidence-reload.pending'
+    require(type(context) is bool and type(investigation) is bool and not(context and investigation))
+    prefix='50-hids-process-context' if context else '50-hids-ssh-evidence'
+    text='[Service]\nBindReadOnlyPaths=-/var/lib/hids/process-context\n' if context else MOUNT_TEXT
+    if investigation:
+        prefix='50-hids-process-investigation'
+        text='[Service]\nBindReadOnlyPaths=-/var/lib/hids/process -/var/lib/hids/process-context\nInaccessiblePaths=-/var/lib/hids/m4 -/var/lib/hids/ssh -/var/lib/hids/ssh-findings -/etc/hids/dashboard-status.json -/etc/hids/dashboard-ssh-evidence.json\n'
+    path=MOUNT_DIR/(prefix+'.conf');pending=MOUNT_DIR/(prefix+'-reload.pending')
     if not enabled and not os.path.lexists(path) and not os.path.lexists(pending):return
     require(os.getuid()==os.geteuid()==0)
     parent=MOUNT_DIR.parent
@@ -170,13 +176,13 @@ def configure_mount(enabled):
         finally:os.close(directory)
     if os.path.lexists(pending):mark_pending()
     if os.path.lexists(path):
-        s=path.lstat();require(stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o644 and path.read_text()==MOUNT_TEXT)
+        s=path.lstat();require(stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o644 and path.read_text()==text)
         if not enabled:mark_pending();path.unlink()
     elif enabled:
         require(not [p for p in MOUNT_DIR.iterdir() if p!=pending])
         fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644)
         try:
-            os.fchmod(fd,0o644);raw=MOUNT_TEXT.encode();offset=0
+            os.fchmod(fd,0o644);raw=text.encode();offset=0
             while offset<len(raw):
                 n=os.write(fd,raw[offset:]);require(n>0);offset+=n
             os.fsync(fd)

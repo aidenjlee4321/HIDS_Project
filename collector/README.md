@@ -220,3 +220,28 @@ trial passed through independent Python validation and private SQLite.
 payload-printing CLI, enrichment or automatic restart is added. The actual
 production source remains explicitly selected/root-started; sustained operation,
 protected process UI and complete distribution are still later gates.
+
+## Approved optional sampled context foundation
+
+`src/context/` implements the separately approved R-04 development path. It is
+default-off, requires fresh `SAMPLE CONTEXT` and `START` confirmations, and keeps
+the existing lifecycle envelopes and acknowledgements independent. The producer
+offers newly admitted fork/exec TGIDs through bounded nonblocking IPC. A separate
+zero-capability C++ reader anchors fixed `stat`, `status` and `exe` reads to a held
+proc directory; Python validates and retains the separate closed contract.
+
+Executable-link bytes and numeric UIDs describe the later lookup. Endpoint
+consistency is a witness, not proof of the historical event actor or executable;
+historical event association is always `unverified`. No arguments, environment,
+working directory, ancestor walks or new privileges are included. Known changes
+withhold values; denied, exited, old and budget-limited results remain explicit.
+
+The optional workers share a 128-MiB/eight-task/50-percent CPU slice with a 10-ms
+scheduling period. Time checks remain 20 ms between sampling operations and a
+50-ms supervision target; neither is a hard syscall cancellation guarantee.
+Native cold setup finishes before opening the lifecycle connection. Timestamp
+validation is initialized before the reader connects to timed work. Check
+[the exact contract](../docs/implementation/process-context-foundation-review.md)
+and [current acceptance status](../docs/validation/process-context-foundation.md)
+before claiming a tested artifact or actual capture acceptance. Synthetic IPC,
+sampler and browser passes alone do not close the live guest gate.

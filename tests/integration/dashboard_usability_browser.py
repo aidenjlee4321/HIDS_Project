@@ -48,8 +48,10 @@ try:
   checks['thread_exit_not_whole_process_claim']= 'does not establish that every thread' in page.get_by_test_id('readable-detail').inner_text()
   page.get_by_test_id('technical-record').locator('summary').click();expect(page.get_by_test_id('detail').locator('pre')).to_be_visible();expect(page.get_by_test_id('detail').locator('pre')).to_contain_text('18446744073709551615');checks['lossless_raw_record_available']=True
   page.get_by_test_id('technical-record').locator('summary').click()
-  metrics=page.get_by_test_id('detail').evaluate('(e)=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,viewport:innerHeight,scroll:scrollY})')
-  checks['click_loaded_detail']=True;checks['detail_heading_visible']=0<=metrics['top']<metrics['viewport'];checks['detail_receives_keyboard_focus']=focused_on_load;report['after_process_click']=metrics
+  # Expanding/collapsing raw details may move the section border a few pixels
+  # through browser scroll anchoring. The named heading is the visibility target.
+  metrics=page.get_by_test_id('detail').get_by_role('heading',name='Selected record',exact=True).evaluate('(e)=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,viewport:innerHeight,scroll:scrollY})')
+  checks['click_loaded_detail']=True;checks['detail_heading_visible']=0<=metrics['top'] and metrics['bottom']<=metrics['viewport'];checks['detail_receives_keyboard_focus']=focused_on_load;report['after_process_click']=metrics
   page.get_by_test_id('detail').screenshot(path=str(work/'readable-desktop.png'))
   page.get_by_role('button',name='Back to selected row',exact=True).click();expect(page.get_by_test_id('detail')).to_have_count(0);checks['back_returns_keyboard_focus']=page.get_by_test_id('process-event').first.evaluate('(e)=>document.activeElement===e')
   page.get_by_test_id('event').first.click();expect(page.get_by_test_id('detail').locator('pre')).to_contain_text('native_identity');checks['audit_button_loads']=True

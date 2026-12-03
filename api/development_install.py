@@ -10,6 +10,8 @@ import sys
 import uuid
 
 UNITS=('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket','hids-ssh-runtime.service','hids-ssh-backend.socket','hids-ssh-backend.service','hids-journal.service','hids-ssh-evaluate.service')
+CONTEXT_UNITS=('hids-context-reader.service','hids-context-backend.service','hids-context-requests.socket','hids-context-reader.socket')
+UNITS=(*UNITS,*CONTEXT_UNITS)
 ROOTS=('/opt/hids-dashboard','/opt/hids-process-pipeline','/opt/hids-ssh-pipeline')
 
 
@@ -46,8 +48,11 @@ def preflight():
             require(not Path('/usr/lib/systemd/system',name).exists())
     if not Path('/opt/hids-ssh-pipeline/R07_COMPONENT').exists():
         require(not Path('/var/lib/hids/ssh-findings').exists() and not Path('/run/hids/ssh-rule').exists() and not Path('/usr/lib/systemd/system/hids-ssh-evaluate.service').exists())
+    if not Path('/opt/hids-process-pipeline/R04_COMPONENT').exists():
+        require(not any(Path(path).exists() or Path(path).is_symlink() for path in ('/var/lib/hids/process-context','/run/hids/context','/run/hids/context-control','/run/hids/context-backend','/run/hids/context-reader')))
+        require(not any(Path('/usr/lib/systemd/system',name).exists() for name in (*CONTEXT_UNITS,'hids-context.slice')))
     # Refuse unknown local unit overrides instead of overwriting or bypassing them.
-    for name in UNITS:
+    for name in (*UNITS,'hids-context.slice'):
         require(not Path('/etc/systemd/system',name).exists() and not Path('/run/systemd/system',name).exists())
         require(not Path('/etc/systemd/system',name+'.d').exists() and not Path('/run/systemd/system',name+'.d').exists())
     for name in ('hids-ingest','hids-process','hids-journal'):
@@ -113,6 +118,9 @@ def configure():
     for root in ROOTS:
         require(Path(root,'DEVELOPMENT_PACKAGE').is_file());safe(root,True)
     safe('/usr/lib/tmpfiles.d/hids-ssh.conf')
+    safe('/opt/hids-process-pipeline/R04_COMPONENT')
+    safe('/opt/hids-process-pipeline/context-reader')
+    for name in (*CONTEXT_UNITS,'hids-context.slice'):safe('/usr/lib/systemd/system/'+name)
     for name in ('hids-ingest','hids-process','hids-journal'):
         try:pwd.getpwnam(name)
         except KeyError:subprocess.run(['/usr/sbin/useradd','--system','--user-group','--no-create-home','--home-dir','/nonexistent','--shell','/usr/sbin/nologin',name],check=True)
@@ -134,6 +142,7 @@ def configure():
         from engine.ingestion.m2_service import load_config
         cfg=load_config(ssh_config);require(cfg['max_records']==100 and cfg['max_pages']==4096)
     directory('/var/lib/hids/process',0o700,backend.pw_uid,backend.pw_gid)
+    directory('/var/lib/hids/process-context',0o700,backend.pw_uid,backend.pw_gid)
     directory('/etc/hids/setup',0o750,0,backend.pw_gid)
     path=Path('/var/lib/hids/install.json')
     if not path.exists():write(path,dict(version=1,installation_id=str(uuid.uuid4())))

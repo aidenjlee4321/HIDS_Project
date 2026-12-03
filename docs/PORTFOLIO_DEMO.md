@@ -10,6 +10,13 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 
 Updated December 1, 2026.
 
+December 2 work ordering follows the owner's
+[current limitation priorities](implementation/product-utility-roadmap.md#current-limitation-priorities).
+Complete independent reliability, accessibility, reproducibility and private
+presentation preparation before work needing owner participation or approval.
+The manual and publication acceptance gates below remain required for their
+respective claims; a pending gate does not block unrelated approved preparation.
+
 **Destination:** a reliable, understandable portfolio demonstration with a short
 recording and accurate repository materials. General product readiness remains
 deferred. This is a plan; documenting a phase does not mark it implemented or

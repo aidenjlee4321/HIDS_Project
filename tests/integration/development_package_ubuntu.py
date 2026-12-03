@@ -229,19 +229,21 @@ store.interval(v["interval"],v["producer"]);print("ready",flush=True);sys.stdin.
             # synthetic stale metadata, without replacing the native binary.
             cfgpath.write_text(json.dumps(dict(cfg,binary_sha256='0'*64)))
         second=command('/usr/bin/dpkg','-i','/upgrade.deb' if upgrade else '/input.deb');Path('/tmp/upgrade.log').write_text(second.stdout+second.stderr)
-        checks['reinstall_preserves_data_ids_keys_choices']=all(sha(p)==h for p,h in before.items()) and Path('/var/lib/hids/install.json').read_bytes()==identity and Path('/etc/hids/setup/selection-0001.json').read_bytes()==selection
+        expected_cfg=dict(cfg,binary_sha256=sha('/opt/hids-process-pipeline/process-collector'))
+        checks['reinstall_preserves_data_ids_keys_choices']=all(sha(p)==h for p,h in before.items() if p!=str(cfgpath)) and json.loads(cfgpath.read_bytes())==expected_cfg and Path('/var/lib/hids/install.json').read_bytes()==identity and Path('/etc/hids/setup/selection-0001.json').read_bytes()==selection
         require_uuid=__import__('uuid').UUID;checks['per_install_identifiers']=require_uuid(cfg['source_id']).version==4 and require_uuid(json.loads(identity)['installation_id']).version==4
         report['source_id_sha256']=hashlib.sha256(cfg['source_id'].encode()).hexdigest()
         report['synthetic_fixture_events']=3
         if upgrade:
             archived=[json.loads(p.read_text()) for p in Path('/etc/hids/process-config-history').glob('*.json')]
-            checks['installed_hash_update_preserves_identity_limits']=json.loads(cfgpath.read_text())==cfg and any(v==dict(cfg,binary_sha256='0'*64) for v in archived)
+            checks['installed_hash_update_preserves_identity_limits']=json.loads(cfgpath.read_text())==expected_cfg and any(v==dict(cfg,binary_sha256='0'*64) for v in archived)
+            before[str(cfgpath)]=sha(cfgpath) # The independently verified installed binary hash is the only permitted active-config change.
             downgrade=subprocess.run(['/usr/bin/dpkg','-i','/input.deb'],capture_output=True,text=True,timeout=30)
             checks['downgrade_refused_without_data_change']=downgrade.returncode!=0 and all(sha(p)==h for p,h in before.items())
         import importlib
         from api import development_install
         development_install=importlib.reload(development_install)
-        report['actual_config_sigkill_cases']=config_crash_checks(development_install,cfg,backend.pw_gid)
+        report['actual_config_sigkill_cases']=config_crash_checks(development_install,expected_cfg,backend.pw_gid)
         checks['config_crash_retry_preserves_ids_limits']=report['actual_config_sigkill_cases']==6
         from api import dashboard_launch
         dashboard_launch=importlib.reload(dashboard_launch)

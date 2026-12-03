@@ -15,6 +15,142 @@ This is the execution map for improving the first installable build. It compleme
 Existing owner approvals remain valid; this planning request does not revoke them
 or require repeated approval for routine work already covered by them.
 
+## Current limitation priorities
+
+Updated December 2, 2026, following the owner's instruction to rank work requiring
+their input below all independently executable work. This order governs upcoming
+work; the older phase inventory below preserves its original decisions and history.
+The current reference is [accepted optional build .83](../validation/process-context-reliability.md),
+while installed demonstration build `.60` remains preserved on Linux 2.
+
+Finish useful preparation independently. A pending approval holds only its
+dependent action; move to the next independent task rather than stopping the
+project. Prepare concrete evidence, proposed contracts, test cases and reviewable
+changes before batching necessary decisions. Existing approvals remain valid;
+planning does not authorize new data, permissions, rule meanings or publication.
+
+**Checkpoint after every step:** the owner's subsequent December 2 instruction
+places a tested, reviewed commit and push between each completed step, regardless
+of the otherwise input-last ordering. Prepare the exact changes and validation,
+request the existing specific Git approval, commit/push on `extra-development`,
+and verify the remote checkpoint before beginning the next step. Do not merge or
+promote the experimental build over `.60`. A commit preserves a reviewed state;
+it does not substitute for passing checks or make failed evidence pass.
+
+### Work that can proceed independently
+
+1. **Measure and strengthen sampling reliability.** Start from the passing `.80`
+   receipts. Use a predeclared, bounded matrix of approved owned fixtures: quiet
+   and bursty activity, short-lived targets, repeated execution, controlled CPU/IO
+   pressure, Stop, expiry and recovery. Measure admitted/rejected work, per-field
+   availability, incomplete outcomes, latency and resource use. Fix reproducible
+   defects within current collection, timing and resource limits. Do not repeat
+   the entire acceptance ladder without a new hypothesis or relevant change.
+
+   Complete when results have explicit workload conditions, lifecycle delivery
+   remains independent, failures retain data and revoke authority safely, and
+   repeatable regressions cover any fixes. Best-effort sampling remains explicit;
+   expanding limits or privilege goes to the decision queue.
+
+   **Delivered December 2:** `.83` completed the bounded matrix, Stop/ownership
+   corrections, actual HTTPS trial and post-boot quiet/revocation checks. The
+   [evidence](../validation/process-context-reliability.md) retains sampling gaps,
+   failures and capacity refusals. The required Git checkpoint is next; priority
+   2 starts after its approved commit/push is verified.
+
+2. **Improve accessibility and explanations using existing information.** Address
+   demonstrated gaps in keyboard navigation, focus, labels, contrast, enlarged
+   text and narrow layouts. Make snapshot scope, truncation, unavailable fields
+   and time roles easy to understand. In particular, replace the unlinked-sample
+   claim that the requesting event is absent with wording that also covers an
+   existing event whose source/request details do not match. Preserve uncertainty
+   rather than inferring why a sample is missing. Clarify the existing fresh-root
+   reopening workflow for newer data.
+
+   Complete when affected critical flows pass automated keyboard/semantic and
+   200-percent narrow-layout checks, late responses cannot restore logged-out
+   data, and labels agree with actual evidence. Show observation, receipt and
+   sampling times distinctly; keep unavailable calendar activity time unavailable.
+   Human and screen-reader acceptance remain in the deferred queue.
+
+3. **Make the supported installation and demonstration reproducible.** Prepare
+   a small controlled scenario pack using already approved fixtures and existing
+   fields, dependency/input manifests, clear prerequisites, installation/upgrade
+   instructions, failure guidance and private artifact checksums. Exercise the
+   existing approved clean-install/upgrade environments. Keep fixture setup
+   separate from Linux 2's retained records and credentials, and preserve host
+   identity guards and fixed protected product paths.
+
+   Complete when the documented Ubuntu ARM64 lab workflow can reproduce useful
+   observations and honest unavailable states from disposable fixture data, with
+   exact inputs and stopped-source cleanup. This does not claim compatibility
+   with untested architectures, distributions or machines.
+
+4. **Finish automated portfolio preparation and a reviewable checkpoint.** Align
+   the README, architecture, capability matrix, operator guide, walkthrough and
+   presentation notes with the chosen tested artifact. Prepare private, inspected
+   demonstration material using synthetic or already approved controlled data.
+   Use focused Copilot source review, targeted verification and explicitly pinned
+   reuse of unchanged tests. Prepare the exact proposed commit contents and
+   release handoff without committing, pushing, publishing or promoting a build
+   over the original installation.
+
+   Complete when features, limitations and tested environments agree across the
+   materials, private information is excluded, and the owner's later review can
+   approve a concrete result. Manual presentation acceptance is not inferred.
+
+5. **Prepare the remaining feature decisions without implementing them.** Reuse
+   existing studies and sanitized synthetic models to investigate process lifetime
+   ambiguity, PID reuse, parent relationships and what trustworthy event-time
+   information would require. Draft candidate rule meanings and benign/negative
+   fixtures, richer-context/search/refresh access contracts, and a compatibility
+   test matrix. Specify privacy, bounds, failure behavior and the smallest useful
+   increment for each proposal. Keep unrelated decisions separately selectable.
+
+   Complete when each remaining limitation has an evidence-backed proposal and
+   acceptance criteria. No real identity graph, new source field, new rule,
+   broader query/refresh surface or historical enrichment is implemented here.
+
+### Work deferred until owner input
+
+All of the following ranks below items 1–5. Order within this deferred queue
+favors finishing the portfolio presentation before additional product scope.
+
+6. **Personal walkthrough and human accessibility acceptance.** Provide a concise
+   ready-to-run script and a small batch of specific checks for the owner or an
+   agreed human tester. Finish the longer walkthrough and human/assistive-
+   technology checks without treating automated results as equivalent.
+
+7. **Promotion and publication.** Per-step commits/pushes follow the checkpoint
+   rule above instead of waiting here. Request installation-promotion and
+   media/release destinations separately as needed.
+   Do not replace original `.60`, activate context against its workload, or make
+   Mac system changes without the applicable authorization.
+
+8. **Process lifetime, relationships and activity-time semantics.** Obtain the
+   required architecture decisions before implementing durable process identity,
+   parent/lifetime edges or a clock-calibration/time-estimate contract. Keep PID
+   groups and reported parent numbers useful meanwhile. Calendar activity time
+   may require new source evidence; it cannot be repaired by renaming receipt time.
+
+9. **Broader data, detection and viewing.** Obtain separate decisions for new
+   collected fields or sources, exact new rule meanings, context-aware searches,
+   exports or live/automatic refresh. Current viewing rights remain unchanged.
+   Arguments stay default-off behind their independent privacy decision;
+   environment/memory collection and automatic remediation remain excluded.
+   A frozen view's limitations are explained independently in item 2.
+
+10. **Expanded platform and release commitments.** Agree on additional supported
+    systems and any new VM, hardware, storage, Mac change or material budget needed
+    outside current approvals, then execute the prepared compatibility matrix.
+    Independent preparation and testing that already fit the approved lab belong
+    in item 3 and must not wait for this decision.
+
+An unresolved safety problem needing the owner's attention, or the existing
+pause-at-18-percent-weekly-remaining checkpoint, still takes precedence. Routine
+fixes, ordinary test-VM access and already approved reversible work do not create
+new permission checkpoints. This update changes planning/documentation only.
+
 ## Outcome we are working toward
 
 A user should be able to open HIDS, understand whether it is watching, find a
@@ -221,13 +357,31 @@ empty versus unavailable is clear, and authorized data erases on logout/expiry.
 
 ## Phase 4 — Add best-effort process context safely
 
+December 1 planning follow-up: [process context expansion sequence and approval gates](process-context-expansion-plan.md).
+The broader `extra-development` roadmap targets a process investigation workspace,
+including separately reviewed relationships, execution-environment/provenance,
+search and optional arguments. It starts with expanded controlled evidence; it
+does not approve product collection, change the v0.1/v0.2 boundary or supersede
+the limits below. Later graph/relationship and R-08 work retain their own gates.
+
+Later December 1 decision: the owner approved the exact
+[R-04 foundation](process-context-foundation-review.md). Its bounded implementation
+has passed [scoped controlled native-VM acceptance](../validation/process-context-native-vm-acceptance.md),
+after separately approved Mac-side VM creation. The
+[chronological record](../validation/process-context-foundation.md) preserves the
+earlier failed nested-guest trials. This supersedes the historical deferral only
+for the approved fields, consent, isolation and controlled-guest scope; original
+Linux 2 workload activation and CE-3–6 expansion remain excluded.
+
 November 15 evidence: [controlled native study](../research/process-context-feasibility.md)
 passed two fixture runs but found cross-UID executable denial and executable
-changes within a pinned start identity. Production context is deferred; no new
-fields or privileges are approved. Advance the permitted existing-log path below.
+changes within a pinned start identity. At that checkpoint production context was
+deferred and no new fields or privileges were approved. That historical deferral
+does not override the later exact R-04 approval above.
 
 **Deliver, subject to R-04:** executable path, real/effective user IDs and a scoped
-process-start identifier/context-sampling witness when accessible. Preserve source
+endpoint-start-tick sampling witness when accessible, with no entity/event-time
+identity claim. Preserve source
 bytes, existing native fields and explicit missing/race reasons. Numeric IDs remain
 authoritative; friendly name lookup is separate optional presentation work.
 

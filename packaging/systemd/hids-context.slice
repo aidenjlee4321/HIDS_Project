@@ -1,0 +1,7 @@
+[Unit]
+Description=HIDS optional sampled process context resource boundary
+[Slice]
+MemoryMax=128M
+TasksMax=8
+CPUQuota=50%
+CPUQuotaPeriodSec=2ms

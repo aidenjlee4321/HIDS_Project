@@ -47,6 +47,8 @@ def stop():
     system('stop',*UNITS)
     from api.ssh_capture_evidence import configure_mount
     configure_mount(False)
+    configure_mount(False,context=True)
+    configure_mount(False,investigation=True)
     # Only the fixed viewer units; never a source or the caller's browser.
     subprocess.run(['/usr/bin/systemctl','reset-failed',*UNITS],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
 
@@ -120,9 +122,11 @@ def wait_ready(cert):
         reap_probe();raise
 
 
-def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=False,with_ssh_findings=False,with_ssh_evidence=False):
+def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=False,with_ssh_findings=False,with_ssh_evidence=False,with_process_context=False,with_process_investigation=False):
     if os.getuid()!=os.geteuid() or os.getuid()!=0:raise Denied()
     if type(with_status) is not bool or type(with_search) is not bool:raise Denied()
+    if type(with_process_investigation) is not bool or with_process_investigation and (selected or bindings or with_status or with_search or with_ssh or with_ssh_findings or with_ssh_evidence or with_process_context):raise Denied()
+    if type(with_process_context) is not bool or with_process_context and (selected or bindings or with_status or with_search or with_ssh or with_ssh_findings or with_ssh_evidence):raise Denied()
     if type(with_ssh_evidence) is not bool or with_ssh_evidence and (not with_status or with_search or with_ssh or with_ssh_findings):raise Denied()
     if type(with_ssh) is not bool or with_ssh and not(with_status and with_search):raise Denied()
     if type(with_ssh_findings) is not bool or with_ssh_findings and not with_ssh:raise Denied()
@@ -137,7 +141,9 @@ def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=Fal
     ssh_selected=recent('ssh') if with_ssh else []
     if with_ssh:cfg['ssh']=None
     if with_ssh_findings:cfg['ssh_findings']=None
-    for family,path,field,values in [('ssh_findings',Path('/var/lib/hids/ssh-findings/store.sqlite'),'selected',ssh_selected if with_ssh_findings else []),('ssh',Path('/var/lib/hids/ssh/store.sqlite'),'selected',ssh_selected),('process',Path('/var/lib/hids/process/store.sqlite'),'selected',selected),('history',Path('/var/lib/hids/m4/store/handoff.sqlite'),'bindings',bindings)]:
+    if with_process_context:cfg.update(version=8,context=None)
+    if with_process_investigation:cfg.update(version=9,context=None);selected=recent('process')
+    for family,path,field,values in [('context',Path('/var/lib/hids/process-context/store.sqlite'),'selected',recent('context') if with_process_context or with_process_investigation else []),('ssh_findings',Path('/var/lib/hids/ssh-findings/store.sqlite'),'selected',ssh_selected if with_ssh_findings else []),('ssh',Path('/var/lib/hids/ssh/store.sqlite'),'selected',ssh_selected),('process',Path('/var/lib/hids/process/store.sqlite'),'selected',selected),('history',Path('/var/lib/hids/m4/store/handoff.sqlite'),'bindings',bindings)]:
         if not values:continue
         # Missing/unsafe data does not prevent a working family or authorization.
         try:
@@ -160,6 +166,10 @@ def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=Fal
             # The backend is stopped; its optional file is bound only at start.
             from api.ssh_capture_evidence import configure_mount
             configure_mount(True)
+        if with_process_context or with_process_investigation:
+            from api.ssh_capture_evidence import configure_mount
+            if with_process_investigation:configure_mount(True,investigation=True)
+            else:configure_mount(True,context=True)
         if with_status:
             # A fresh mode/nonce is chosen only by this explicit root invocation.
             # Failure leaves history usable and cannot reuse an earlier sample.
@@ -245,9 +255,9 @@ def browser(user,binary,certutil,cert,*,temporary_userns=False,headless_check=Fa
 
 def recent(family):
     # Explicit root CLI metadata selection only. No HTTP-supplied path or SQL.
-    if family not in ('process','history','ssh') or os.getuid()!=0:raise Denied()
+    if family not in ('process','history','ssh','context') or os.getuid()!=0:raise Denied()
     backend=pwd.getpwnam('hids-ingest')
-    path='/var/lib/hids/process/store.sqlite' if family=='process' else '/var/lib/hids/ssh/store.sqlite' if family=='ssh' else '/var/lib/hids/m4/store/handoff.sqlite'
+    path='/var/lib/hids/process-context/store.sqlite' if family=='context' else '/var/lib/hids/process/store.sqlite' if family=='process' else '/var/lib/hids/ssh/store.sqlite' if family=='ssh' else '/var/lib/hids/m4/store/handoff.sqlite'
     try:
         location=Path(path);info=location.lstat();parent=location.parent.lstat()
         if location.resolve()!=location or not stat.S_ISREG(info.st_mode) or info.st_uid!=backend.pw_uid or info.st_nlink!=1 or stat.S_IMODE(info.st_mode)!=0o600 or parent.st_uid!=backend.pw_uid or stat.S_IMODE(parent.st_mode)!=0o700:return []
@@ -256,8 +266,9 @@ def recent(family):
 from pathlib import Path
 p=Path(sys.argv[1]);db=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True,timeout=.05);db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,65536);db.execute("PRAGMA query_only=ON");db.execute("PRAGMA trusted_schema=OFF");deadline=time.monotonic()+2;db.set_progress_handler(lambda:int(time.monotonic()>=deadline),1000)
 try:
- if sys.argv[2]=="process":
-  values=db.execute("SELECT typeof(source_id),length(CAST(source_id AS BLOB)),substr(source_id,1,37),typeof(activation_id),length(CAST(activation_id AS BLOB)),substr(activation_id,1,37) FROM process_events GROUP BY source_id,activation_id ORDER BY max(ordinal) DESC LIMIT 2").fetchall()
+ if sys.argv[2] in ("process","context"):
+  table="context_samples" if sys.argv[2]=="context" else "process_events"
+  values=db.execute("SELECT typeof(source_id),length(CAST(source_id AS BLOB)),substr(source_id,1,37),typeof(activation_id),length(CAST(activation_id AS BLOB)),substr(activation_id,1,37) FROM "+table+" GROUP BY source_id,activation_id ORDER BY max(ordinal) DESC LIMIT 2").fetchall()
   assert all(a==d=="text" and b==e==36 for a,b,c,d,e,f in values);out=[dict(source_id=c,activation_id=f) for a,b,c,d,e,f in values]
  elif sys.argv[2]=="ssh":
   values=db.execute("SELECT typeof(source),length(CAST(source AS BLOB)),substr(source,1,37),typeof(activation),length(CAST(activation AS BLOB)),substr(activation,1,37) FROM activations ORDER BY authorized_at DESC,activation DESC LIMIT 2").fetchall()
@@ -272,7 +283,7 @@ finally:db.close()
         result=subprocess.run(role_command(backend,'/usr/bin/python3','-I','-B','-c',script,path,family),capture_output=True,text=True,timeout=3,check=True)
         if len(result.stdout)>1024:raise Denied()
         value=json.loads(result.stdout)
-        if family in ('process','ssh'):
+        if family in ('process','ssh','context'):
             if value:selection(value)
         elif type(value) is not list or len(value)>2 or any(type(v) is not str or not re.fullmatch('[0-9a-f]{64}',v) for v in value):raise Denied()
         return value
@@ -287,7 +298,11 @@ def main():
     p.add_argument('--with-ssh',action='store_true',help='Explicitly include bounded retained SSH messages; requires status and search')
     p.add_argument('--with-ssh-findings',action='store_true',help='Explicitly include manually evaluated SSH findings; requires SSH, status and search')
     p.add_argument('--with-ssh-evidence',action='store_true',help='Explicitly authorize one SSH capture-evidence sample; requires status and excludes search/SSH history')
+    p.add_argument('--with-process-context',action='store_true',help='Fresh authorization for a context-only frozen snapshot; excludes other history/status/search flags')
+    p.add_argument('--with-process-investigation',action='store_true',help='Fresh exclusive authorization for the bounded process/context workspace')
     a=p.parse_args()
+    if a.with_process_investigation and (a.process or a.binding or a.recent_process or a.retained_audit or a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings or a.with_ssh_evidence or a.with_process_context):p.error('--with-process-investigation requires a separate investigation session')
+    if a.with_process_context and (a.process or a.binding or a.recent_process or a.retained_audit or a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings or a.with_ssh_evidence):p.error('--with-process-context requires a separate context-only session')
     if a.with_ssh_evidence and (not a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings):p.error('--with-ssh-evidence requires --with-status and excludes search/SSH-history flags')
     if a.with_ssh_findings and not a.with_ssh:p.error('--with-ssh-findings requires --with-ssh')
     if a.with_ssh and not(a.with_status and a.with_search):p.error('--with-ssh requires --with-status --with-search')
@@ -313,9 +328,9 @@ def main():
             if bindings:raise Denied()
             bindings=recent('history')
         if a.operation=='prepare':
-            prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence);print('Frozen dashboard prepared. Collection unchanged.');return 0
+            prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation);print('Frozen dashboard prepared. Collection unchanged.');return 0
         try:
-            cert=prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence)
+            cert=prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation)
             browser(user,a.browser,a.certutil,cert,temporary_userns=a.temporary_browser_userns)
         finally:stop()
         print('Dashboard closed and authorization revoked.');return 0

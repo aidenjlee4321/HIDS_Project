@@ -113,14 +113,16 @@ def process_runtime(owned):
         value=p.c.decode(p.trusted(p.STATUS,4096,0o600))
         base={'version','source','activation','generation','state','backend_exit','collector_exit'}
         witness={'runtime_pid','runtime_invocation'}
-        require(type(value['version']) is int and value['version'] in (1,2,3))
+        require(type(value['version']) is int and value['version'] in (1,2,3,4))
         fields=base if value['version']==1 else base|witness
-        if value['version']==3:
+        if value['version'] in (3,4):
             import re
             fields=fields|{'part_invocations'};parts=value['part_invocations']
             require(type(parts) is dict and set(parts)<=set(p.PARTS) and all(type(v) is str and re.fullmatch('[0-9a-f]{32}',v) for v in parts.values()))
+        if value['version']==4:
+            fields=fields|{'context_activation'};require(p.c.uuid_valid(value['context_activation']))
         require(set(value) in (fields,fields|{'forced'}) and all(value[k]==entry[k] for k in ('source','activation','generation')))
-        if value['version'] in (2,3):
+        if value['version'] in (2,3,4):
             import re
             require(type(value['runtime_pid']) is int and value['runtime_pid']>0 and (value['runtime_invocation'] is None or type(value['runtime_invocation']) is str and re.fullmatch('[0-9a-f]{32}',value['runtime_invocation'])))
         require(value['state'] in ('starting','initialized_delivery_unproven','stopped','failed'))
@@ -142,7 +144,7 @@ def ssh_runtime(owned):
         return dict(available=True,last_published_state=value['state'],reason=value.get('reason'),current_monitoring='not_assessed')
     except Exception:return dict(available=False)
 
-def start_process():
+def start_process(*,with_context=False):
     from api.setup_store import root_store
     from api.setup_preflight import assess
     from api.setup_manager import root_lock,manager,Ownership
@@ -154,18 +156,23 @@ def start_process():
         except Exception:
             print('Source-choice storage cannot accept another revision or interrupted write. Start is unavailable; existing files are retained. Use archive-pending after a confirmed stop to archive interrupted files without deleting them.');return 1
     print('Retain native process fork/exec/exit metadata in the private bounded store.')
-    print('No executable/user enrichment or process detection rule. Activity wall time is unavailable.')
+    if with_context:
+        print('Optional future-interval sampling retains executable-link bytes and numeric real/effective UIDs in a separate private bounded store.')
+        print('Paths may expose usernames or project names. Samples never prove the actor at the earlier event. No arguments, scan, detector or historical backfill.')
+        require(input('Enable sampled process context for this new interval only? Type SAMPLE CONTEXT: ')=='SAMPLE CONTEXT')
+    else:print('No executable/user enrichment or process detection rule. Activity wall time is unavailable.')
     print('Saved choices never resume collection after restart. No Ubuntu logging settings change.')
     require(input('Save process-only selection and initialize it now? Type START: ')=='START')
     draft=dict(assessment_id=view['assessment_id'],fingerprint=view['fingerprint'],confirmed=current,selected=['proc_lifecycle'])
-    with root_lock():print(json.dumps(manager().confirm(draft)))
+    with root_lock():print(json.dumps(manager(with_context=True).confirm(draft) if with_context else manager().confirm(draft)))
     return 0
 
 
 def main():
     try:
         require(os.getuid()==os.geteuid()==0 and len(sys.argv)==2 and sys.stdin.isatty() and sys.stdout.isatty())
-        op=sys.argv[1];require(op in ('status','overview','start-process','stop','archive-pending','choose'))
+        op=sys.argv[1];require(op in ('status','overview','start-process','start-process-context','stop','archive-pending','choose'))
+        if op=='start-process-context':return start_process(with_context=True)
         if op=='choose':return choose_sources()
         if op=='start-process':return start_process()
         if op=='archive-pending':
@@ -183,7 +190,8 @@ def main():
             if op=='overview':
                 overview(current,assess(current),Ownership().load());return 0
             view=assess(current);owned=Ownership().load()
-            print(json.dumps(dict(saved_selection=current,owned_intervals=owned,process_runtime=process_runtime(owned),sources=[dict(id=s['id'],preflight=s['preflight'],checks=s['checks']) for s in view['sources']]),indent=2));return 0
+            from engine.ingestion import context_control
+            print(json.dumps(dict(saved_selection=current,owned_intervals=owned,process_runtime=process_runtime(owned),sampled_context_control=context_control.status(),sources=[dict(id=s['id'],preflight=s['preflight'],checks=s['checks']) for s in view['sources']]),indent=2));return 0
     except Exception:
         print('HIDS source request refused or outcome unconfirmed. Inspect status; no automatic retry.',file=sys.stderr);return 1
 if __name__=='__main__':raise SystemExit(main())

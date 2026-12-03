@@ -9,18 +9,24 @@ from api.history_view import ViewError
 LISTS=('/v0/process/events','/v0/history/events','/v0/history/findings')
 
 
-def make_app(authority,assets,process,history,sessions=None,*,status_sample=None,ssh=None,ssh_findings=None,evidence_sample=None):
+def make_app(authority,assets,process,history,sessions=None,*,status_sample=None,ssh=None,ssh_findings=None,evidence_sample=None,context=None,investigation=None):
     # Count conservative family representations plus combined object framing.
     if process is not None and history is not None and process.serialized_bytes+history.serialized_bytes+64>8*1024*1024:
         process=None
     if ssh is not None and sum(v.serialized_bytes for v in (process,history,ssh) if v is not None)+128>8*1024*1024:ssh=None
     if ssh is None or ssh_findings is not None and sum(v.serialized_bytes for v in (process,history,ssh,ssh_findings) if v is not None)+256>8*1024*1024:ssh_findings=None
     state=sessions if sessions is not None else Sessions(scope='dashboard:read')
-    if state.scope not in ('dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence'):raise ValueError('dashboard scope required')
+    if state.scope not in ('dashboard:read','dashboard:inspect','dashboard:search','dashboard:inspect-search','dashboard:ssh','dashboard:ssh-findings','dashboard:ssh-evidence','process-context:read','process-investigation:read'):raise ValueError('dashboard scope required')
+    if state.scope=='process-context:read' and any(v is not None for v in (process,history,status_sample,ssh,ssh_findings,evidence_sample)):raise ValueError('context-only session required')
+    if state.scope!='process-context:read' and context is not None:raise ValueError('fresh context authorization required')
+    if state.scope=='process-investigation:read' and any(v is not None for v in (process,history,status_sample,ssh,ssh_findings,evidence_sample,context)):raise ValueError('investigation-only session required')
+    if state.scope!='process-investigation:read' and investigation is not None:raise ValueError('fresh investigation authorization required')
     wrapped,state=pilot_app(authority,assets,state,scheme='https',shell='dashboard.html')
     app=wrapped.app
     app.router.routes[:]=[r for r in app.router.routes if getattr(r,'path',None)!='/v0/pilot']
     def authorize(request,scope=None):
+        if state.scope=='process-investigation:read' and request.url.path!='/v0/dashboard' and not request.url.path.startswith('/v0/process-investigation'):raise Denied()
+        if state.scope=='process-context:read' and request.url.path!='/v0/dashboard' and not request.url.path.startswith('/v0/process-context'):raise Denied()
         token=request.headers.get('authorization','')
         if not token.startswith('Bearer ') or token.count(' ')!=1:raise Denied()
         token=token[7:];state.authorize(token,scope or state.scope);return token
@@ -53,6 +59,10 @@ def make_app(authority,assets,process,history,sessions=None,*,status_sample=None
     @app.get('/v0/dashboard')
     async def summary(request:Request):
         authorize(request)
+        if state.scope=='process-investigation:read':
+            return response(dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',investigation=dict(available=investigation is not None,snapshot=investigation.summary() if investigation is not None else None)))
+        if state.scope=='process-context:read':
+            return response(dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',context=dict(available=context is not None,snapshot=context.summary() if context is not None else None)))
         value=dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',process=dict(available=process is not None,snapshot=process.summary() if process is not None else None),history=dict(available=history is not None,snapshot=history.summary() if history is not None else None))
         if state.scope in ('dashboard:ssh','dashboard:ssh-findings'):value['ssh']=dict(available=ssh is not None,snapshot=ssh.summary() if ssh is not None else None)
         if state.scope=='dashboard:ssh-findings':value['ssh_findings']=dict(available=ssh_findings is not None,snapshot=ssh_findings.summary() if ssh_findings is not None else None)
@@ -74,6 +84,51 @@ def make_app(authority,assets,process,history,sessions=None,*,status_sample=None
         authorize(request)
         if view is None:raise ViewError()
         return response(view.detail(kind,key),True)
+    def context_authorize(request):
+        if state.scope!='process-context:read':raise Denied()
+        authorize(request,'process-context:read')
+    @app.get('/v0/process-context')
+    async def context_summary(request:Request):
+        context_authorize(request)
+        if context is None:raise ViewError()
+        return response(context.summary())
+    @app.get('/v0/process-context/samples')
+    async def context_samples(request:Request):
+        context_authorize(request);return await listing(request,context,'process-context')
+    @app.get('/v0/process-context/samples/{key}')
+    async def context_detail(request:Request,key:str):
+        context_authorize(request);return await detail(request,context,'process-context',key)
+    from api.investigation_view import PREFIX as INVESTIGATION
+    def investigation_authorize(request):
+        if state.scope!='process-investigation:read':raise Denied()
+        token=authorize(request,'process-investigation:read')
+        if investigation is None:raise ViewError()
+        return token
+    def cursor(request,required=False):
+        query=request.scope.get('query_string',b'')
+        if not query and not required:return None
+        if not re.fullmatch(rb'cursor=[A-Za-z0-9_-]{1,512}',query):raise ViewError()
+        return query[7:].decode('ascii')
+    @app.get(INVESTIGATION)
+    async def investigation_summary(request:Request):
+        investigation_authorize(request);return response(investigation.summary())
+    @app.get(INVESTIGATION+'/page')
+    async def investigation_continue(request:Request):
+        token=investigation_authorize(request);return response(investigation.continuation(token,cursor(request,True)))
+    @app.get(INVESTIGATION+'/events/{key}/samples')
+    async def investigation_event_samples(request:Request,key:str):
+        token=investigation_authorize(request);return response(investigation.page('event-samples',token,key=key))
+    @app.get(INVESTIGATION+'/groups/{key}/events')
+    async def investigation_group_events(request:Request,key:str):
+        token=investigation_authorize(request);return response(investigation.page('group-events',token,key=investigation.group_number(key,token)))
+    @app.get(INVESTIGATION+'/{kind}/{key}')
+    async def investigation_detail(request:Request,kind:str,key:str):
+        token=investigation_authorize(request);return response(investigation.detail(kind,key,token),True)
+    @app.get(INVESTIGATION+'/{kind}')
+    async def investigation_list(request:Request,kind:str):
+        token=investigation_authorize(request)
+        if kind not in ('events','samples','groups','relationships','unlinked'):raise ViewError()
+        return response(investigation.page(kind,token,cursor(request)))
     @app.get('/v0/process/events')
     async def process_events(request:Request):return await listing(request,process,'process')
     @app.get('/v0/process/events/{key}')
@@ -125,4 +180,4 @@ def make_app(authority,assets,process,history,sessions=None,*,status_sample=None
     @app.get(PATHS['findings'])
     async def search_findings(request:Request):return await search(request,'findings')
     enabled=tuple(PATHS.values()) if state.scope in SCOPES else ()
-    return Boundary(app,authority,'https',LISTS+enabled+(('/v0/ssh/events',) if state.scope in ('dashboard:ssh','dashboard:ssh-findings') else ())+(('/v0/ssh/findings',) if state.scope=='dashboard:ssh-findings' else ()),{path:1024 for path in enabled}),state
+    return Boundary(app,authority,'https',LISTS+tuple(INVESTIGATION+'/'+k for k in ('events','samples','groups','relationships','unlinked','page') if state.scope=='process-investigation:read')+enabled+(('/v0/ssh/events',) if state.scope in ('dashboard:ssh','dashboard:ssh-findings') else ())+(('/v0/ssh/findings',) if state.scope=='dashboard:ssh-findings' else ())+(('/v0/process-context/samples',) if state.scope=='process-context:read' else ()),{path:1024 for path in enabled}),state

@@ -68,6 +68,51 @@ activity timestamp. A thread exit must not be interpreted as whole-process exit.
 There is no supported process security rule in this build. Fresh installation
 therefore provides process Activity, not a new process detector or alert feed.
 
+## Optional sampled process context (R-04 development)
+
+The default process source above keeps its existing fields. The optional R-04
+path requires a new root confirmation for each future process interval:
+
+```sh
+sudo hids-sources start-process-context
+```
+
+Read its privacy notice, then explicitly enter `SAMPLE CONTEXT` and `START`.
+Menu **13** invokes the same command. Context consent is never remembered and an
+ordinary Start, installation or reboot cannot resume it. This path samples fixed
+proc entries for newly admitted fork/exec TGIDs, subject to ordinary OS access.
+It can retain executable-link bytes, numeric real/effective UIDs, lookup times
+and identity-consistency witnesses in a separate private bounded store. It does
+not collect arguments, environment or working directory. Executable bytes may
+contain sensitive paths, and numeric UIDs do not establish an account name.
+
+These are observations made during the later lookup. The event that requested
+that lookup is provenance only: historical event association is always
+**unverified**. Equal endpoint witnesses cannot exclude an intervening change.
+Unavailable, denied, changed, old or budget-limited observations do not mean that
+nothing happened. The optional queue/store may reject work; ordinary lifecycle
+collection and its acknowledgements remain independent.
+
+The reader/backend have no capabilities and share a separate 128-MiB, eight-task,
+50-percent CPU slice. Requests are bounded to 32/second and 32 pending; sampling
+checks a 20-ms budget between operations, with a 50-ms supervision target. These
+are bounded checks, not a hard syscall or commit cancellation guarantee. The
+separate store refuses at 10,000 rows or its storage/free-space limits and never
+prunes history. Source status reports aggregate volatile outcomes; missing or
+uncertain evidence remains Unknown.
+
+Stop with menu **4** or `sudo hids-sources stop`, confirming `STOP`. A confirmed
+Stop requires revoked grants, closed endpoints and observed worker exit; an
+unconfirmed outcome needs attention. Committed observations remain retained.
+After closing any current viewer, menu **14** opens a separately root-authorized
+frozen **Sampled process context** view. Equivalently run
+`sudo hids-dashboard open --with-process-context --temporary-browser-userns`. Its fresh exclusive scope
+adds no rights to existing sessions. It selects at most two activations/128 rows,
+uses bounded paging, escapes executable bytes and displays availability and
+uncertainty separately. Reopen explicitly for a new snapshot; opening it does
+not start collection. Check the source checkout's R-04 acceptance record before
+claiming support for a particular artifact.
+
 ## Open HIDS without memorizing commands
 
 On a Linux desktop, search the applications menu for **HIDS**. It opens a terminal

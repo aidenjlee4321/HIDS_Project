@@ -45,7 +45,7 @@ def main():
     require(subprocess.check_output(['dpkg','--print-architecture'],text=True).strip()=='arm64' and re.fullmatch(r'0\.1\.0~dev[0-9.]+',a.version))
     root=Path(__file__).resolve().parents[1];dev.verify(root,a.expected_manifest)
     workflow=json.loads(a.workflow_report.read_text());require(workflow['status']=='passed' and workflow['source_sha256']==a.expected_manifest)
-    require({v['name'] for v in workflow['phases']}=={'process_view','combined_http','history_regression','sessions_regression','setup_regression','installer_regression','source_control_regression','source_preservation_regression','ssh_integration','session_https','client','types','build_dashboard','build_history','build_setup'})
+    require({v['name'] for v in workflow['phases']}=={'process_view','combined_http','history_regression','sessions_regression','setup_regression','installer_regression','source_control_regression','source_preservation_regression','ssh_integration','session_https','client','types','build_dashboard','build_history','build_setup','context_regression','investigation_regression'})
     native=json.loads(a.native_report.read_text());require(native['status']=='passed' and native['scope']=='process_pipeline_offline');dev.verify(a.native_source,native['source_sha256'])
     for name in dev.source_files(root):
         if name.startswith('collector/') or name in ('scripts/process_workflow.py','tests/unit/process_pipeline_test.cpp'):
@@ -60,6 +60,10 @@ def main():
                 if src.is_file() and src.suffix in ('.py','.json','.yaml','.yml'):copy(src,target/'code'/src.relative_to(root))
         (target/'DEVELOPMENT_PACKAGE').write_text('hids-development/1\n')
     process=stage/'opt/hids-process-pipeline';copy(binary,process/'process-collector',0o555)
+    context_binary=a.native_report.parent/'context-reader';require(context_binary.is_file())
+    copy(context_binary,process/'context-reader',0o555)
+    provenance['context_binary_sha256']=dev.sha(context_binary)
+    (process/'R04_COMPONENT').write_text('hids.process.context/1\n')
     manifest={str(f.relative_to(process/'code')):dev.sha(f) for f in (process/'code').rglob('*.py')}
     (process/'code-manifest.json').write_text(json.dumps(manifest,sort_keys=True,separators=(',',':')))
     ssh=stage/'opt/hids-ssh-pipeline'
@@ -91,6 +95,7 @@ def main():
     for name in ('hids-dashboard','hids-sources','hids-browser-prepare','hids-menu','hids-ssh-watchpoint'):copy(root/'packaging'/name,stage/'usr/bin'/name,0o755)
     copy(root/'packaging/hids.desktop',stage/'usr/share/applications/hids.desktop')
     for name in ('hids-process-runtime.service','hids-process-collector.service','hids-process-backend.service','hids-process-backend.socket','hids-dashboard.service','hids-dashboard-http.socket','hids-dashboard-control.socket','hids-ssh-runtime.service','hids-ssh-backend.socket','hids-ssh-backend.service','hids-journal.service','hids-ssh-evaluate.service'):copy(root/'packaging/systemd'/name,stage/'usr/lib/systemd/system'/name)
+    for name in ('hids-context.slice','hids-context-reader.service','hids-context-backend.service','hids-context-requests.socket','hids-context-reader.socket'):copy(root/'packaging/systemd'/name,stage/'usr/lib/systemd/system'/name)
     copy(root/'packaging/systemd/hids-ssh.tmpfiles.conf',stage/'usr/lib/tmpfiles.d/hids-ssh.conf')
     copy(root/'packaging/systemd/hids-process.tmpfiles.conf',stage/'usr/lib/tmpfiles.d/hids-process.conf')
     copy(root/'packaging/browser-inputs.json',stage/'opt/hids-dashboard/BROWSER_INPUTS.json')

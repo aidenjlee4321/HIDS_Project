@@ -4,6 +4,19 @@ Current portfolio polish: [installed `.60`, validation and remaining presentatio
 
 [Project overview](../README.md) · [Portfolio demonstration plan](PORTFOLIO_DEMO.md) · [Current state](current-state.md)
 
+[Current limitation priorities and deferred owner decisions](implementation/product-utility-roadmap.md#current-limitation-priorities).
+
+Optional development: [process context expansion plan and R-04 evidence gates](implementation/process-context-expansion-plan.md).
+[First fixture-only research results and remaining experiments](validation/process-context-expansion-research.md).
+[Identity/pressure continuation](validation/process-context-identity-pressure.md) ·
+[Approved R-04 foundation decision](implementation/process-context-foundation-review.md) ·
+[Implementation and acceptance evidence](validation/process-context-foundation.md) ·
+[Accepted native-VM context trial and reboot recovery](validation/process-context-native-vm-acceptance.md).
+[Approved process investigation workspace](implementation/process-investigation-review.md) ·
+[Bounded workspace acceptance and retained timing limitation](validation/process-investigation-implementation.md).
+[Earlier `.80` reply-timing/scheduling correction and repeated acceptance](validation/process-context-deadline.md).
+[Latest `.83` reliability matrix, Stop/ownership fixes and preserved acceptance](validation/process-context-reliability.md).
+
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 
 # HIDS Documentation

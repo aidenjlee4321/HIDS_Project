@@ -16,7 +16,7 @@ def main():
  assets=a.workflow_report.parent/'frontend-build/dist-dashboard';assert assets.is_dir()
  run=w.Run(a.output,'dashboard_accessibility_browser',a.expected_manifest);error=None
  try:
-  for name,script in [('readability','dashboard_usability_browser.py'),('navigation','dashboard_navigation_browser.py'),('setup','setup_usability_browser.py'),('search','snapshot_search_browser.py'),('ssh','ssh_snapshot_browser.py'),('ssh_findings','ssh_findings_browser.py'),('ssh_evidence','ssh_evidence_browser.py')]:
+  for name,script in [('readability','dashboard_usability_browser.py'),('navigation','dashboard_navigation_browser.py'),('setup','setup_usability_browser.py'),('search','snapshot_search_browser.py'),('ssh','ssh_snapshot_browser.py'),('ssh_findings','ssh_findings_browser.py'),('ssh_evidence','ssh_evidence_browser.py'),('process_context','context_browser.py'),('process_investigation','investigation_browser.py')]:
    run.phase(name,[str(a.browser_python),'-B',str(root/'tests/integration'/script),'--expected-manifest',a.expected_manifest,'--assets',str(a.workflow_report.parent/'frontend-build/dist-setup' if name=='setup' else assets),'--output',str(run.path)])
   dev.verify(root,a.expected_manifest)
  except Exception as exc:error=str(exc)

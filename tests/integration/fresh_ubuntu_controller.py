@@ -21,7 +21,7 @@ def verify_emulator_observation(value,uid):
  return max(0,int(props['MemoryPeak'])-int(props['MemoryMax']))
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--upgrade-artifact',type=Path);p.add_argument('--keep-failed-guest',action='store_true');p.add_argument('--resume-installed',action='store_true');p.add_argument('--expected-manifest',required=True);p.add_argument('--prepared',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--upgrade-artifact',type=Path);p.add_argument('--keep-completed-guest',action='store_true');p.add_argument('--keep-failed-guest',action='store_true');p.add_argument('--resume-installed',action='store_true');p.add_argument('--expected-manifest',required=True);p.add_argument('--prepared',type=Path,required=True);a=p.parse_args()
  assert os.getuid()==os.geteuid()==0 and Path('/sys/class/dmi/id/product_uuid').read_text().strip().lower()==OUTER_VM
  sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tests/integration')]
  import dev,dashboard_pilot_ubuntu as lab,status_snapshot_ubuntu as preservation
@@ -94,12 +94,16 @@ def main():
   yes('fresh_guest_identities_differ_from_outer_installation',all(hashlib.sha256(v.encode()).hexdigest()!=guest['identity_hashes'][k] for k,v in current_ids.items()))
   stats=subprocess.run(['systemctl','show',unit,'-p','MainPID','-p','MemoryPeak','-p','CPUUsageNSec','-p','MemoryMax','-p','CPUQuotaPerSecUSec','-p','NoNewPrivileges','-p','TasksMax','-p','ControlGroup'],capture_output=True,text=True,check=True).stdout;report['emulator_stats']=dict(line.split('=',1) for line in stats.splitlines());pid=int(report['emulator_stats']['MainPID']);fields=dict(line.split(':',1) for line in Path('/proc/'+str(pid)+'/status').read_text().splitlines() if ':' in line)
   cg=Path('/sys/fs/cgroup')/report['emulator_stats']['ControlGroup'].lstrip('/');observation=dict(properties=report['emulator_stats'],process={k:fields[k].strip() for k in ('Uid','NoNewPrivs','CapInh','CapPrm','CapEff','CapBnd','CapAmb')},memory_events={k:int(v) for k,v in (line.split() for line in (cg/'memory.events').read_text().splitlines())});report['emulator_observation']=observation;report['emulator_peak_overshoot_bytes']=verify_emulator_observation(observation,pwd.getpwnam('ivy').pw_uid);yes('emulator_unprivileged_and_capped',True)
-  r=root(['systemctl','poweroff']);assert r.returncode in (0,255);done=True;report['result']='passed'
+  if not a.keep_completed_guest:
+   r=root(['systemctl','poweroff']);assert r.returncode in (0,255)
+  done=True;report['result']='passed'
  except BaseException as exc:
   report.update(result='failed',error_type=type(exc).__name__);(W/'acceptance-failure.txt').write_text(traceback.format_exc())
  finally:
   # This unit is the test emulator only; preserve its guest disk and all logs.
-  if done or not a.keep_failed_guest:
+  if done and a.keep_completed_guest:
+   checks['owned_emulator_retained_for_context_followup']=True
+  elif done or not a.keep_failed_guest:
    try:
     root(['/usr/bin/sync'],timeout=60);root(['systemctl','poweroff'],timeout=20)
    except (OSError,subprocess.TimeoutExpired):pass

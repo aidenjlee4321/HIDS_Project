@@ -1,5 +1,19 @@
 ## Current owner priority and usage boundary
 
+December 2: the owner directed that work requiring their input automatically rank
+below independently executable work. Follow the
+[current limitation priorities](docs/implementation/product-utility-roadmap.md#current-limitation-priorities):
+sampling reliability, existing-data accessibility/clarity, supported-lab
+reproducibility, private portfolio/checkpoint preparation, then independent
+research/proposal preparation. December 2 follow-up: commit and push a tested,
+reviewed checkpoint between each completed step, before beginning the next step.
+These checkpoints are exceptions to the input-last ordering; retain the existing
+requirement to request approval for the exact commit/push. Defer dependent human
+tests, promotion/publication and new architecture/data/rule/access/platform decisions.
+Batch concrete questions after preparation and continue unrelated approved work
+while a decision waits. Preserve safety/usage checkpoints and existing approvals;
+this ordering adds no implementation or publication authority.
+
 The owner now prioritizes a portfolio-presentable engineering project; general
 product readiness is deferred. Finish the approved SSH evidence acceptance, freeze
 one stable demonstration build, rehearse the walkthrough, and polish the README,
@@ -17,6 +31,84 @@ This is an agent operating rule, not a provider-enforced account-wide cap. Mac
 system-setting and Git-publication approvals remain separate.
 
 # Repository guidance
+
+December 2 priority 1 is now complete within its bounded scope in optional `.83`:
+[reliability evidence](docs/validation/process-context-reliability.md). Preserve
+CAP_CHOWN-only coordination, existing waits, pidfd/live-cgroup ownership checks,
+final socket checks and survivor refusal. Passed 885 Python/17 dashboard,
+native28 explicitly reused after input equality, fresh18/upgrade20, ten-case
+matrix39+17, actual52/browser7, unassisted34.200-second retained-data reboot and
+post-boot quiet17+4. Full post-boot matrix refused headroom before activity; no
+history/cap was changed. Test VM stopped/retained, private lab about4.94GiB/12GiB;
+original `.60` final25 `/opt/hids-final60.hctqwvcr/report.json` and all22 installers
+remain intact. Request the exact commit/push checkpoint on `extra-development`
+before priority 2. No original promotion, new scope/field/rule, Mac-global change
+or Git publication follows from acceptance alone.
+
+Owner approved the [R-04 context foundation](docs/implementation/process-context-foundation-review.md)
+on December 1 by answering yes to its exact implementation/controlled-guest request.
+The implemented foundation supplies default-off sampled executable/numeric-UID observations,
+separate unprivileged reader/backend, private bounded store and fresh authorized
+view; synthetic gates precede actual disposable Ubuntu guest acceptance. Existing
+lifecycle envelopes/stores and old credential rights stay unchanged. No historical
+event identity is inferred. Do not re-ask that approval. Original Linux 2 workload
+activation, arguments/environment, CE-3 graph semantics, new rules, Mac system
+changes beyond the separate test VM below, and commits/pushes remain unapproved.
+Keep stable `.60` and real state intact.
+
+R-04 `.75` now passed [controlled native-VM acceptance](docs/validation/process-context-native-vm-acceptance.md):
+two complete 42-check actual context trials and two unassisted final-configuration
+reboots, plus 861 Python / 319 native sampler / 1,883 cross-language cases and
+scoped install/browser/storage checks. Earlier nested-guest timing failures and
+the first UTM reboot failure remain failed. Only the separately owner-approved
+test VM uses the documented `kernel-irqchip=off` workaround; HVF/two CPUs/2 GiB
+and product 20/50-ms/resource/privacy limits are unchanged. It is powered off and
+retained, with private/ignored files about 4.50 GiB within the 12-GiB ceiling.
+Original `.60` preservation passed all 25 checks at
+`/opt/hids-final60.ivn05v4i/report.json`; Linux 2 stayed running and its sources /
+viewer stayed stopped. Do not activate context there, delete the retained VM,
+broaden Mac changes or publish Git without separate approval. The subsequently
+approved CE-3A contract below supersedes the old composed-view review boundary;
+CE-3B identity/graph semantics remain outside that approval.
+
+December 2: [CE-3A investigation review](docs/implementation/process-investigation-review.md)
+is concrete, Copilot-reviewed and **owner-approved** by the subsequent continue
+answer to the exact implementation/new-permission request. Implement its fresh
+exclusive combined view, event dossiers, exact request links and explicitly
+number-based navigation, without process entities/graphs/new collection. Implement
+and test that access/display contract in the retained isolated VM within the
+approved limits. Do not re-ask that approval. Existing R-04/test-VM approvals and
+the exclusions for entity/graph semantics, original-workload activation, wider
+Mac changes, deletion and Git publication remain intact.
+CE-3A `.77` subsequently passed 876 Python / 17 dashboard / nine synthetic-browser
+phases, fresh18/upgrade20, 51 installed checks and seven real HTTPS browser assertions.
+Retain the failed warm source trial (50-ms supervision refusal); final quiet-start
+acceptance does not establish continuous-sampling reliability. See the
+[chronological evidence](docs/validation/process-investigation-implementation.md).
+No new original-workload activation, native change or Git publication follows.
+Final `.77` controller passed seven checks, including a 30.981-second unassisted
+post-trial reboot with exact retained data and no authority, then orderly poweroff.
+The test VM is retained/stopped; Linux 2 remains started with exact `.60`, all real
+state and 22 installers (final25 `/opt/hids-final60.07xcdln_/report.json`). Private
+lab output is about 4.83 GiB within 12 GiB. Work remains uncommitted.
+
+December 2 latest optional test build **`.80`** passed
+[reply timing/scheduling acceptance](docs/validation/process-context-deadline.md):
+882 Python / 17 dashboard, fresh18/upgrade20, twelve installed IPC cases, two
+ordinary full 52-check live runs plus seven real-browser assertions each, and
+two unassisted preservation reboots (33.486 / 30.400 seconds). Same-allowance
+CPU quota now uses a packaged 2-ms period (`1000 2000`), retaining 50% CPU,
+128 MiB/eight tasks and native20-ms/reader50-ms/age250-ms/admission32 bounds.
+Complete frame receipt is checked before backend validation; native end time
+cannot be after receipt. Slow timely validation/COMMIT and fresh revocation checks
+remain distinct. `.78`'s excessive handoff check was rejected; all failed timing,
+admission/affinity hypotheses and browser-harness receipts are retained. No new
+field, privilege, schema, rule, deadline allowance or graph approval follows.
+The new VM is stopped/retained, private lab output about 4.90 GiB within 12 GiB;
+original `.60` final25 `/opt/hids-final60.ycll3uhp/report.json` preserves its real
+state/keys/empty choices and all 22 installers. No original promotion/activation,
+Mac global change or Git publication occurred. Next CE-3B identity/graph work
+still needs its own evidence-backed decision packet before implementation.
 
 Owner approved [R-01b SSH capture-evidence](docs/implementation/ssh-capture-evidence-review.md)
 by answering “yes. continue” to its specific permission request. Implement/test the

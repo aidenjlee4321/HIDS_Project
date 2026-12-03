@@ -1,0 +1,13 @@
+[Unit]
+Description=HIDS optional context reader exchange
+BindsTo=hids-process-runtime.service
+After=hids-process-runtime.service
+[Socket]
+ListenStream=/run/hids/context/reader.sock
+SocketUser=root
+SocketGroup=hids-process
+SocketMode=0660
+RemoveOnStop=yes
+Backlog=1
+FileDescriptorName=reader
+Service=hids-context-backend.service

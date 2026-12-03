@@ -1,0 +1,33 @@
+[Unit]
+Description=HIDS optional private sampled process context backend
+BindsTo=hids-process-runtime.service
+After=hids-process-runtime.service
+ConditionFileNotEmpty=!/run/hids/context-backend/started.json
+[Service]
+Type=simple
+User=hids-ingest
+Group=hids-ingest
+Slice=hids-context.slice
+ExecStart=/usr/bin/python3 -I -B -c 'import sys; sys.path.insert(0,"/opt/hids-process-pipeline/code"); from engine.ingestion.context_backend import main; raise SystemExit(main())'
+Sockets=hids-context-requests.socket hids-context-reader.socket
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/var/lib/hids/m3 -/var/lib/hids/m4 -/var/lib/hids/process -/var/lib/hids/ssh -/var/lib/hids/ssh-findings -/etc/hids -/run/hids/process -/run/hids/process-backend -/run/hids/context-control
+ReadWritePaths=/var/lib/hids/process-context /run/hids/context-backend
+Restart=no
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SupplementaryGroups=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+TimeoutStopSec=11
+StandardOutput=null
+StandardError=null

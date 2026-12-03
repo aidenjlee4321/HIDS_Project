@@ -1,0 +1,32 @@
+[Unit]
+Description=HIDS optional unprivileged sampled process context reader
+BindsTo=hids-process-runtime.service
+After=hids-process-runtime.service
+ConditionFileNotEmpty=!/run/hids/context-reader/started.json
+[Service]
+Type=simple
+User=hids-process
+Group=hids-process
+Slice=hids-context.slice
+ExecStart=/opt/hids-process-pipeline/context-reader
+Restart=no
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SupplementaryGroups=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=/run/hids/context-reader/started.json
+InaccessiblePaths=-/var/lib/hids -/etc/hids -/run/hids/process -/run/hids/process-backend -/run/hids/context-control -/run/hids/context-backend
+TimeoutStopSec=11
+StandardOutput=null
+StandardError=null

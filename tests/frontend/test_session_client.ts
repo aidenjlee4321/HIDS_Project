@@ -195,3 +195,32 @@ test('SSH evidence has a fresh distinct scope and grants no SSH payload/search a
   await client.logout();assert.equal(client.getSnapshot().evidenceAccess,false);client.dispose();
  }
 });
+
+test('process context uses a fresh exclusive scope and cannot inherit other data routes',async()=>{
+ for(const scope of ['dashboard:read','dashboard:inspect','dashboard:ssh','dashboard:search','dashboard:ssh-evidence','process-context:read']){
+  const calls:string[]=[];
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);return p.endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):p==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):response({});}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');const enabled=scope==='process-context:read';assert.equal(client.getSnapshot().contextAccess,enabled);
+  const before=calls.length;await client.fetchProtected('/v0/process-context/samples');assert.equal(calls.length,before+(enabled?1:0));
+  if(enabled){
+   assert.equal(client.getSnapshot().searchAccess,false);assert.equal(client.getSnapshot().statusAccess,false);assert.equal(client.getSnapshot().sshAccess,false);
+   const count=calls.length;await client.fetchProtected('/v0/process/events');assert.equal(calls.length,count);assert.equal(client.getSnapshot().status,'Locked');
+  }
+  client.dispose();assert.equal(client.getSnapshot().contextAccess,false);
+ }
+});
+
+test('investigation has an exclusive scope, fixed routes and clears on logout',async()=>{
+ for(const scope of ['dashboard:read','process-context:read','process-investigation:read']){
+  const calls:string[]=[];
+  const transport=(async(path:unknown)=>{const p=String(path);calls.push(p);return p.endsWith('/redeem')?response({token:'A'.repeat(43),scope,idle_seconds:300,absolute_seconds:1800}):p==='/v0/dashboard'?response({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'}):response({});}) as typeof fetch;
+  const client=new SessionClient(transport,undefined,'dashboard');await client.authorize('grant');const enabled=scope==='process-investigation:read';assert.equal(client.getSnapshot().investigationAccess,enabled);
+  const count=calls.length;await client.fetchProtected('/v0/process-investigation/events');assert.equal(calls.length,count+(enabled?1:0));
+  if(enabled){
+   assert.equal(client.getSnapshot().contextAccess,false);assert.equal(client.getSnapshot().searchAccess,false);assert.equal(client.getSnapshot().statusAccess,false);
+   await client.fetchProtected('/v0/process-investigation/page?cursor=abc');assert.equal(client.getSnapshot().status,'Authorized');
+   const n=calls.length;await client.fetchProtected('/v0/process/events');assert.equal(calls.length,n);assert.equal(client.getSnapshot().status,'Locked');
+  }
+  await client.logout();assert.equal(client.getSnapshot().investigationAccess,false);client.dispose();
+ }
+});
