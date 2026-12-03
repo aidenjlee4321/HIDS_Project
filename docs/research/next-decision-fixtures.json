@@ -1,0 +1,614 @@
+{
+  "format": "hids.future-decision-fixtures/1",
+  "status": "planning_only_not_a_runtime_contract_or_enabled_rule",
+  "data": "entirely_fictional_no_native_records",
+  "cases": [
+    {
+      "id": "identity-endpoints",
+      "gate": "D-IDENTITY",
+      "given": {
+        "before": {
+          "boot": 1,
+          "namespace_id": 2,
+          "pid": 17,
+          "start_ticks": 100,
+          "executable_token": 200,
+          "uid": 1000,
+          "alive": true
+        },
+        "after": {
+          "boot": 1,
+          "namespace_id": 2,
+          "pid": 17,
+          "start_ticks": 100,
+          "executable_token": 200,
+          "uid": 1000,
+          "alive": true
+        },
+        "histories": [
+          "unchanged throughout",
+          "exec or UID ABA between endpoints"
+        ]
+      },
+      "expected": "unverified_historical_association",
+      "reason": "Equal endpoints do not distinguish the hidden histories."
+    },
+    {
+      "id": "identity-reuse-before-open",
+      "gate": "D-IDENTITY",
+      "given": {
+        "event_pid": 17,
+        "later_before": {
+          "boot": 1,
+          "namespace_id": 2,
+          "pid": 17,
+          "start_ticks": 200,
+          "executable_token": 200,
+          "uid": 1000,
+          "alive": true
+        },
+        "later_after": {
+          "boot": 1,
+          "namespace_id": 2,
+          "pid": 17,
+          "start_ticks": 200,
+          "executable_token": 200,
+          "uid": 1000,
+          "alive": true
+        },
+        "pidfd_opened_after_event": true
+      },
+      "expected": "unverified_historical_association",
+      "reason": "A stable replacement is not the old event actor."
+    },
+    {
+      "id": "identity-same-tick",
+      "gate": "D-IDENTITY",
+      "given": {
+        "reused_numeric_pid": 17,
+        "start_ticks_a": 100,
+        "start_ticks_b": 100
+      },
+      "expected": "no_durable_entity_claim",
+      "reason": "Finite tick precision is not an incarnation uniqueness guarantee."
+    },
+    {
+      "id": "identity-namespace",
+      "gate": "D-IDENTITY",
+      "given": {
+        "pid_a": 17,
+        "pid_b": 17,
+        "namespace_a": 2,
+        "namespace_b": 3
+      },
+      "expected": "no_cross_namespace_join",
+      "reason": "Reported numbers have a vantage."
+    },
+    {
+      "id": "identity-thread-exit",
+      "gate": "D-IDENTITY",
+      "given": {
+        "tid": 19,
+        "tgid": 17,
+        "one_thread_exited": true,
+        "process_pidfd_readable": false
+      },
+      "expected": "no_whole_process_end_claim",
+      "reason": "A thread exit and last-thread termination differ."
+    },
+    {
+      "id": "identity-gap",
+      "gate": "D-IDENTITY",
+      "given": {
+        "fork_observed": false,
+        "exec_observed": true,
+        "interval_incomplete": true
+      },
+      "expected": "no_invented_birth_or_complete_lifetime",
+      "reason": "Missing source history cannot be backfilled with a current PID."
+    },
+    {
+      "id": "parent-reparent",
+      "gate": "D-PARENT",
+      "given": {
+        "recorded_parent": 29,
+        "later_parent": 1,
+        "child_start_ticks_equal": true
+      },
+      "expected": "no_historical_parent_edge",
+      "reason": "A later parent endpoint does not prove who launched the event."
+    },
+    {
+      "id": "parent-current-field",
+      "gate": "D-PARENT",
+      "given": {
+        "current_context_profile_allows_parent": false,
+        "new_parent_value": 29
+      },
+      "expected": "approval_and_version_required",
+      "reason": "Existing reported-parent navigation does not approve a new sampled parent field."
+    },
+    {
+      "id": "time-utc-aba",
+      "gate": "D-TIME",
+      "given": {
+        "anchors": [
+          {
+            "mono": 0,
+            "utc": 100
+          },
+          {
+            "mono": 10,
+            "utc": 110
+          }
+        ],
+        "event_mono": 5,
+        "possible_event_utc": [
+          105,
+          500
+        ]
+      },
+      "expected": "no_authoritative_activity_time",
+      "reason": "Equal endpoint offsets cannot rule out an unobserved clock excursion."
+    },
+    {
+      "id": "time-cross-boot",
+      "gate": "D-TIME",
+      "given": {
+        "anchor_boot": 1,
+        "event_boot": 2
+      },
+      "expected": "refuse_mapping",
+      "reason": "An offset from another boot is inapplicable."
+    },
+    {
+      "id": "time-namespace",
+      "gate": "D-TIME",
+      "given": {
+        "event_clock_vantage": "initial",
+        "anchor_clock_vantage": "unknown"
+      },
+      "expected": "refuse_mapping",
+      "reason": "A named monotonic clock alone does not establish a shared reference."
+    },
+    {
+      "id": "time-suspend",
+      "gate": "D-TIME",
+      "given": {
+        "native_clock": "monotonic",
+        "candidate_anchor": "boottime",
+        "suspend_seconds": 60
+      },
+      "expected": "refuse_clock_substitution",
+      "reason": "Suspend-aware and suspend-excluding bases are distinct."
+    },
+    {
+      "id": "time-receipt-lag",
+      "gate": "D-TIME",
+      "given": {
+        "received_utc": "2026-12-01T10:01:00Z",
+        "activity_wall_time": null
+      },
+      "expected": "activity_time_remains_unavailable",
+      "reason": "Receipt is not an activity-time fallback."
+    },
+    {
+      "id": "time-display-precision",
+      "gate": "D-TIME",
+      "given": {
+        "begin_ns": "1000000001",
+        "end_ns": "1000500001",
+        "same_displayed_second": true
+      },
+      "expected": "duration_0_500000_ms_without_activity_time",
+      "reason": "Lossless monotonic duration and rounded UTC display have different roles."
+    },
+    {
+      "id": "reliability-old-authority",
+      "gate": "D-RELIABILITY",
+      "given": {
+        "saved_choices": true,
+        "worker_failed": true,
+        "fresh_root_start": false
+      },
+      "expected": "no_automatic_restart_authority",
+      "reason": "Availability cannot resurrect revoked consent."
+    },
+    {
+      "id": "reliability-optional-refusal",
+      "gate": "D-RELIABILITY",
+      "given": {
+        "optional_sample_committed": false,
+        "lifecycle_record_committed": true
+      },
+      "expected": "retain_lifecycle_and_explain_unknown_sample",
+      "reason": "A missing optional sample is not a source-wide clean/no-activity result."
+    },
+    {
+      "id": "suffix-match",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f617070202864656c6574656429",
+        "historical_association": "unverified"
+      },
+      "expected": "matched",
+      "reason": "Exact raw suffix condition only."
+    },
+    {
+      "id": "suffix-ordinary",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f617070",
+        "historical_association": "unverified"
+      },
+      "expected": "no_match",
+      "reason": "Observed bytes do not have the suffix."
+    },
+    {
+      "id": "suffix-literal-name",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f612066696c65202864656c6574656429",
+        "historical_association": "unverified"
+      },
+      "expected": "matched",
+      "reason": "A literal suffix-like pathname also matches; deletion is not verified."
+    },
+    {
+      "id": "suffix-escaped-text",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f6170705c7832302864656c6574656429",
+        "historical_association": "unverified"
+      },
+      "expected": "no_match",
+      "reason": "Do not match escaped display spelling as decoded path bytes."
+    },
+    {
+      "id": "suffix-trailing-newline",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f617070202864656c65746564290a",
+        "historical_association": "unverified"
+      },
+      "expected": "no_match",
+      "reason": "Do not strip trailing bytes."
+    },
+    {
+      "id": "suffix-case",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "observed",
+        "raw_bytes_hex": "2f64656d6f2f617070202844454c4554454429",
+        "historical_association": "unverified"
+      },
+      "expected": "no_match",
+      "reason": "No case folding."
+    },
+    {
+      "id": "suffix-denied",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "executable_state": "denied",
+        "raw_bytes_hex": null
+      },
+      "expected": "unable",
+      "reason": "Unavailable is not an observed nonmatching value."
+    },
+    {
+      "id": "suffix-invalid-payload",
+      "gate": "D-RULE-SUFFIX",
+      "given": {
+        "stored_digest_matches": false
+      },
+      "expected": "error",
+      "reason": "Invalid stored input does not become no_match."
+    },
+    {
+      "id": "uid-different",
+      "gate": "D-RULE-UID",
+      "given": {
+        "real": {
+          "state": "observed",
+          "value": 1000
+        },
+        "effective": {
+          "state": "observed",
+          "value": 0
+        }
+      },
+      "expected": "matched",
+      "reason": "Observed inequality; no escalation/attack conclusion."
+    },
+    {
+      "id": "uid-reverse",
+      "gate": "D-RULE-UID",
+      "given": {
+        "real": {
+          "state": "observed",
+          "value": 0
+        },
+        "effective": {
+          "state": "observed",
+          "value": 1000
+        }
+      },
+      "expected": "matched",
+      "reason": "Both inequality directions have the same literal rule meaning."
+    },
+    {
+      "id": "uid-equal",
+      "gate": "D-RULE-UID",
+      "given": {
+        "real": {
+          "state": "observed",
+          "value": 1000
+        },
+        "effective": {
+          "state": "observed",
+          "value": 1000
+        }
+      },
+      "expected": "no_match",
+      "reason": "This exact inequality is false, not a safety verdict."
+    },
+    {
+      "id": "uid-denied",
+      "gate": "D-RULE-UID",
+      "given": {
+        "real": {
+          "state": "denied",
+          "value": null
+        },
+        "effective": {
+          "state": "observed",
+          "value": 0
+        }
+      },
+      "expected": "unable",
+      "reason": "Do not substitute zero for absent identity."
+    },
+    {
+      "id": "uid-bool",
+      "gate": "D-RULE-UID",
+      "given": {
+        "real": {
+          "state": "observed",
+          "value": false
+        },
+        "effective": {
+          "state": "observed",
+          "value": 0
+        }
+      },
+      "expected": "error",
+      "reason": "Boolean is not uint32."
+    },
+    {
+      "id": "uid-cross-sample",
+      "gate": "D-RULE-UID",
+      "given": {
+        "sample_a": {
+          "real": 1000,
+          "effective": null
+        },
+        "sample_b": {
+          "real": null,
+          "effective": 0
+        }
+      },
+      "expected": "unable_without_cross_row_join",
+      "reason": "One-sample required values cannot be assembled from different observations."
+    },
+    {
+      "id": "fields-gid-existing-buffer",
+      "gate": "D-FIELDS",
+      "given": {
+        "status_buffer_already_read": true,
+        "new_retained_gid": 1000,
+        "current_profile_allows_gid": false
+      },
+      "expected": "approval_and_version_required",
+      "reason": "Reading a bounded buffer is not consent to retain every field in it."
+    },
+    {
+      "id": "fields-cgroup-oversize",
+      "gate": "D-FIELDS",
+      "given": {
+        "candidate_bytes": 4097,
+        "proposed_cap": 4096
+      },
+      "expected": "unavailable_without_truncation",
+      "reason": "No partial path/service/container inference."
+    },
+    {
+      "id": "fields-args-secret",
+      "gate": "D-FIELDS",
+      "given": {
+        "arguments": [
+          "--password=DEMO_ONLY"
+        ],
+        "argument_consent": false
+      },
+      "expected": "no_argument_collection",
+      "reason": "Fully fictional example; redaction is not retention consent."
+    },
+    {
+      "id": "search-old-token",
+      "gate": "D-SEARCH",
+      "given": {
+        "scope": "process-investigation:read",
+        "new_search_requested": true
+      },
+      "expected": "deny_new_search",
+      "reason": "Old list/detail rights do not expand automatically."
+    },
+    {
+      "id": "search-uid-zero",
+      "gate": "D-SEARCH",
+      "given": {
+        "filter": {
+          "real_uid": 0
+        },
+        "rows": [
+          {
+            "state": "denied",
+            "value": null
+          },
+          {
+            "state": "observed",
+            "value": 0
+          }
+        ]
+      },
+      "expected": "only_observed_zero_matches",
+      "reason": "Unavailable and numeric zero are distinct."
+    },
+    {
+      "id": "search-later-page",
+      "gate": "D-SEARCH",
+      "given": {
+        "snapshot_rows": 25,
+        "visible_rows": 20,
+        "only_match_position": 25
+      },
+      "expected": "match_whole_authorized_snapshot",
+      "reason": "Not just the visible page, and never older disk history."
+    },
+    {
+      "id": "search-unavailable",
+      "gate": "D-SEARCH",
+      "given": {
+        "context_available": false
+      },
+      "expected": "unavailable_not_zero_matches",
+      "reason": "No hidden disk fallback."
+    },
+    {
+      "id": "search-cursor-view",
+      "gate": "D-SEARCH",
+      "given": {
+        "cursor_view": "old",
+        "current_view": "new"
+      },
+      "expected": "reject_cursor",
+      "reason": "Bind cursor to session, view, family and applied filter."
+    },
+    {
+      "id": "refresh-late-response",
+      "gate": "D-REFRESH",
+      "given": {
+        "active_view": "new",
+        "reply_view": "old",
+        "fresh_root_handoff": true
+      },
+      "expected": "discard_old_response",
+      "reason": "Do not mix generations."
+    },
+    {
+      "id": "refresh-failure",
+      "gate": "D-REFRESH",
+      "given": {
+        "new_prepare_failed": true,
+        "old_view_still_authorized": true
+      },
+      "expected": "keep_old_view_under_old_labels",
+      "reason": "Failed handoff cannot relabel old data as fresh."
+    },
+    {
+      "id": "export-old-scope",
+      "gate": "D-EXPORT",
+      "given": {
+        "old_view_token": true,
+        "export_authority": false
+      },
+      "expected": "deny_export",
+      "reason": "A retained export is a separate permission/data budget."
+    },
+    {
+      "id": "export-path",
+      "gate": "D-EXPORT",
+      "given": {
+        "output_name": "../../unrelated",
+        "destination_existing": true
+      },
+      "expected": "refuse_without_overwrite",
+      "reason": "No record-derived paths or replacement of existing files."
+    },
+    {
+      "id": "archive-backup-full",
+      "gate": "D-ARCHIVE",
+      "given": {
+        "active_store_full": true,
+        "backup_completed": true,
+        "segment_switch_approved": false
+      },
+      "expected": "active_store_still_refuses",
+      "reason": "A backup alone does not create capacity or authorize reset."
+    },
+    {
+      "id": "archive-pool-full",
+      "gate": "D-ARCHIVE",
+      "given": {
+        "archive_pool_full": true,
+        "old_files_present": true
+      },
+      "expected": "refuse_and_preserve_old_files",
+      "reason": "No automatic deletion or uncharged staging."
+    },
+    {
+      "id": "choice-epoch",
+      "gate": "D-CHOICE-EPOCH",
+      "given": {
+        "revision_limit_reached": true,
+        "epoch_migration_approved": false
+      },
+      "expected": "refuse_without_revision_or_install_id_reset",
+      "reason": "A new installation identity must not hide ledger exhaustion."
+    },
+    {
+      "id": "platform-reuse-identities",
+      "gate": "D-PLATFORM",
+      "given": {
+        "new_machine": true,
+        "old_vm_keys_and_installation_ids_copied": true
+      },
+      "expected": "invalid_portability_trial",
+      "reason": "Fresh fixture credentials/IDs are required; old private data is not a portable input."
+    },
+    {
+      "id": "platform-unknown-browser",
+      "gate": "D-PLATFORM",
+      "given": {
+        "browser_manifest_matches": false
+      },
+      "expected": "refuse_without_sandbox_or_tls_fallback",
+      "reason": "Another browser is not proven by the current package."
+    },
+    {
+      "id": "release-human",
+      "gate": "D-RELEASE",
+      "given": {
+        "automated_browser_passed": true,
+        "human_long_route_completed": false
+      },
+      "expected": "human_gate_pending",
+      "reason": "Automation does not establish personal or assistive acceptance."
+    },
+    {
+      "id": "release-checkpoint",
+      "gate": "D-RELEASE",
+      "given": {
+        "git_push_approved": true,
+        "media_destination_approved": false
+      },
+      "expected": "no_media_publication",
+      "reason": "Git checkpoint permission does not authorize a release/media upload."
+    }
+  ]
+}

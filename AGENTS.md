@@ -32,6 +32,25 @@ system-setting and Git-publication approvals remain separate.
 
 # Repository guidance
 
+December3 step5 independent proposal preparation is complete:
+[decision index](docs/implementation/next-development-decisions.md) and
+[preparation evidence](docs/validation/next-decision-preparation.md). Fourteen
+separately selectable gates cover identity/parent/time/reliability, two candidate
+context watchpoints, fields/search/refresh/export, archive/choice epochs and
+platform/release acceptance. These are unapproved expansions: implement none
+from generic continuation of proposal work. Existing R-04/CE-3A/source/rule/access
+approvals remain valid; do not ask to renew them. The49 fictional catalog cases
+were structurally checked only, not run against new feature implementations.
+Unchanged pure research replay passed21 offline/12 model checks and still never
+claims event binding. No source/security-data reads, field, rule, endpoint, schema,
+permission, runtime, package, VM/OS/Mac policy or media changed. Test VM remains
+stopped/retained; original `.60`/isolated `.85` and prior preservation receipts
+stay pinned. Step4 `48034dd` is pushed/verified on `extra-development`; request
+exact step5 documentation commit/push. All independent steps1–5 are now complete
+within their recorded scopes. Remaining human/publishing/promotion/expansion
+choices are owner-dependent; prepare batches, never treat proposal/checkpoint
+approval as approval of all new meanings/data/rights. Weekly/Git/Mac boundaries stay.
+
 December3 priority4 automated portfolio preparation is complete:
 [handoff](docs/PORTFOLIO_HANDOFF.md), [capability matrix](docs/PORTFOLIO_CAPABILITIES.md)
 and [exact evidence](docs/validation/portfolio-observation-preparation.md). Keep
@@ -44,8 +63,8 @@ amendments are not a rebuilt artifact. No media/installer/native record enters G
 Original `.60` final25 `/opt/hids-final60.13_ok_bn/report.json` preserves all real
 state/keys/empty choices and22 installers. Test VM stopped/retained, approved
 hardware unchanged, private lab about5.88GiB/12GiB. Step3 checkpoint `59b7969`
-is pushed/verified. Request exact step4 commit/push on `extra-development` before
-step5 proposals. Human longer-route/screen-reader checks, publication, promotion,
+is pushed/verified. The owner approved step4 checkpoint `48034dd`, now
+pushed/verified on `extra-development` before step5 proposals. Human longer-route/screen-reader checks, publication, promotion,
 new fields/rules/access/identity and broader platform claims remain deferred.
 
 December3 priority3 is complete within supported-lab scope:

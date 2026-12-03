@@ -15,6 +15,29 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Remaining-decision preparation step5 — December3,2026
+
+[Fourteen separate decision gates](implementation/next-development-decisions.md),
+identity/time evidence, candidate watchpoints, data/access/retention contracts,
+compatibility/release matrix and49 fictional acceptance cases are prepared.
+[Exact evidence and scope](validation/next-decision-preparation.md). The existing
+pure research replay passed21 offline/12 model checks; catalog structure/coverage
+was verified, not a new feature implementation. Copilot audited selected existing
+source constraints; no data/rule/API/schema or product code was added.
+
+All independent steps1–5 are complete within their scoped results. Existing
+approvals remain; new identity/time/field/rule/access/retention/platform choices
+are separately unapproved. Personal walkthrough/assistive tests, media destination
+and build promotion remain pending owner input. Do not implement proposals from a
+continuation of preparation or infer approval of them from a Git checkpoint.
+
+Step4 `48034dd` is pushed/verified; step5 documentation is uncommitted and needs
+its own exact commit/push approval. Original `.60`, optional isolated `.85`, all
+history/keys/choices/installers and private media remain untouched. The acceptance
+VM was not started for this step; prior final8/25 receipts remain labelled as
+prior preservation evidence, not a new live/VM test. No Mac-global, policy, quota,
+credential or publication change followed.
+
 ## Portfolio preparation priority4 — December3,2026
 
 Automated preparation is complete: [review handoff](PORTFOLIO_HANDOFF.md),
@@ -32,8 +55,8 @@ product/build inputs match `.85`; the source guide's menu15 amendment does not
 rebuild its embedded guide. Test VM stopped/retained, original Linux2 started,
 real state/keys/empty choices/all22 installers preserved; private about5.88GiB/12GiB.
 
-Step3 `59b7969` is pushed/verified; step4 changes are uncommitted. Request its
-exact commit/push on `extra-development` before step5 proposal work. Human
+Step3 `59b7969` is pushed/verified; the owner subsequently approved step4
+`48034dd`, pushed/verified before step5 proposal work. Human
 rehearsal/screen-reader acceptance, media publication, original promotion and new
 architecture/data/rule/access/platform decisions remain separate pending gates.
 

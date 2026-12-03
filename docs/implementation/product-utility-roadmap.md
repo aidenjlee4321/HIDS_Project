@@ -119,7 +119,7 @@ it does not substitute for passing checks or make failed evidence pass.
    existing `.60` recording remains separately pinned. [Validation](../validation/portfolio-observation-preparation.md)
    passed synthetic6/outer5, real browser10+9/outer10, final8 and original25 with
    no collection/runtime change. Media remains private and human gates remain
-   open. Request the exact next commit/push before step5 proposals.
+   open. Owner-approved checkpoint `48034dd` is pushed/verified before step5.
 
 5. **Prepare the remaining feature decisions without implementing them.** Reuse
    existing studies and sanitized synthetic models to investigate process lifetime
@@ -132,6 +132,15 @@ it does not substitute for passing checks or make failed evidence pass.
    Complete when each remaining limitation has an evidence-backed proposal and
    acceptance criteria. No real identity graph, new source field, new rule,
    broader query/refresh surface or historical enrichment is implemented here.
+
+   **Delivered December3:** [fourteen separate decision gates](next-development-decisions.md),
+   evidence/options for identity/parent/time/reliability, two watchpoint meanings,
+   privacy/bounded data/search/refresh/export/retention proposals and compatibility/
+   release gates. Forty-nine fictional cases cover all14 gates; unchanged pure
+   replay passed21 offline/12 model checks. [Preparation evidence](../validation/next-decision-preparation.md)
+   distinguishes structural/model checks from unimplemented feature acceptance.
+   No new runtime behavior or decision is approved. Request the exact step5 Git
+   checkpoint; independent items1–5 are complete, leaving the owner-dependent queue.
 
 ### Work deferred until owner input
 

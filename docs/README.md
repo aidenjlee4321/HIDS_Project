@@ -25,6 +25,9 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 [Portfolio review handoff](PORTFOLIO_HANDOFF.md) · [Capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) ·
 [Private media preparation and installed walkthrough verification](validation/portfolio-observation-preparation.md).
 
+[Next-development decision packets (proposals only)](implementation/next-development-decisions.md) ·
+[Model replay, fictional cases and preparation evidence](validation/next-decision-preparation.md).
+
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 
 # HIDS Documentation

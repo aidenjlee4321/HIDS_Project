@@ -50,9 +50,11 @@ pixels must never be described as native capture or authentication proof.
    claims before selecting any publication destination. No destination or public
    release is inferred from Git checkpoint approval.
 3. Decide separately whether to promote/install another build or pursue new data,
-   identity, rules, refresh/search scope or platform support. The next independent
-   work item is proposal preparation, not implementing those decisions.
+   identity, rules, refresh/search scope or platform support. The independent proposal
+   preparation is complete; implementing any expansion still needs its decision.
 
-The next Git checkpoint must be approved and pushed on `extra-development` before
-step5 begins, under the owner's per-step rule. `main` remains `d8f4e19`; merging,
+The owner approved portfolio checkpoint `48034dd`, now pushed/verified on
+`extra-development`. Step5 [proposal preparation](implementation/next-development-decisions.md)
+is subsequently complete; its own exact documentation checkpoint still needs
+approval. None of the14 expansion proposals is thereby approved. `main` remains `d8f4e19`; merging,
 release assets, publication and original `.60` promotion are separate decisions.

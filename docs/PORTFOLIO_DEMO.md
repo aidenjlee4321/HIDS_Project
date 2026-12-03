@@ -29,8 +29,9 @@ recording nor a source-guide update promotes `.85` over `.60`.
 Reliability, readability and reproducibility steps1–3 are complete within their
 scopes. Their approved checkpoints are pushed on `extra-development` (`8a5220a`,
 `d312231`, `59b7969`); `main` is still `d8f4e19`. Step4 automated preparation is complete: [review handoff](PORTFOLIO_HANDOFF.md).
-Its exact commit/push approval is required before
-step5 proposals. Media publication and installation promotion remain separate.
+Owner-approved checkpoint `48034dd` is pushed/verified. Step5
+[separately selectable proposals](implementation/next-development-decisions.md)
+are now prepared; no new feature decision is approved. Media publication and installation promotion remain separate.
 
 <a id="optional-observation-walkthrough"></a>
 

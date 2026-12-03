@@ -144,3 +144,12 @@ this step is not yet committed or published. Do not merge into `main`, publish
 media/installers, promote `.85` or implement a new field/rule/access/identity
 contract from this preparation. Human longer-route rehearsal, personal fluency,
 assistive-technology acceptance and broader release gates remain open.
+
+
+## Subsequent checkpoint publication
+
+The owner approved the exact16-file portfolio checkpoint. Commit
+`48034dd5591cfd301d05032a9076bd5dbbe0af50` was pushed and remotely verified on
+`extra-development` before step5 preparation began; `main` remained `d8f4e19`.
+Media remained private and excluded from the commit. Earlier checkpoint-pending
+wording describes preparation before that later approval.
