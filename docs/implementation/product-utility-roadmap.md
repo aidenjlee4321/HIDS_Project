@@ -20,7 +20,8 @@ or require repeated approval for routine work already covered by them.
 Updated December 2, 2026, following the owner's instruction to rank work requiring
 their input below all independently executable work. This order governs upcoming
 work; the older phase inventory below preserves its original decisions and history.
-The current reference is [accepted optional build .83](../validation/process-context-reliability.md),
+The current presentation reference is [accepted optional build .85](../validation/observation-readability.md),
+with collection/reliability evidence pinned to [`.83`](../validation/process-context-reliability.md),
 while installed demonstration build `.60` remains preserved on Linux 2.
 
 Finish useful preparation independently. A pending approval holds only its
@@ -55,8 +56,8 @@ it does not substitute for passing checks or make failed evidence pass.
    **Delivered December 2:** `.83` completed the bounded matrix, Stop/ownership
    corrections, actual HTTPS trial and post-boot quiet/revocation checks. The
    [evidence](../validation/process-context-reliability.md) retains sampling gaps,
-   failures and capacity refusals. The required Git checkpoint is next; priority
-   2 starts after its approved commit/push is verified.
+   failures and capacity refusals. The owner approved the exact checkpoint;
+   `8a5220a` is pushed and verified on `extra-development`, with `main` unchanged.
 
 2. **Improve accessibility and explanations using existing information.** Address
    demonstrated gaps in keyboard navigation, focus, labels, contrast, enlarged
@@ -72,6 +73,12 @@ it does not substitute for passing checks or make failed evidence pass.
    data, and labels agree with actual evidence. Show observation, receipt and
    sampling times distinctly; keep unavailable calendar activity time unavailable.
    Human and screen-reader acceptance remain in the deferred queue.
+
+   **Delivered December 3:** `.85` passed the automated keyboard, layout, label,
+   stale-response and installed-view gates, with no collection or new data/access.
+   [Contract](observation-readability.md) and [results/retained failures](../validation/observation-readability.md).
+   Original `.60` is preserved; the test VM is stopped/retained. Exact owner-approved
+   commit/push checkpoint on `extra-development` is next, before step 3.
 
 3. **Make the supported installation and demonstration reproducible.** Prepare
    a small controlled scenario pack using already approved fixtures and existing

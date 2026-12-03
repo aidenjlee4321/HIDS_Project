@@ -15,7 +15,9 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 [Approved process investigation workspace](implementation/process-investigation-review.md) ·
 [Bounded workspace acceptance and retained timing limitation](validation/process-investigation-implementation.md).
 [Earlier `.80` reply-timing/scheduling correction and repeated acceptance](validation/process-context-deadline.md).
-[Latest `.83` reliability matrix, Stop/ownership fixes and preserved acceptance](validation/process-context-reliability.md).
+[`.83` reliability matrix, Stop/ownership fixes and preserved acceptance](validation/process-context-reliability.md).
+
+[Latest optional `.85` observation readability, keyboard/layout acceptance and retained failures](validation/observation-readability.md).
 
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 

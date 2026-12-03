@@ -238,3 +238,12 @@ root coordinator and its regression tests. Priority 1's bounded measurement/fix
 work is complete. Best-effort gaps, capacity, sustained/general-workload claims
 and human acceptance remain explicit limitations. Prepare the per-step Git
 checkpoint before beginning priority 2; no commit/push has occurred.
+
+
+## Subsequent checkpoint publication
+
+The owner approved the exact 119-file checkpoint. Commit
+`8a5220ab8e77211f9d8a9e8ce02cff1c09f1d8aa` was pushed to
+`extra-development` and its remote tip verified before priority 2 began; `main`
+remained `d8f4e19b7e4ad9c4fcb6ccea088daa2c59f5d37c`. The preceding no-publication
+statement describes the acceptance closeout before that later approval.

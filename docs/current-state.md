@@ -15,6 +15,30 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Accessibility priority 2 — December 3, 2026
+
+Optional **`.85`** completes the automated existing-data readability/navigation
+step. [Contract](implementation/observation-readability.md) and
+[exact results and retained failures](validation/observation-readability.md).
+Neutral unmatched-request wording, unknown missing-sample causes, named controls,
+distinct sample rows/outcomes, receipt/sampling/snapshot labels and fresh-root
+reopening help use existing data only. Paging invalidates older pending detail;
+guarded detail focus keeps its heading and Back action visible with enlarged text.
+
+Passed **885 Python / 17 dashboard phases / nine synthetic-browser phases**,
+explicitly pinned reuse of native28, isolated fresh18/upgrade20, and actual
+installed investigation10/context9 assertions with ten outer preservation checks.
+375/320-pixel layouts at 200-percent text, keyboard focus/Back/logout and sampled
+visible-text contrast passed. Human/screen-reader acceptance remains deferred.
+No collection ran for this step; all 208 API/engine/collector/packaging inputs
+match `.83`. Final guest checks passed; the separate VM is stopped and retained,
+private lab about5.81GiB/12GiB. Original `.60` final25
+`/opt/hids-final60.h_mutdaf/report.json` preserves all real state and 22 installers.
+
+Priority 1 checkpoint `8a5220a` is pushed on `extra-development`; priority 2 changes
+are uncommitted. Prepare/request the exact next commit/push before priority 3.
+No new original promotion, Git publication, data/rule/access or Mac-global decision.
+
 ## Reliability priority 1 — December 2, 2026
 
 Optional **`.83`** completes the bounded reliability measurement/fix step; see
@@ -33,9 +57,12 @@ was changed. Burst/rapid-exit sampling gaps remain measured, not called lossless
 All eight final controller checks passed. The separate VM is stopped/retained,
 private lab output about 4.94 GiB within 12 GiB. Original `.60` preservation passed
 25 checks again at `/opt/hids-final60.hctqwvcr/report.json`, with all original
-state and 22 installers intact. Work is uncommitted on `extra-development`.
-Next: obtain the exact per-step commit/push approval, verify the remote checkpoint,
-then begin priority 2 accessibility/clarity using existing information.
+state and 22 installers intact. Work was then uncommitted on `extra-development`.
+The owner subsequently answered continue to the exact 119-file commit/push request.
+Checkpoint `8a5220ab8e77211f9d8a9e8ce02cff1c09f1d8aa` is now committed and pushed
+to `extra-development`; its remote tip was verified and `main` remains `d8f4e19`.
+Priority 2 [accessibility/clarity](implementation/observation-readability.md) subsequently
+passed the automated gates above and awaits its own exact Git checkpoint approval.
 
 ## Current portfolio work — December 1, 2026
 

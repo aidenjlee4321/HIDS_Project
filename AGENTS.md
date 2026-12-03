@@ -32,6 +32,23 @@ system-setting and Git-publication approvals remain separate.
 
 # Repository guidance
 
+December 3 priority 2 is complete within automated scope in optional `.85`:
+[readability evidence](docs/validation/observation-readability.md). Keep existing
+R-04/CE-3A bounds/data/permissions; no collection, live refresh, activity-time
+inference or graph semantics were added. Neutral unlinked/missing labels,
+snapshot/time/reopening help, named paging controls, stale-detail invalidation
+and guarded heading/Back scrolling passed 885 Python/17 dashboard/nine browser
+phases, fresh18/upgrade20 and actual investigation10/context9 browser assertions
+with ten outer checks. Native28 explicitly reused after required input equality;
+all208 API/engine/collector/packaging inputs match `.83`. Human/screen-reader
+acceptance remains deferred. Test VM stopped/retained, approved hardware unchanged,
+private lab about5.81GiB/12GiB; original `.60` final25
+`/opt/hids-final60.h_mutdaf/report.json` preserves records/keys/empty choices and22
+installers. Prepare/request the exact priority2 commit/push on `extra-development`
+before starting priority3; this checkpoint has not been approved or published.
+Do not promote `.85`, activate sources on original Linux2, broaden Mac changes
+or infer new data/rule/access approval. Preserve all intermediate failed receipts.
+
 December 2 priority 1 is now complete within its bounded scope in optional `.83`:
 [reliability evidence](docs/validation/process-context-reliability.md). Preserve
 CAP_CHOWN-only coordination, existing waits, pidfd/live-cgroup ownership checks,
@@ -41,8 +58,8 @@ matrix39+17, actual52/browser7, unassisted34.200-second retained-data reboot and
 post-boot quiet17+4. Full post-boot matrix refused headroom before activity; no
 history/cap was changed. Test VM stopped/retained, private lab about4.94GiB/12GiB;
 original `.60` final25 `/opt/hids-final60.hctqwvcr/report.json` and all22 installers
-remain intact. Request the exact commit/push checkpoint on `extra-development`
-before priority 2. No original promotion, new scope/field/rule, Mac-global change
+remain intact. The owner subsequently approved checkpoint `8a5220a`; it is pushed and verified
+on `extra-development`, with `main` unchanged. No original promotion, new scope/field/rule, Mac-global change
 or Git publication follows from acceptance alone.
 
 Owner approved the [R-04 context foundation](docs/implementation/process-context-foundation-review.md)

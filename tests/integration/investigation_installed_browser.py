@@ -25,11 +25,11 @@ def main():
             section=page.get_by_role('region',name='Process observations',exact=True)
             stage='owned_event';label='Inspect fork · Reported PID '+str(command['pid'])+' · TID '+str(command['pid'])
             row=section.get_by_role('button',name=label,exact=True)
-            nav=section.get_by_role('navigation',name='events pages')
+            nav=section.get_by_role('navigation',name='Lifecycle observation pages')
             expect(nav).to_contain_text('Page 1')
             for index in range(7):
                 if row.count():break
-                next_button=nav.get_by_role('button',name='Next',exact=True)
+                next_button=nav.get_by_role('button',name='Next lifecycle observations',exact=True)
                 expect(nav).not_to_have_attribute('aria-busy','true')
                 if next_button.is_disabled():break
                 next_button.click();expect(nav).to_contain_text('Page '+str(index+2));expect(nav).not_to_have_attribute('aria-busy','true')

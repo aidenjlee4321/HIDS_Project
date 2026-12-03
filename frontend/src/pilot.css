@@ -65,3 +65,4 @@ button[aria-disabled="true"] { background: #34445c; color: #dce5f3; cursor: defa
 .snapshot-counts { padding: 1rem; background: #172237; border: 1px solid #34445c; border-radius: .5rem; font-weight: 650; }
 .source-instructions { margin: 1rem 0; border-top: 1px solid #34445c; padding-top: .5rem; }
 .source-instructions summary { cursor: pointer; padding: .75rem 0; min-height: 2rem; }
+button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #102037; text-decoration: underline; text-underline-offset: .2em; }

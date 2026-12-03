@@ -65,6 +65,13 @@ in this snapshot**. Do not look up omitted disk history, query a live PID, attac
 by numeric PID, or conclude that the event never existed. No linked sample means
 **No matching retained sample in this snapshot**, not proof that no lookup ran.
 
+December 2 presentation correction: the later owner-approved limitation plan
+requires neutral unlinked wording for both an omitted event and an included event
+whose request/source facts differ. The active label is **No exact match for the
+requesting event in this snapshot.** The binding/access contract above is unchanged;
+[readability contract](observation-readability.md). The original absent-only wording
+is retained here as historical reasoning, not the current display instruction.
+
 ## Number-based navigation and reported relationships
 
 Build only volatile, view-local indexes. Partition a number group by the complete

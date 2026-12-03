@@ -57,6 +57,10 @@ The [`.83` reliability follow-up](docs/validation/process-context-reliability.md
 adds verified worker ownership and Stop confirmation without extra privileges.
 Its ten-case workload matrix, actual HTTPS trial and post-boot quiet check passed;
 rapid-exit/burst gaps and bounded storage remain explicit limitations.
+The [`.85` readability follow-up](docs/validation/observation-readability.md)
+clarifies saved observations, missing data and time roles, improves keyboard/focus
+navigation and passes enlarged narrow-layout checks. It uses existing information;
+human and assistive-technology acceptance remain open.
 
 ## Interface example
 
