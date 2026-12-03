@@ -22,6 +22,9 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 [Reproduce the bounded Ubuntu ARM64 observation lab](../packaging/OBSERVATION_LAB.md) ·
 [Casebook tests, controlled trial and preservation evidence](validation/observation-lab-reproducibility.md).
 
+[Portfolio review handoff](PORTFOLIO_HANDOFF.md) · [Capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) ·
+[Private media preparation and installed walkthrough verification](validation/portfolio-observation-preparation.md).
+
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 
 # HIDS Documentation

@@ -13,7 +13,7 @@ portfolio demonstration; broader product development is deferred.
 [Demo walkthrough](docs/PORTFOLIO_DEMO.md) ·
 [Exact installed checkpoint](docs/current-state.md) ·
 [Installation and prerequisites](packaging/DEVELOPMENT.md) ·
-[Test evidence](docs/README.md)
+[Test evidence](docs/README.md) · [Portfolio review handoff](docs/PORTFOLIO_HANDOFF.md)
 
 ## What works
 
@@ -40,27 +40,23 @@ The current portfolio build also brings saved activity ahead of long explanation
 and groups the operator menu while preserving existing permissions and confirmations.
 [Validation and remaining presentation gates](docs/validation/portfolio-polish.md).
 
-Further work on `extra-development` adds optional, separately authorized sampled
-executable and numeric-user observations in a protected context view. The
-[controlled Ubuntu acceptance](docs/validation/process-context-native-vm-acceptance.md)
-passed actual sampling, isolation, reader-failure recovery and reboot checks.
-Observation times, field availability and unverified historical association stay
-explicit. The installed `.60` portfolio checkpoint remains preserved.
-The separately authorized [process investigation workspace](docs/validation/process-investigation-implementation.md)
-now adds event dossiers, exact request-linked sample cards and explicitly number-based
-navigation. Controlled `.77` acceptance passed; a retained warm-run sampling timeout
-limits reliability claims. No process lifetime, verified parent entity or new rule is inferred.
-The [`.80` timing follow-up](docs/validation/process-context-deadline.md) adds complete-reply
-validation and finer scheduling at the same resource allowance; two ordinary
-controlled live/browser runs and reboot-preservation checks passed.
-The [`.83` reliability follow-up](docs/validation/process-context-reliability.md)
-adds verified worker ownership and Stop confirmation without extra privileges.
-Its ten-case workload matrix, actual HTTPS trial and post-boot quiet check passed;
-rapid-exit/burst gaps and bounded storage remain explicit limitations.
-The [`.85` readability follow-up](docs/validation/observation-readability.md)
-clarifies saved observations, missing data and time roles, improves keyboard/focus
-navigation and passes enlarged narrow-layout checks. It uses existing information;
-human and assistive-technology acceptance remain open.
+Two tested demonstration checkpoints are kept distinct:
+
+| Checkpoint | Where it runs | What it demonstrates |
+| --- | --- | --- |
+| Preserved `.60` | Original Linux2 lab | Saved process/Audit/SSH history, informational findings, scoped search/status and the existing private 2:20 automated walkthrough |
+| Optional `.85` | Separate controlled Ubuntu ARM64 acceptance VM | Default-off executable/numeric-UID samples, exact requesting-event links and bounded process-observation navigation, with explicit missing-data/time limits |
+
+The optional workspace groups reported numbers; it does not establish process
+lifetimes or verified parent relationships. A later sample is never presented as
+proof of the actor at an earlier event. `.85` passed controlled sampling, installed
+HTTPS/browser and enlarged-layout checks. The [lab recipe](packaging/OBSERVATION_LAB.md)
+pins artifacts, dependencies, owned fixtures and explicit installation/capture steps;
+it is not a turnkey installer or evidence for other platforms.
+
+[Capability/evidence matrix](docs/PORTFOLIO_CAPABILITIES.md) ·
+[Optional observation walkthrough](docs/PORTFOLIO_DEMO.md#optional-observation-walkthrough) ·
+[Scoped reliability results and retained failures](docs/validation/process-context-reliability.md)
 
 ## Interface example
 
@@ -81,8 +77,11 @@ flowchart LR
     R -. fresh dashboard session .-> API
 ```
 
-Collectors, storage services, and the browser use separate unprivileged identities.
-Root coordinates authorization and service lifecycle. Installation and viewing do
+Collectors and Python storage use separate unprivileged identities, and the
+browser runs as an isolated ordinary user. Python backends and the frozen-view
+service share `hids-ingest`; service filesystem restrictions add separation,
+not independent user identities for every component. Root coordinates explicit
+authorization and lifecycle; the process runtime coordinator keeps only CAP_CHOWN. Installation and viewing do
 not authorize collection. Remembered choices do not restart collection after boot.
 No journald, PAM, auditd configuration, or Audit-rule change is required by the
 application. See the [architecture](docs/architecture.md) and
@@ -115,8 +114,10 @@ controlled live Ubuntu trials. Results are tied to exact artifacts and environme
 older resource or reboot receipts do not automatically validate a newer build.
 Consult [current state](docs/current-state.md) for the accepted build and open gates.
 
-The dashboard is a snapshot, not a live feed. Process lifecycle records lack
-executable/user enrichment, command arguments, and reliable calendar activity times.
+The dashboard is a snapshot, not a live feed. Lifecycle records lack executable/
+user identity and reliable calendar activity times. Optional later samples can
+contain executable bytes and numeric UIDs, with unverified historical association;
+arguments/environment, durable process identities and verified ancestry remain absent.
 Broad detection coverage, automatic remediation, and production readiness are not delivered. Automated
 accessibility checks do not substitute for human or screen-reader testing.
 The controlled VM results do not establish compatibility with every Ubuntu system.

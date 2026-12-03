@@ -18,8 +18,8 @@ search views, guided source controls and an installed Ubuntu arm64 development
 package. An exact default-off informational SSH watchpoint is implemented with
 manual future-interval evaluation; its source wording is not an attack/password
 verdict. These delivered slices supersede earlier statements that no dashboard
-or installable build exists. They do not establish complete v0.1: process context,
-current delivery/gap telemetry, representative coverage, broader human/assistive-
+or installable build exists. They do not establish complete v0.1: broader process context/identity (beyond the
+separately approved optional sampled executable/numeric-UID observations), current delivery/gap telemetry, representative coverage, broader human/assistive-
 technology acceptance and whole-product release prerequisites remain open. See
 [current state](current-state.md) for exact implementation/evidence boundaries.
 

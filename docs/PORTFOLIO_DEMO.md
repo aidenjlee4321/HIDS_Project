@@ -6,9 +6,82 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 
 [Remaining roadmap](#remaining-roadmap) · [Demo walkthrough](#demo-walkthrough) · [Verified baseline](#baseline-acceptance-checklist--59)
 
+<a id="presentation-tracks"></a>
+
+## Current presentation tracks — December3,2026
+
+Use the [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) before choosing a
+claim. The original **`.60`** remains installed and preserved on Linux2; optional
+**`.85`** remains in the separate, normally stopped acceptance VM. Neither a new
+recording nor a source-guide update promotes `.85` over `.60`.
+
+- **Baseline story:** local process/SSH history, informational findings, source
+  uncertainty and logout. The existing private 2:20 `.60` recording is automated
+  playback of retained controlled lab records; its matching captions remain pinned.
+- **Optional context story:** `.85` saved event dossier → exact requesting-event
+  link → later executable/numeric-UID sample → uncertainty and logout. A positive
+  controlled quiet interval passed on kernel7.0.0-44; synthetic visuals explain
+  missing/mismatched/unavailable cases without pretending to be native evidence.
+- **Human gates remain open:** two uninterrupted longer `.60` menu2→1→11→12
+  runs, personal fluency, pointer/keyboard environment and assistive technology.
+  New automated preparation does not close those gates.
+
+Reliability, readability and reproducibility steps1–3 are complete within their
+scopes. Their approved checkpoints are pushed on `extra-development` (`8a5220a`,
+`d312231`, `59b7969`); `main` is still `d8f4e19`. Step4 automated preparation is complete: [review handoff](PORTFOLIO_HANDOFF.md).
+Its exact commit/push approval is required before
+step5 proposals. Media publication and installation promotion remain separate.
+
+<a id="optional-observation-walkthrough"></a>
+
+## Optional observation walkthrough — .85, about two minutes
+
+Use only the approved isolated acceptance VM with its preserved `.85` and existing
+controlled records. The [recipe](../packaging/OBSERVATION_LAB.md) describes exact
+prerequisites and identity guards; do not install over original Linux2 or start
+new collection for this read-only presentation. Keep authentication private.
+
+| Time | Action | Explain |
+| --- | --- | --- |
+| 0:00–0:20 | Identify `.85`, Ubuntu ARM64 and saved controlled lab records | Local security engineering demonstration; frozen history rather than a live feed |
+| 0:20–0:50 | From an ordinary guest terminal, open `hids-menu`, choose **15** and authorize; inspect the saved controlled fork record | Observed/received times differ from unavailable calendar activity time; PID/TID are reported numbers |
+| 0:50–1:20 | Open its requested context sample and use Back | Later executable bytes/numeric UIDs, sampling endpoints/duration and per-field states; exact request provenance never proves the earlier actor |
+| 1:20–1:45 | Show snapshot limits, time/reopening help and any actually present missing field | Separately frozen stores, optional best-effort limits and unknown current collection status; never invent a missing-field cause |
+| 1:45–2:10 | Log out, confirm protected detail disappears, close viewer and check stopped state | New access requires fresh root authorization; closing a viewer is separate from source Stop |
+
+Menu **14** is a separate context-only snapshot; menu **13 starts collection** and
+is excluded from this presentation. Equivalent viewing command:
+`sudo hids-dashboard open --with-process-investigation --temporary-browser-userns`.
+Use the last controlled interval identified by its private lab receipt, not a live
+PID lookup or an assumption about another event with the same number. If the
+bounded view no longer includes that record, preserve the result and use the
+labelled prepared material; do not widen history or delete/alter rows.
+
+If the real saved sample has all fields available, explain unavailable cases
+using the **clearly labelled synthetic** material instead of changing permissions
+or starting a new source to manufacture a screen. Synthetic UI captures are not
+proof of backend authorization, TLS, actual sampling or a human accessibility pass.
+The distinct installed HTTPS/controlled-source receipts provide those scoped tests.
+
+### Batch for the later human check
+
+- Confirm which build/VM is being shown before opening; complete password entry
+  privately and do not bypass a certificate/security warning.
+- Find the target with normal navigation, follow event→sample→Back using keyboard,
+  and explain uncertainty without the script. Check enlarged text and visible focus.
+- Explain snapshot reopening vs paging and unavailable activity time; distinguish
+  an exact request link from process identity or verified ancestry.
+- Log out, verify protected content disappears, close the viewer, check source
+  status and leave sources/viewer stopped. Report any uncertain Stop or input fault.
+
+These checks are **pending**. Do not treat a prepared script or automated browser
+receipt as the owner's completed rehearsal. See
+[presentation preparation evidence](validation/portfolio-observation-preparation.md)
+for exact private media, source/asset pins, inspection and remaining decisions.
+
 ## Remaining roadmap
 
-Updated December 1, 2026.
+Updated December3,2026; the P1–P5 inventory below retains the earlier baseline plan.
 
 December 2 work ordering follows the owner's
 [current limitation priorities](implementation/product-utility-roadmap.md#current-limitation-priorities).
@@ -24,7 +97,7 @@ authorize publication, new data access, collection or rule meanings.
 
 ### Starting point
 
-- `.60` presentation polish is now installed and tested; [execution record](validation/portfolio-polish.md). Local checkpoint `6096535` still contains the preceding `.59`; new changes are uncommitted and nothing has been pushed.
+- `.60` presentation polish is installed and tested; [execution record](validation/portfolio-polish.md). Portfolio checkpoint `d8f4e19` and prior `6096535` are committed/pushed on `main`. Optional development checkpoints above are on `extra-development`.
 - The latest actual-data browser demonstration passed 18 walkthrough checks and
   six SSH-evidence checks. Its screens were visually inspected. Record details,
   search, finding-to-source navigation, expiry and logout worked.
@@ -43,9 +116,11 @@ authorize publication, new data access, collection or rule meanings.
 | P4 | Reviewed 2–3 minute demo recording | The final tested build is shown clearly, with private information excluded |
 | P5 | Publication-ready repository | Claims, links and media match the build; owner approves the exact commit/push |
 
-P1 takes priority. Drafting the P2/P3 layouts can proceed while diagnosing the VM,
-but their installed acceptance requires a usable environment. Freeze the recording
-only after P1–P3 pass. Complete publication preparation before requesting Git approval.
+P1 remains the baseline human acceptance gate. The owner's later input-last
+ordering permits automated/private preparation while that gate is pending; it
+does not establish a final human/publication pass. P2/P3 installed checks passed;
+the private automated recording remains separately labelled. Complete concrete
+publication preparation before requesting its specific approval.
 
 ### Execution status — December 1
 
@@ -157,9 +232,10 @@ project/temporary-output approval alone does not authorize those changes.
    Record failures and corrections without relabelling earlier evidence. Reuse
    unchanged historical receipts with their original versions instead of rerunning
    unrelated suites after every wording change.
-4. Prepare a concrete reviewable checkpoint. Request approval for its exact local
-   commit and push to `aidenjlee4321/HIDS_Project` on `main`. The earlier approval
-   for commit `6096535` does not authorize another commit or a push.
+4. Prepare a concrete reviewable checkpoint. Under the owner's current per-step
+   rule, request its exact commit/push on `aidenjlee4321/HIDS_Project` branch
+   `extra-development`. A later merge, media publication, release or promotion
+   needs its own approval; earlier checkpoint approvals are not blanket permission.
 5. After approval, verify the commit and remote result, and check any published
    media/link from a reviewer's perspective. Publishing a release asset or video
    elsewhere needs its own intended destination and authorization.
@@ -199,7 +275,7 @@ does not begin P1–P5 implementation or authorize another Git operation.
 - [x] Prepare draft engineering explanations, resume bullets and interview questions;
   retain explicit contribution/AI-assistance and evidence limitations.
 - [x] Obtain the owner's local commit approval, conditional on an additional test pass.
-- [ ] Obtain push approval before publishing the checkpoint.
+- [x] Later exact approvals published `6096535`/`d8f4e19` on `main`; future checkpoints require separate approval.
 
 Accepted `.59` and exact receipts are in [current state](current-state.md).
 The installed automated browser rehearsal passed 18 checks plus 8 controller checks
@@ -271,7 +347,8 @@ Can they tell what runs, which evidence is synthetic/live, and what remains miss
 Does the demonstration work without hidden cleanup or deleting data? Do its claims
 match the pinned build? Is every screenshot free of private information?
 
-Deferred beyond this milestone: new process enrichment, event-time calibration,
+Deferred beyond this milestone: richer context beyond the approved optional
+executable/numeric-UID samples, durable process identity/ancestry, event-time calibration,
 additional detectors, correlation, unattended monitoring, wider platform support,
 and production release gates. Existing security and data-preservation requirements
 continue to apply to the portfolio build.

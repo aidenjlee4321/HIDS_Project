@@ -98,7 +98,8 @@ it does not substitute for passing checks or make failed evidence pass.
    passed18 targeted regressions, fresh18/upgrade20, quiet17+4, actual browser10+9/
    outer10 and synthetic9/outer4. [Evidence and retained refusal](../validation/observation-lab-reproducibility.md).
    Existing `.85` product inputs and original `.60` are preserved; the test VM is
-   stopped/retained. Obtain the exact next Git checkpoint before step4.
+   stopped/retained. Owner-approved checkpoint `59b7969` is pushed/verified on
+   `extra-development` before step4.
 
 4. **Finish automated portfolio preparation and a reviewable checkpoint.** Align
    the README, architecture, capability matrix, operator guide, walkthrough and
@@ -112,6 +113,13 @@ it does not substitute for passing checks or make failed evidence pass.
    Complete when features, limitations and tested environments agree across the
    materials, private information is excluded, and the owner's later review can
    approve a concrete result. Manual presentation acceptance is not inferred.
+
+   **Delivered December3:** [review handoff](../PORTFOLIO_HANDOFF.md), capability
+   matrix, aligned documents and seven privately inspected synthetic `.85` PNGs;
+   existing `.60` recording remains separately pinned. [Validation](../validation/portfolio-observation-preparation.md)
+   passed synthetic6/outer5, real browser10+9/outer10, final8 and original25 with
+   no collection/runtime change. Media remains private and human gates remain
+   open. Request the exact next commit/push before step5 proposals.
 
 5. **Prepare the remaining feature decisions without implementing them.** Reuse
    existing studies and sanitized synthetic models to investigate process lifetime

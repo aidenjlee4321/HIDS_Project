@@ -32,6 +32,22 @@ system-setting and Git-publication approvals remain separate.
 
 # Repository guidance
 
+December3 priority4 automated portfolio preparation is complete:
+[handoff](docs/PORTFOLIO_HANDOFF.md), [capability matrix](docs/PORTFOLIO_CAPABILITIES.md)
+and [exact evidence](docs/validation/portfolio-observation-preparation.md). Keep
+`.60` baseline recording and `.85` synthetic visuals/controlled acceptance distinct.
+Seven private synthetic PNGs passed6 worker/5 outer checks and were individually
+inspected; actual installed investigation10/context9/outer10 and final8 passed
+without new collection. All243 existing non-Markdown product/build inputs match
+`.85`; only docs and a fixture-only media harness changed. Source-guide menu15
+amendments are not a rebuilt artifact. No media/installer/native record enters Git.
+Original `.60` final25 `/opt/hids-final60.13_ok_bn/report.json` preserves all real
+state/keys/empty choices and22 installers. Test VM stopped/retained, approved
+hardware unchanged, private lab about5.88GiB/12GiB. Step3 checkpoint `59b7969`
+is pushed/verified. Request exact step4 commit/push on `extra-development` before
+step5 proposals. Human longer-route/screen-reader checks, publication, promotion,
+new fields/rules/access/identity and broader platform claims remain deferred.
+
 December3 priority3 is complete within supported-lab scope:
 [reproducibility recipe](packaging/OBSERVATION_LAB.md) and
 [exact evidence](docs/validation/observation-lab-reproducibility.md). Metadata-only
@@ -43,8 +59,8 @@ archive tests, one quiet17+4, installed browser10+9/outer10 and synthetic9/outer
 on kernel7.0.0-44; all248 old product/build inputs remain exact to `.85`. Test VM
 stopped/retained, private about5.86GiB/12GiB; original final25
 `/opt/hids-final60.z8370918/report.json` preserves `.60`, real state and22 installers.
-Priority2 checkpoint `d312231` is pushed/verified. Request the exact priority3
-commit/push on `extra-development` before priority4; it is not yet approved.
+Priority2 checkpoint `d312231` is pushed/verified. The owner approved priority3
+checkpoint `59b7969`, now pushed/verified on `extra-development` before priority4.
 No new artifact/promotion, original context activation, data/rule/access change,
 Mac-global change, deletion or other-platform/human acceptance follows. Preserve
 failed wrong-host attempt and all review/test evidence.

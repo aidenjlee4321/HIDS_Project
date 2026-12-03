@@ -113,6 +113,31 @@ uncertainty separately. Reopen explicitly for a new snapshot; opening it does
 not start collection. Check the source checkout's R-04 acceptance record before
 claiming support for a particular artifact.
 
+## Optional process observations workspace (CE-3A)
+
+For the separately tested `.85` context build, menu **15** opens **Open process
+observations workspace**, equivalent to:
+
+```sh
+sudo hids-dashboard open --with-process-investigation --temporary-browser-userns
+```
+
+After closing any existing viewer, authorize a fresh exclusive frozen view. It
+combines bounded lifecycle/sample snapshots (frozen separately), event dossiers,
+exact request links and reported-number navigation. It adds no collection or new
+rights to older sessions. Reported PIDs may be reused; parent numbers do not
+establish verified ancestry. A matching request explains why a later lookup was
+requested, not which executable/user produced the earlier event. Unlinked samples
+may have an omitted or mismatched request event; missing samples do not explain
+whether a lookup ran. Inspect field availability, received/sampling times and
+snapshot limits, then log out and close. Reopen with fresh authorization for newer
+saved records; there is no live refresh or source control in the browser.
+
+This is a source-guide amendment for the existing `.85` artifact; its already-built
+embedded guide predates this paragraph. Use the checkout's current guide/evidence
+for the corrected menu15 instructions. It does not create a newly built installer
+or authorize promotion over the original `.60`.
+
 ## Open HIDS without memorizing commands
 
 On a Linux desktop, search the applications menu for **HIDS**. It opens a terminal

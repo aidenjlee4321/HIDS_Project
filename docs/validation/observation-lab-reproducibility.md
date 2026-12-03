@@ -166,3 +166,11 @@ no turnkey VM installer, public artifact, other-platform promise, human rehearsa
 or screen-reader/production acceptance. Obtain the next exact commit/push approval
 on `extra-development` before priority4 portfolio preparation; this checkpoint is
 not yet committed or pushed.
+
+
+## Subsequent checkpoint publication
+
+The owner approved the exact11-file checkpoint. Commit
+`59b796928bf1a854ba76842b86f2f3bb13cf1957` was pushed and remotely verified on
+`extra-development` before priority4 began; `main` remained `d8f4e19`. Earlier
+checkpoint-pending wording describes acceptance before that subsequent approval.

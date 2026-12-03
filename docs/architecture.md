@@ -1,9 +1,9 @@
 # HIDS — Linux Endpoint Security Platform
 ## Architecture
 
-**Document version:** 0.4.0
+**Document version:** 0.4.1
 **Status:** Architecture direction with implemented-scope clarification
-**Last updated:** November 23, 2026 (portfolio-scope reconciliation)\
+**Last updated:** December 3, 2026 (implemented observation/portfolio clarification)\
 **Target platform:** Ubuntu 26.04 LTS  
 **Project name:** HIDS (working name; permanent name undecided)
 
@@ -22,6 +22,50 @@ Read [current state](current-state.md) for exact installed/candidate versions an
 fields and future capabilities later in this document are design direction unless
 an accepted contract and executed evidence establish their implementation. No
 continuous-monitoring, comprehensive detection or complete v0.1 claim follows.
+
+### Implemented development topology
+
+Preserved `.60` remains the original lab demonstration. Optional `.85` is tested
+in the separate Ubuntu ARM64 acceptance VM; it adds default-off `/proc` samples and
+an exclusive freshly authorized investigation view. The
+[capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) identifies what each can show.
+Later broad design sections are still proposals where no accepted contract exists.
+
+```mermaid
+flowchart LR
+    Consent[Explicit root CLI consent and scoped grants] -.-> Runtime[Root lifecycle coordinator: CAP_CHOWN only]
+    Kernel[Existing cn_proc notifications] --> Native[C++ lifecycle collector: hids-process]
+    Native -->|Validated bounded IPC| Store[Python validator and lifecycle SQLite: hids-ingest]
+    Native -->|Separate bounded fork/exec requests| Reader[Optional C++ procfs reader: hids-process]
+    Proc[Fixed procfs entries for requested TGID] --> Reader
+    Reader -->|Scoped result IPC| Context[Optional Python validator and context SQLite: hids-ingest]
+    Runtime -. owns activation and Stop .-> Native
+    Runtime -. separate current consent .-> Reader
+    Store --> Frozen[Bounded separately frozen views]
+    Context --> Frozen
+    Frozen --> API[Local HTTPS API: hids-ingest]
+    Consent -. fresh view scope .-> API
+    API --> UI[Isolated ordinary-user browser]
+```
+
+The optional reader/backend share a 128MiB/eight-task/50%-CPU slice, while lifecycle
+acknowledgements/storage remain independent of a successful optional sample. Queue,
+age and sampling limits refuse work; they do not guarantee cancellation of a stuck
+kernel syscall. Stop confirmation checks revoked authority, closed endpoints and
+observed worker exit. The existing source/time/data bounds remain those of the
+[approved R-04 contract](implementation/process-context-foundation-review.md).
+
+Separate stores and service mount restrictions do not imply every Python service
+has a separate UID: backends and the view service share `hids-ingest`. Ordinary
+service protections are not protection from fully compromised root. The optional
+journal reader's service-time journal group also has broader underlying read
+access than the exact product filter. These limits belong in the threat model.
+
+The composed view links samples only to an exact matching request event. Reported
+PID/parent-number navigation is not an entity graph or verified lifetime/ancestry.
+Calendar activity time remains unavailable; observed, received and later sample
+times keep their roles. Viewing starts no collection, and a new snapshot requires
+fresh root authorization. No new process rule consumes these samples.
 
 Initial-release requirements: consume existing Ubuntu logging and auditing without
 modifying journald configuration, PAM configuration, auditd configuration, or Linux
@@ -157,12 +201,12 @@ The architecture should avoid unnecessary Ubuntu-specific dependencies outside t
 |---|---|---|
 | Event collector | C++20 | Operating system integration and event collection |
 | System log integration | systemd journal API | Collect structured system logs |
-| Process monitoring | cn_proc (provisional primary lifecycle candidate) | Live FORK/EXEC/EXIT; one controlled ordinary-user feasibility observation, no complete-delivery guarantee |
+| Process monitoring | cn_proc (provisional primary lifecycle candidate) | Implemented bounded FORK/EXEC/EXIT adapter and controlled Ubuntu trials; no complete-delivery guarantee |
 | Filesystem monitoring (future proposal) | inotify / fanotify | Candidate additional monitoring; outside the initial existing-log baseline |
-| Process information | /proc | Proposed best-effort context/enrichment; short-lived processes can disappear before reads |
+| Process information | /proc | Optional default-off executable/numeric-UID samples in `.85`; later endpoints are not historical actor identity |
 | Inter-process communication | Unix domain sockets | Communication between collector and backend |
 | Serialization | JSON Lines | Event transmission |
-| Analysis engine | Python | Detection, enrichment, and correlation |
+| Analysis engine | Python | Independent validation/storage and approved individual-event evaluation; broader enrichment/correlation deferred |
 | API | FastAPI | Expose application functionality |
 | Database | SQLite | Persistent local storage |
 | Frontend | React + TypeScript | User interface |

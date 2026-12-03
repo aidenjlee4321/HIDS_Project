@@ -1,25 +1,32 @@
 # First build: your Linux 2 trial
 
-The latest tested development build listed in [current state](current-state.md) is installed in Linux 2,
+The preserved `.60` demonstration build listed in [current state](current-state.md) is installed in Linux2,
 and its installer and these instructions are in `~/Desktop/HIDS First Build`.
 You do not need to reinstall it to begin. This package is for Ubuntu 26.04 arm64
 with Python 3.14; it is not a Mac installer or the complete v0.1 security product.
 
-Current installed checkpoint: **`.59`**. It adds menu **12**, a separately
-root-authorized SSH capture-evidence sample. It shows only activation-scoped
-retention/interruption/capacity observations; it adds no SSH messages, findings,
-search or source controls. The sample expires after 30 seconds, and unknown or
-stopped collection stays unconfirmed. [Exact acceptance and test topology](validation/ssh-capture-evidence-acceptance.md).
+Current installed checkpoint: **`.60`**. It improves first-screen saved activity
+and menu grouping while retaining `.59`'s separately root-authorized menu **12**
+SSH capture-evidence sample. That sample expires after30seconds; unknown or stopped
+collection remains unconfirmed. [Installed `.60` evidence](validation/portfolio-polish.md)
+and [preceding capture-evidence contract](validation/ssh-capture-evidence-acceptance.md).
 
-Installed update/status, real-data browser and evidence-expiry checks passed;
-original records/keys and empty choices are preserved. Source collection remains
-stopped. The existing manual watchpoint and deadline fix remain unchanged.
-Historical full-VM direct first-install/native process/browser/reboot evidence is
-`.47`, and worker-load evidence is `.48`; neither is claimed as a `.59` rerun.
-Opening waits at most 20 seconds for HTTPS readiness.
+Original records/keys/empty choices and all22 installers remain preserved; sources
+and the viewer are stopped at handoff. Older resource/full-VM receipts keep their
+original `.47`/`.48` labels rather than becoming `.60` reruns. Opening waits at most
+20seconds for HTTPS readiness.
 
-For the first portfolio presentation, use the [read-only lab walkthrough](PORTFOLIO_DEMO.md).
-Its stored examples are historical controlled tests, not newly generated live events.
+Optional **`.85` is not installed over `.60`**. Its sampled process context and
+investigation workspace live in the separate controlled acceptance VM. Use the
+[optional walkthrough](PORTFOLIO_DEMO.md#optional-observation-walkthrough) and
+[pinned lab recipe](../packaging/OBSERVATION_LAB.md) for that distinct track.
+Menu14/15 examples there apply to `.85`, not to the preserved `.60` installation.
+Do not start context or replace the original installation for this trial.
+
+For the first presentation use the [read-only `.60` walkthrough](PORTFOLIO_DEMO.md#demo-walkthrough).
+Stored examples are historical controlled tests, not newly generated live events.
+Human walkthrough and screen-reader acceptance are still open; automated results
+are separate evidence.
 
 ## Start with the dashboard
 

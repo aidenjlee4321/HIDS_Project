@@ -1,0 +1,58 @@
+# Portfolio review handoff
+
+December3,2026. Automated preparation is complete; personal rehearsal, promotion
+and media publication remain separate. Start with the
+[capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) and
+[two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
+
+## Frozen build references
+
+| Track | Artifact and retained state | Intended presentation |
+| --- | --- | --- |
+| Preserved `.60` | `0.1.0~dev20261129.60`; SHA256 `086d7b2a08fd54f27b26900f173470030d216055ef6f45994524dcd268afdc1b`; original Linux2 and all22 installers intact | Existing saved process/SSH/Audit/finding demonstration and private captioned 2:20 automated video |
+| Optional `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; separate normally stopped acceptance VM | Later executable/numeric-UID observations, exact request provenance, explicit uncertainty and bounded number navigation |
+
+No new package was built for this documentation/media step. The checkout's
+operator guide adds menu15 instructions; the existing `.85` embedded guide
+predates that amendment. A source-guide update is not a new installer. There is
+no hosted download or published `.85` media asset.
+
+## Private materials ready for owner review
+
+- Existing `.60` video and captions at the private portfolio60 artifact directory,
+  with hashes/provenance in [the preparation record](validation/portfolio-observation-preparation.md).
+  This is automated playback of historical controlled records with stopped
+  collection, not a human or live-capture recording.
+- Seven `.85` fixture-only PNGs and per-image captions/hashes/privacy review in
+  private `lab-vms/portfolio/media-manifest.json` outside the repository.
+  `03-sampled-values.png`, `04-unavailable-field.png` and `05-unlinked-request.png`
+  are the strongest candidates. Overview frames are supporting material because
+  their navigation extends below the viewport. No PNG/video/installer/key or
+  native record is part of the proposed Git checkpoint.
+- [Optional two-minute walkthrough and pending human checks](PORTFOLIO_DEMO.md#optional-observation-walkthrough).
+  Timings are a presentation script, not a startup/performance guarantee. Keep
+  password/grant handling private; do not substitute receipt time for activity time.
+- [Engineering/interview preparation](PORTFOLIO_NOTES.md): explain a consent and
+  trust boundary, a retained failure, and why a later sample is not an earlier actor.
+  Describe personal contribution and AI assistance accurately.
+
+The `.85` pictures use actual accepted frontend assets with intercepted fictional
+data. They establish UI rendering only. Separate actual HTTPS/retained-data and
+controlled-source receipts provide the corresponding scoped acceptance; synthetic
+pixels must never be described as native capture or authentication proof.
+
+## Remaining owner-dependent checks, batched for later
+
+1. Personally rehearse the chosen track using normal terminal/browser navigation.
+   Two complete longer `.60` menu2→1→11→12 runs, optional `.85` keyboard fluency
+   and assistive-technology acceptance remain open. Prepared media is not a pass.
+2. Review the private media/captions for legibility, explanation and contribution
+   claims before selecting any publication destination. No destination or public
+   release is inferred from Git checkpoint approval.
+3. Decide separately whether to promote/install another build or pursue new data,
+   identity, rules, refresh/search scope or platform support. The next independent
+   work item is proposal preparation, not implementing those decisions.
+
+The next Git checkpoint must be approved and pushed on `extra-development` before
+step5 begins, under the owner's per-step rule. `main` remains `d8f4e19`; merging,
+release assets, publication and original `.60` promotion are separate decisions.

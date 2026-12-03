@@ -15,6 +15,28 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Portfolio preparation priority4 — December3,2026
+
+Automated preparation is complete: [review handoff](PORTFOLIO_HANDOFF.md),
+[capability matrix](PORTFOLIO_CAPABILITIES.md), [walkthrough](PORTFOLIO_DEMO.md) and
+[exact validation/private media provenance](validation/portfolio-observation-preparation.md).
+README, implemented topology, source/trial guides and interview notes distinguish
+preserved `.60` from optional `.85`. Seven private synthetic PNGs passed6 worker/
+5 outer checks and were visually inspected; existing `.60` captioned video retains
+its exact hashes and earlier full review, with two frames reinspected.
+
+Actual `.85` investigation10/context9 browser assertions with outer10 passed;
+final8 and original `.60` final25 `/opt/hids-final60.13_ok_bn/report.json` passed.
+No collection or new package/runtime change occurred. All243 existing non-Markdown
+product/build inputs match `.85`; the source guide's menu15 amendment does not
+rebuild its embedded guide. Test VM stopped/retained, original Linux2 started,
+real state/keys/empty choices/all22 installers preserved; private about5.88GiB/12GiB.
+
+Step3 `59b7969` is pushed/verified; step4 changes are uncommitted. Request its
+exact commit/push on `extra-development` before step5 proposal work. Human
+rehearsal/screen-reader acceptance, media publication, original promotion and new
+architecture/data/rule/access/platform decisions remain separate pending gates.
+
 ## Reproducible lab priority 3 — December 3, 2026
 
 The [pinned scenario recipe](../packaging/OBSERVATION_LAB.md) and
@@ -36,8 +58,8 @@ guard refusal and Copilot findings/fixes in the execution record.
 Final seven guest checks passed; the VM is stopped/retained, private lab about
 5.86GiB/12GiB. Original `.60` final25 `/opt/hids-final60.z8370918/report.json`
 preserves real records/keys/empty choices and all22 installers. Priority2 checkpoint
-`d312231` is pushed/verified; priority3 changes are uncommitted. Prepare/request
-its exact commit/push before priority4. No original activation/promotion, new
+`d312231` is pushed/verified; priority3 was subsequently owner-approved and
+pushed/verified as `59b7969` before priority4. No original activation/promotion, new
 collection/access/rule or Mac-global decision follows.
 
 ## Accessibility priority 2 — December 3, 2026
