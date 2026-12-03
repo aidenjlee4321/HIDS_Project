@@ -19,6 +19,9 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 
 [Latest optional `.85` observation readability, keyboard/layout acceptance and retained failures](validation/observation-readability.md).
 
+[Reproduce the bounded Ubuntu ARM64 observation lab](../packaging/OBSERVATION_LAB.md) ·
+[Casebook tests, controlled trial and preservation evidence](validation/observation-lab-reproducibility.md).
+
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).
 
 # HIDS Documentation

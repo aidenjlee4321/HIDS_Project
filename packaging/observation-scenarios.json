@@ -1,0 +1,16 @@
+{
+  "format": "hids.observation.lab-scenarios/1",
+  "platform": "Ubuntu 26.04 arm64",
+  "guest_uuid": "d09c0455-4680-43b2-8ce3-89606ad4673c",
+  "cases": [
+    {"id": "synthetic", "driver": "tests/integration/investigation_browser_ubuntu.py", "effect": "Synthetic browser data only; no collection", "expected": "Nine browser phases and four preservation checks"},
+    {"id": "quiet", "driver": "tests/integration/context_reliability_ubuntu.py", "effect": "Explicit future interval on the isolated VM; creates retained controlled observations and a new saved-choice revision", "expected": "One quiet owned-target scenario; executable sample, lifecycle delivery, confirmed Stop and preservation"},
+    {"id": "retained", "driver": "tests/integration/observation_readability_ubuntu.py", "effect": "Fresh root-authorized frozen views; no collection; adds view configuration archives", "expected": "Investigation/context keyboard, layout, logout and preservation checks"}
+  ],
+  "installation": {
+    "host_uuid": "46330e53-4a53-4a94-b9d4-0adefd192ab7",
+    "driver": "tests/integration/development_package_ubuntu.py",
+    "effect": "Separate Linux 2 copy-on-write namespace gates only; never replace its installed .60 or activate its sources",
+    "expected": "Fresh 18 / upgrade 20 checks and host_state_preserved"
+  }
+}

@@ -78,7 +78,8 @@ it does not substitute for passing checks or make failed evidence pass.
    stale-response and installed-view gates, with no collection or new data/access.
    [Contract](observation-readability.md) and [results/retained failures](../validation/observation-readability.md).
    Original `.60` is preserved; the test VM is stopped/retained. Exact owner-approved
-   commit/push checkpoint on `extra-development` is next, before step 3.
+   commit/push checkpoint `d312231` is now approved, pushed and verified on
+   `extra-development`, before step3.
 
 3. **Make the supported installation and demonstration reproducible.** Prepare
    a small controlled scenario pack using already approved fixtures and existing
@@ -92,6 +93,12 @@ it does not substitute for passing checks or make failed evidence pass.
    observations and honest unavailable states from disposable fixture data, with
    exact inputs and stopped-source cleanup. This does not claim compatibility
    with untested architectures, distributions or machines.
+
+   **Delivered December3:** [pinned casebook and two-host lab recipe](../../packaging/OBSERVATION_LAB.md)
+   passed18 targeted regressions, fresh18/upgrade20, quiet17+4, actual browser10+9/
+   outer10 and synthetic9/outer4. [Evidence and retained refusal](../validation/observation-lab-reproducibility.md).
+   Existing `.85` product inputs and original `.60` are preserved; the test VM is
+   stopped/retained. Obtain the exact next Git checkpoint before step4.
 
 4. **Finish automated portfolio preparation and a reviewable checkpoint.** Align
    the README, architecture, capability matrix, operator guide, walkthrough and

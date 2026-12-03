@@ -32,6 +32,23 @@ system-setting and Git-publication approvals remain separate.
 
 # Repository guidance
 
+December3 priority3 is complete within supported-lab scope:
+[reproducibility recipe](packaging/OBSERVATION_LAB.md) and
+[exact evidence](docs/validation/observation-lab-reproducibility.md). Metadata-only
+casebook creation executes no cases; preserve source/artifact/dependency/fixture/
+asset pins, embedded-provenance comparison and exact driver mapping. Three cases
+run only in the capture VM; fresh18/upgrade20 retain original Linux2's unchanged
+copy-on-write host guard. Never weaken/spoof either identity. Passed18 planner/
+archive tests, one quiet17+4, installed browser10+9/outer10 and synthetic9/outer4
+on kernel7.0.0-44; all248 old product/build inputs remain exact to `.85`. Test VM
+stopped/retained, private about5.86GiB/12GiB; original final25
+`/opt/hids-final60.z8370918/report.json` preserves `.60`, real state and22 installers.
+Priority2 checkpoint `d312231` is pushed/verified. Request the exact priority3
+commit/push on `extra-development` before priority4; it is not yet approved.
+No new artifact/promotion, original context activation, data/rule/access change,
+Mac-global change, deletion or other-platform/human acceptance follows. Preserve
+failed wrong-host attempt and all review/test evidence.
+
 December 3 priority 2 is complete within automated scope in optional `.85`:
 [readability evidence](docs/validation/observation-readability.md). Keep existing
 R-04/CE-3A bounds/data/permissions; no collection, live refresh, activity-time
@@ -44,8 +61,10 @@ all208 API/engine/collector/packaging inputs match `.83`. Human/screen-reader
 acceptance remains deferred. Test VM stopped/retained, approved hardware unchanged,
 private lab about5.81GiB/12GiB; original `.60` final25
 `/opt/hids-final60.h_mutdaf/report.json` preserves records/keys/empty choices and22
-installers. Prepare/request the exact priority2 commit/push on `extra-development`
-before starting priority3; this checkpoint has not been approved or published.
+installers. The owner approved priority2 checkpoint `d312231`; it is committed,
+pushed and verified on `extra-development`, with `main` unchanged. Priority3
+lab reproducibility subsequently passed the gates above; its next commit/push
+needs separate approval.
 Do not promote `.85`, activate sources on original Linux2, broaden Mac changes
 or infer new data/rule/access approval. Preserve all intermediate failed receipts.
 

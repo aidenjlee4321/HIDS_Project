@@ -15,6 +15,31 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Reproducible lab priority 3 — December 3, 2026
+
+The [pinned scenario recipe](../packaging/OBSERVATION_LAB.md) and
+[execution record](validation/observation-lab-reproducibility.md) complete the
+supported-lab step. An offline metadata planner verifies source/artifact/dependency/
+fixture/asset inputs, embedded provenance and exact case mappings, then writes a
+private casebook. It executes no cases. Three capture-guest cases are distinct
+from original Linux2's guarded copy-on-write installation gates.
+
+Passed **18 targeted planner/archive tests**, fresh18/upgrade20, one controlled
+quiet interval (17 outer/four scenario checks), actual investigation10/context9
+browser assertions with ten outer checks, and nine synthetic phases/four checks.
+The freshly rebuilt owned target produced fork/exec/exit and two observed samples
+on Ubuntu26.04.1 ARM64/kernel7.0.0-44; this is bounded lab evidence, not lossless
+or portable release acceptance. No package/runtime change was needed; `.85` and
+all248 existing product/build inputs stay exact. Preserve the initial wrong-host
+guard refusal and Copilot findings/fixes in the execution record.
+
+Final seven guest checks passed; the VM is stopped/retained, private lab about
+5.86GiB/12GiB. Original `.60` final25 `/opt/hids-final60.z8370918/report.json`
+preserves real records/keys/empty choices and all22 installers. Priority2 checkpoint
+`d312231` is pushed/verified; priority3 changes are uncommitted. Prepare/request
+its exact commit/push before priority4. No original activation/promotion, new
+collection/access/rule or Mac-global decision follows.
+
 ## Accessibility priority 2 — December 3, 2026
 
 Optional **`.85`** completes the automated existing-data readability/navigation
@@ -36,7 +61,10 @@ private lab about5.81GiB/12GiB. Original `.60` final25
 `/opt/hids-final60.h_mutdaf/report.json` preserves all real state and 22 installers.
 
 Priority 1 checkpoint `8a5220a` is pushed on `extra-development`; priority 2 changes
-are uncommitted. Prepare/request the exact next commit/push before priority 3.
+were then uncommitted. The owner subsequently approved checkpoint `d312231`,
+now committed/pushed and remotely verified on `extra-development` before priority3
+began. [Lab reproducibility work](../packaging/OBSERVATION_LAB.md) subsequently passed
+the gates above and awaits its own next exact Git checkpoint.
 No new original promotion, Git publication, data/rule/access or Mac-global decision.
 
 ## Reliability priority 1 — December 2, 2026

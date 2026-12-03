@@ -133,3 +133,11 @@ Priority 2's automated scope is complete. Human, screen-reader, general workload
 and production accessibility acceptance remain unclaimed. The exact next Git
 checkpoint must be owner-approved and pushed on `extra-development` before priority
 3 starts. `main`, Mac global settings and the original installation are unchanged.
+
+## Subsequent checkpoint publication
+
+The owner approved the exact 19-file checkpoint. Commit
+`d3122315d74eeb7356cde55f547d2ae56ef162d9` was pushed to `extra-development`
+and its remote tip verified before priority3 began. `main` stayed
+`d8f4e19b7e4ad9c4fcb6ccea088daa2c59f5d37c`. Earlier checkpoint-pending wording
+describes acceptance before that subsequent approval and publication.

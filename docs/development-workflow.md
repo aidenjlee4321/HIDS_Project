@@ -189,3 +189,16 @@ offline pass.
 Actual deployment, account/group setup, permission changes, service starts, live
 Ubuntu journal integration and source activation still require explicit separate
 authorization. Creating this automation does not run the Ubuntu VM or those actions.
+
+
+## Supported observation-lab recipe
+
+For the optional `.85` development build, use the separate
+[pinned casebook recipe](../packaging/OBSERVATION_LAB.md) and
+[executed evidence](validation/observation-lab-reproducibility.md). The new planner
+reads package metadata and produces/verifies private input/argv manifests; it
+executes no cases. Actual collection/view cases run only in the approved separate
+acceptance VM. Fresh-install/upgrade gates retain their original Linux2 host guard
+and copy-on-write namespaces; they do not replace its `.60`. Both identities and
+all existing data/access/Mac/Git approvals remain binding. This does not expand the
+older offline workflow above into an automatic deployment or source-start tool.
