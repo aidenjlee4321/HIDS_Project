@@ -40,6 +40,17 @@ def audit_stage(stage):
     return count
 
 
+JOURNAL_SOURCES=tuple('collector/src/'+name for name in ('pilot/contract.cpp','pilot/transport.cpp','journal/contract.cpp','journal/transport.cpp','journal_collector.cpp','journal/runtime.cpp','journal/linux_journal_io.cpp','journal/reader_main.cpp'))
+JOURNAL_FLAGS=('-std=c++20','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Icollector/include','-Icollector/third_party')
+
+
+def build_journal_reader(root,destination):
+    """Use stable source-relative diagnostics, independent of the build folder."""
+    destination=Path(destination).absolute()
+    require(not destination.exists() and not destination.is_symlink())
+    subprocess.run(['/usr/bin/c++',*JOURNAL_FLAGS,*JOURNAL_SOURCES,'-lsystemd','-o',str(destination)],cwd=root,check=True)
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--expected-manifest',required=True);p.add_argument('--workflow-report',type=Path,required=True);p.add_argument('--expected-native-sha256',required=True);p.add_argument('--native-source',type=Path,required=True);p.add_argument('--native-report',type=Path,required=True);p.add_argument('--runtime-site',type=Path,required=True);p.add_argument('--modules',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--version',required=True);a=p.parse_args()
     require(sys.platform=='linux' and os.getuid()!=0 and sys.version_info[:2]==(3,14))
@@ -70,7 +81,7 @@ def main():
     ssh=stage/'opt/hids-ssh-pipeline'
     (ssh/'R07_COMPONENT').write_text('hids.ssh.rule/1\n')
     journal_binary=work/'journal-reader'
-    subprocess.run(['/usr/bin/c++','-std=c++20','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-I',str(root/'collector/include'),'-I',str(root/'collector/third_party'),*[str(root/'collector/src'/name) for name in ('pilot/contract.cpp','pilot/transport.cpp','journal/contract.cpp','journal/transport.cpp','journal_collector.cpp','journal/runtime.cpp','journal/linux_journal_io.cpp','journal/reader_main.cpp')],'-lsystemd','-o',str(journal_binary)],check=True)
+    build_journal_reader(root,journal_binary)
     copy(journal_binary,ssh/'journal-reader',0o555)
     (ssh/'code-manifest.json').write_text(json.dumps({str(f.relative_to(ssh/'code')):dev.sha(f) for f in (ssh/'code').rglob('*.py')},sort_keys=True,separators=(',',':')))
     provenance['journal_binary_sha256']=dev.sha(journal_binary)

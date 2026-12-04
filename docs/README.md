@@ -1,5 +1,8 @@
 # Portfolio entry points
 
+[Journal .91 build-folder independence: identical native outputs, source pins, offline and installer checks](validation/journal-build-paths91.md) ·
+[Repeat the scoped check](../packaging/JOURNAL_BUILD_CHECK.md).
+
 [Installer .90: conflict refusals, focused Copilot review and isolated fresh/upgrade acceptance](validation/installer-preflight90.md).
 
 [Private licensed .89 installer: actual archive comparison, corrected counts and fresh/upgrade checks](validation/licensed-installer89.md).

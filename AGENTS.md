@@ -1,3 +1,21 @@
+December3 private `.91` removes journal build-folder variability:
+[exact proof, compiler/source/artifact pins and limits](docs/validation/journal-build-paths91.md),
+[developer check](packaging/JOURNAL_BUILD_CHECK.md). Same C++ sources/flags/order,
+relative source/include paths and explicit compiler cwd; no runtime/data/rule/
+scope/privilege change. Two source folders/outputs produced identical readers;
+the packaged third build matches. Passed eight offline phases (35 journal vectors
+plus runtime regressions), three negative checks,920 Python/17 dashboard
+(76 client/13 HTTPS), archive comparison, fresh19/upgrade21 and original final25.
+Process/context native28 explicitly reused after required input equality. Claim
+only same-host/pinned-toolchain reader identity, never whole-package/cross-platform
+reproducibility or new live capture. Restricted Copilot reviewed the permitted
+guide/unchanged native entry/I-O only; excluded builder/tests were independently
+verified. Original .60/real state/22 installers and stopped .87 remain unchanged;
+no promotion/publication, policy/Mac change or retained-material deletion. Preserve
+old artifacts/failures/media labels. Prior installer checkpoint6449a90 is approved,
+pushed/remotely verified; never re-ask it. New .91 checkpoint needs its own exact
+Git approval. All13 remaining feature/human/release gates stay separate.
+
 December3 bounded installer review/fixes passed in private `.90`:
 [findings, exact inputs, review and retained failures](docs/validation/installer-preflight90.md).
 Preflight rejects three-role UID aliases, primary GID0, dangling unit/drop-in
@@ -12,8 +30,9 @@ Native28 explicitly reused after required input equality. Copilot initial and
 follow-up reviews used only allowed source; no excluded scripts/tests or records.
 Original .60/all22 installers/real state and stopped isolated .87 remain intact;
 no promotion, collection, new scope/rule/field, policy/Mac change or deletion.
-e74377d is approved/pushed/remotely verified; do not request it again. This new
-checkpoint needs its own exact Git approval; all13 remaining feature gates stay.
+e74377d is approved/pushed/remotely verified; do not request it again. The owner
+subsequently approved this checkpoint, now pushed/remotely verified as6449a90.
+All13 remaining feature gates stay separate from the later .91 build work.
 
 December3 private licensed `.89` installer is verified:
 [exact candidate, checks and retained failures](docs/validation/licensed-installer89.md).

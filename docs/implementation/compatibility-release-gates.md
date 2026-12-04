@@ -64,6 +64,12 @@ record17 retained third-party notice files and exact metadata hashes. The
 [original-code MIT decision](project-license-review.md) is owner-approved/applied;
 this partial inventory does not close transitive licensing/security/release gates.
 
+The later [.91 journal build check](../validation/journal-build-paths91.md) proves
+byte-identical readers from two source folders/output locations with the same
+verified collector inputs/compiler on the existing host; the packaged third build
+matches. This removes one known path dependency only. It does not close the
+whole-package, other-toolchain/header/library or independent-host release gates.
+
 
 The portfolio review handoff is ready. Its next human/publishing decisions do not
 require more feature work. A public installable product would additionally need:

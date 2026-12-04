@@ -15,6 +15,28 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Journal build-folder independence — December 3, 2026
+
+Approved installer checkpoint `6449a90` is pushed/remotely verified on
+extra-development. The later private [.91 build](validation/journal-build-paths91.md)
+uses source-relative compiler paths with an explicit source-root working directory.
+Same63 collector inputs built from two folders/output locations produce identical
+journal readers; the packaged third compilation matches. Existing C++ flags/source
+membership, runtime paths, source consent, data/rule/access and installed tracks
+are unchanged. This proves the pinned same-host reader comparison, not whole-package
+or cross-toolchain/platform reproducibility.
+
+Passed eight fresh offline native phases (35 journal vectors and runtime regression
+program), three input/output refusals,920 Python/17 dashboard phases (76 client/
+13 HTTPS), exact archive comparison, fresh19/.90-to-.91 upgrade21 and original
+final25. Process/context native28 are explicitly reused after required equality.
+Copilot reviewed only permitted guide/unchanged native entry/I-O; excluded build/
+test scripts were independently exercised. Original .60, real state/keys/empty
+choices/all22 installers and the stopped .87 VM remain intact. The new checkpoint
+is uncommitted and needs its own Git approval. No promotion/publication, new
+collection, Mac-global change or retained-material deletion follows; all13 other
+feature/human/release gates remain separate. [Reproducible offline check](../packaging/JOURNAL_BUILD_CHECK.md).
+
 ## Installer conflict refusal — December 3, 2026
 
 The approved licensed-installer checkpoint `e74377d` is pushed/remotely verified
@@ -33,8 +55,8 @@ test order, preserving the initial old-predecessor failure and all product/build
 inputs. Restricted Copilot reviewed the original/fixed permitted source only.
 The installer, licenses, code manifests and known native build-path difference
 are independently verified. Original .60/real data/keys/empty choices/all22
-installers and the stopped isolated .87 VM remain unchanged. This new checkpoint
-is uncommitted and needs its own exact Git approval; other13 feature/human/release
+installers and the stopped isolated .87 VM remain unchanged. The owner approved
+this checkpoint, now pushed/remotely verified as6449a90; other13 feature/human/release
 decisions remain separate. Private outputs remain below12GiB.
 
 ## Private licensed installer — December 3, 2026

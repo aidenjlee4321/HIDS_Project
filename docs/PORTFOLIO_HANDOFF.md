@@ -21,6 +21,11 @@ reject existing-account aliases/root groups, dangling service overrides and inva
 retained process metadata before provisioning. Fresh/upgrade/conflict checks passed;
 both installed demonstration tracks and all prior media remain unchanged.
 
+Private [.91 build tooling](validation/journal-build-paths91.md) now produces the
+same journal-reader bytes across two verified source folders; the packaged build
+matches. This is a scoped reproducibility improvement, not a new installed demo,
+whole-package reproducibility or additional live-source/human acceptance.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |
@@ -79,6 +84,7 @@ and D-SEARCH implementation `114d76f` are pushed/verified on `extra-development`
 The13 other expansion proposals remain unapproved. Search storyboard/capture
 checkpoint `a0d75e4` and MIT/attribution `eb23648` are also approved/pushed/verified;
 no image or installer was thereby published. Licensed .89 checkpoint `e74377d` is
-also approved/pushed/remotely verified. The subsequent .90 installer-fix checkpoint
-needs its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
+also approved/pushed/remotely verified. Installer-fix checkpoint `6449a90` is also
+approved/pushed/remotely verified. The subsequent .91 build-tool checkpoint needs
+its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
 original `.60` promotion are separate decisions.
