@@ -122,3 +122,8 @@ display/share/clipboard/USB, loopback SSH49561. Private retained lab plus this
 work's outputs occupy about7.75GiB within the12GiB ceiling. UTM confirmed isolated
 VM stopped and original Linux2 started. Weekly use was20% (80% remaining), below
 the owner's pause threshold of18% remaining. No account/limit setting changed.
+
+The owner subsequently approved the exact implementation checkpoint `114d76f`,
+now pushed and remotely verified on extra-development; main stays unchanged.
+Later [fictional storyboard captures](context-search-portfolio.md) reuse this
+accepted package and do not constitute a new build or native/HTTPS acceptance.

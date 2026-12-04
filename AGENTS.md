@@ -1,3 +1,16 @@
+December3 .87 search portfolio preparation is complete within private scope:
+[storyboard](docs/PORTFOLIO_SEARCH.md), [evidence](docs/validation/context-search-portfolio.md).
+Six fictional PNGs passed7 worker/5 outer checks and were individually inspected;
+all248 package inputs match .87. No rebuild/installation/collection/new field/rule/
+access occurs. Keep .60 installed, .85 media and .60 video labelled separately.
+The .87 test VM has no display; do not claim the image-led script is a ready human
+live-browser route. Copilot's test-file policy stayed intact: its review covered
+allowed existing interfaces/fictional expectations only. Preserve old failed
+attempts and all media privately; new images/installer/records do not enter Git.
+Implementation `114d76f` is already approved/pushed/verified; do not re-ask it.
+Prepare the exact media-harness/documentation checkpoint for separate Git approval.
+The13 remaining feature proposals, publication, promotion and Mac boundaries stay.
+
 December3 D-SEARCH is implemented and passed in optional isolated `.87`:
 [contract](docs/implementation/context-search-review.md),
 [acceptance and retained failures](docs/validation/context-search-acceptance.md).
@@ -9,8 +22,8 @@ final guest8/original25. Native28 explicitly reused after required input equalit
 all520 tested non-Markdown inputs match. Preserve `.60`, all22 installers, data/
 keys/empty choices, failed receipts and stopped/retained test VM. Both VMs were
 observed off mid-build; existing disk unlock restored Linux2 without settings or
-credential changes. The13 other proposals remain unapproved. Exact Git checkpoint
-still requires approval; do not promote/publish .87 or rerun .85 casebook as .87.
+credential changes. The13 other proposals remain unapproved. Owner-approved implementation checkpoint `114d76f` is pushed/verified;
+new checkpoints require their own approval; do not promote/publish .87 or rerun .85 casebook as .87.
 
 December3: owner approved D-SEARCH by continuing after the exact bounded-context-search
 permission request. Implement/test fresh exclusive process-investigation:search

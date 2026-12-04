@@ -1,5 +1,8 @@
 # Portfolio entry points
 
+[New private .87 search storyboard](PORTFOLIO_SEARCH.md) ·
+[Capture provenance and review limits](validation/context-search-portfolio.md).
+
 [Latest optional .87 bounded context search: approval, tests and preservation](validation/context-search-acceptance.md).
 
 Current portfolio polish: [installed `.60`, validation and remaining presentation gates](validation/portfolio-polish.md).

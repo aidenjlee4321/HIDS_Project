@@ -12,8 +12,9 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 
 Use the [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) before choosing a
 claim. The original **`.60`** remains installed and preserved on Linux2; optional
-**`.85`** remains in the separate, normally stopped acceptance VM. Neither a new
-recording nor a source-guide update promotes `.85` over `.60`.
+**`.87`** is retained in the separate, normally stopped acceptance VM. Earlier
+.85 media keep their original labels. No recording or source-guide update promotes
+the optional build over .60.
 
 - **Baseline story:** local process/SSH history, informational findings, source
   uncertainty and logout. The existing private 2:20 `.60` recording is automated
@@ -22,6 +23,9 @@ recording nor a source-guide update promotes `.85` over `.60`.
   link → later executable/numeric-UID sample → uncertainty and logout. A positive
   controlled quiet interval passed on kernel7.0.0-44; synthetic visuals explain
   missing/mismatched/unavailable cases without pretending to be native evidence.
+- **Search story:** [two-minute .87 image-led storyboard](PORTFOLIO_SEARCH.md),
+  six privately inspected fictional captures, plus separately pinned real HTTPS
+  acceptance. This is ready review material, not a prepared guest desktop or human pass.
 - **Human gates remain open:** two uninterrupted longer `.60` menu2→1→11→12
   runs, personal fluency, pointer/keyboard environment and assistive technology.
   New automated preparation does not close those gates.
@@ -31,14 +35,20 @@ scopes. Their approved checkpoints are pushed on `extra-development` (`8a5220a`,
 `d312231`, `59b7969`); `main` is still `d8f4e19`. Step4 automated preparation is complete: [review handoff](PORTFOLIO_HANDOFF.md).
 Owner-approved checkpoint `48034dd` is pushed/verified. Step5
 [separately selectable proposals](implementation/next-development-decisions.md)
-are now prepared; no new feature decision is approved. Media publication and installation promotion remain separate.
+are prepared; step5 checkpoint `744943b` and the subsequently owner-approved
+D-SEARCH checkpoint `114d76f` are pushed/verified. The other13 proposals remain
+unapproved. Media publication and installation promotion remain separate.
 
 <a id="optional-observation-walkthrough"></a>
 
-## Optional observation walkthrough — .85, about two minutes
+## Earlier observation walkthrough — .85 reference, about two minutes
 
-Use only the approved isolated acceptance VM with its preserved `.85` and existing
-controlled records. The [recipe](../packaging/OBSERVATION_LAB.md) describes exact
+This is the preserved .85 reference script. The isolated VM now has .87 and no
+display; automated browser acceptance is not a ready human guest desktop. The
+[current .87 image-led storyboard](PORTFOLIO_SEARCH.md) can be reviewed without
+new collection or browser configuration. A live version of this reference route
+requires a separately prepared ordinary browser session with fresh authorization.
+Use only the approved isolated VM and its existing controlled records. The [recipe](../packaging/OBSERVATION_LAB.md) describes exact
 prerequisites and identity guards; do not install over original Linux2 or start
 new collection for this read-only presentation. Keep authentication private.
 

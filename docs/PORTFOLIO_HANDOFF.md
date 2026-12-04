@@ -24,6 +24,11 @@ no hosted download or published `.85` media asset.
 
 ## Private materials ready for owner review
 
+New: [the .87 search storyboard](PORTFOLIO_SEARCH.md), six private fictional PNGs
+and [capture provenance](validation/context-search-portfolio.md). These supplement
+the preserved .85 figures and .60 video. The isolated .87 VM has no display; a
+new image-led script does not close its human live-browser preparation gate.
+
 - Existing `.60` video and captions at the private portfolio60 artifact directory,
   with hashes/provenance in [the preparation record](validation/portfolio-observation-preparation.md).
   This is automated playback of historical controlled records with stopped
@@ -58,8 +63,9 @@ pixels must never be described as native capture or authentication proof.
    identity, rules, refresh/search scope or platform support. The independent proposal
    preparation is complete; implementing any expansion still needs its decision.
 
-The owner approved portfolio checkpoint `48034dd`, now pushed/verified on
-`extra-development`. Step5 [proposal preparation](implementation/next-development-decisions.md)
-is subsequently complete; its own exact documentation checkpoint still needs
-approval. None of the14 expansion proposals is thereby approved. `main` remains `d8f4e19`; merging,
-release assets, publication and original `.60` promotion are separate decisions.
+Owner-approved portfolio checkpoint `48034dd`, step5 documentation `744943b`
+and D-SEARCH implementation `114d76f` are pushed/verified on `extra-development`.
+The13 other expansion proposals remain unapproved. The new private search
+storyboard/capture checkpoint needs its own exact Git approval; no image is thereby
+published. `main` remains `d8f4e19`; merging, release assets, media publication and
+original `.60` promotion are separate decisions.

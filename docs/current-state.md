@@ -15,6 +15,23 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Private .87 search storyboard — December3,2026
+
+After pushed/verified implementation checkpoint `114d76f`, the independent
+[image-led storyboard](PORTFOLIO_SEARCH.md) and six private fictional captures
+were prepared. [Provenance and exact checks](validation/context-search-portfolio.md).
+Seven worker/five preservation checks passed; all images were hash-verified and
+individually inspected. All248 non-Markdown package inputs remain exact to .87;
+no rebuild, installation, collection, live source read or real-data export was
+needed for these pictures. Copilot reviewed only allowed existing interfaces and
+fictional expectations, not the policy-excluded test worker. No policy was widened.
+
+Original .60 and prior .85 visuals/.60 recording remain separate and intact.
+The isolated .87 VM has no desktop/display; private image review is ready, while
+a personal live-browser route and human/assistive acceptance remain separate.
+This checkpoint adds documentation and a fixture-only harness, with exact Git
+approval still pending. No other proposal, promotion or publication is approved.
+
 ## Accepted D-SEARCH increment — December3,2026
 
 After the exact new-access request, the owner approved implementation by continuing.
@@ -34,7 +51,8 @@ inputs remain exact. The test VM is retained/stopped, original Linux2 running
 with real state/keys/empty v2 revision26 choices/all22 installers preserved.
 Private media/recipe remain pinned to .85. Source .87 and original .60 have not
 been promoted/merged or published. The exact implementation Git checkpoint is
-pending approval; step5 documentation checkpoint `744943b` is pushed/verified.
+owner-approved as `114d76f` and pushed/verified; step5 documentation checkpoint
+`744943b` is also pushed/verified.
 The13 remaining proposal gates still need their own decision; do not re-ask D-SEARCH.
 
 ## Remaining-decision preparation step5 — December3,2026

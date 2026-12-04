@@ -58,6 +58,7 @@ HTTPS/browser and enlarged-layout checks. The [lab recipe](packaging/OBSERVATION
 pins artifacts, dependencies, owned fixtures and explicit installation/capture steps;
 it is not a turnkey installer or evidence for other platforms.
 
+[Private .87 search storyboard](docs/PORTFOLIO_SEARCH.md) ·
 [Capability/evidence matrix](docs/PORTFOLIO_CAPABILITIES.md) ·
 [Optional observation walkthrough](docs/PORTFOLIO_DEMO.md#optional-observation-walkthrough) ·
 [Scoped reliability results and retained failures](docs/validation/process-context-reliability.md)
