@@ -1,0 +1,521 @@
+{
+  "format": "hids.dependency-release-comparison/1",
+  "status": "scoped_release_byte_matches_not_full_supply_chain_or_security_clearance",
+  "recorded_utc": "2026-12-04T10:06:06.200954+00:00",
+  "source_commit": "6973adecf9be0552c60ea377ef9b8f0e9121b64d",
+  "artifact": {
+    "version": "0.1.0~dev20261203.91",
+    "sha256": "c5dd4064deee5fb70e76fcbadb86722a6aaf64385c03bda421c2f795e1a7e62b",
+    "bytes": 3237856
+  },
+  "python": {
+    "distributions": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.6",
+        "wheel": "annotated_doc-0.0.6-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/cd/f5/3dd85d583e55be76cd02b1fc9bbec771b12d63124b01661d9535ccf8721f/annotated_doc-0.0.6-py3-none-any.whl",
+        "release_sha256": "361ca0950cc7082f53fa69e9328409f40a62c61e57e0a47e1825a08078a58a53",
+        "download_sha256": "361ca0950cc7082f53fa69e9328409f40a62c61e57e0a47e1825a08078a58a53",
+        "archive_bytes": 5293,
+        "bundled_files": 9,
+        "wheel_byte_matches": 7,
+        "generated_metadata": [
+          {
+            "path": "annotated_doc-0.0.6.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "annotated_doc-0.0.6.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "443fdd1a45b0bef39a14c6409ef13f343e09de8464cc96dd75d0ab4d5b614c6d"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "wheel": "annotated_types-0.8.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+        "release_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "download_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "archive_bytes": 13427,
+        "bundled_files": 8,
+        "wheel_byte_matches": 6,
+        "generated_metadata": [
+          {
+            "path": "annotated_types-0.8.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "annotated_types-0.8.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "4f33fd1514a6c54c6613de4a21a31ceacf075a0e848cb5af2f09ee7ec806cf3d"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "wheel": "anyio-4.16.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+        "release_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+        "download_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+        "archive_bytes": 134521,
+        "bundled_files": 54,
+        "wheel_byte_matches": 52,
+        "generated_metadata": [
+          {
+            "path": "anyio-4.16.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "anyio-4.16.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "b8427677a6cfc0d7b14fe8d423f07b8f5f0076bf25647c2403482b32b8b1bf93"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "wheel": "click-8.5.1-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+        "release_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "download_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "archive_bytes": 126163,
+        "bundled_files": 23,
+        "wheel_byte_matches": 21,
+        "generated_metadata": [
+          {
+            "path": "click-8.5.1.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "click-8.5.1.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "3edb7ad6a26e181f57ab170c6bb0c7dc2474471470e8f08794c7fe390d275c79"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "fastapi",
+        "version": "0.162.5",
+        "wheel": "fastapi-0.162.5-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/10/19/5b9abfa67a29b862e509911eef40f4901f78aa48de32ad1f939b5c2b165e/fastapi-0.162.5-py3-none-any.whl",
+        "release_sha256": "5303c67415fde762889ca337db79d27b755b8bd09cef314fa7a4340bb30bfd2b",
+        "download_sha256": "5303c67415fde762889ca337db79d27b755b8bd09cef314fa7a4340bb30bfd2b",
+        "archive_bytes": 151782,
+        "bundled_files": 69,
+        "wheel_byte_matches": 66,
+        "generated_metadata": [
+          {
+            "path": "fastapi-0.162.5.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "fastapi-0.162.5.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "4070b9d63ce6addd19d6f8b2a2af92009e6794412c9296b84ba9887c743cc9a7"
+          },
+          {
+            "path": "fastapi-0.162.5.dist-info/REQUESTED",
+            "kind": "explicit REQUESTED marker",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "wheel": "h11-0.16.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+        "release_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "download_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "archive_bytes": 37515,
+        "bundled_files": 18,
+        "wheel_byte_matches": 16,
+        "generated_metadata": [
+          {
+            "path": "h11-0.16.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "h11-0.16.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "5a4f60650b70bb24d89c5a74f5251971a9abe50b5ef826a2b6704a6e2c070af2"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "wheel": "idna-3.20-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+        "release_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "download_sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "archive_bytes": 69583,
+        "bundled_files": 17,
+        "wheel_byte_matches": 15,
+        "generated_metadata": [
+          {
+            "path": "idna-3.20.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "idna-3.20.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "63124b8210b2051657f9b2208b5dd0bf60a208adabac45e615a08d7114dcedd5"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.2",
+        "wheel": "opentelemetry_api-1.45.2-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl",
+        "release_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+        "download_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+        "archive_bytes": 60335,
+        "bundled_files": 48,
+        "wheel_byte_matches": 46,
+        "generated_metadata": [
+          {
+            "path": "opentelemetry_api-1.45.2.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "opentelemetry_api-1.45.2.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "010a4ecea56dbe8236ec51eb4318977e8c71b4caf0d647f913952647a6de7fd4"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.3",
+        "wheel": "pydantic-2.14.3-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/72/b8/b864503789ef5c58597d2a7b4adbee62c26440ab1e682581fc6838df8947/pydantic-2.14.3-py3-none-any.whl",
+        "release_sha256": "3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8",
+        "download_sha256": "3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8",
+        "archive_bytes": 494071,
+        "bundled_files": 113,
+        "wheel_byte_matches": 111,
+        "generated_metadata": [
+          {
+            "path": "pydantic-2.14.3.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "pydantic-2.14.3.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "66afec3203087aa09439451602da1abcf9c1faaccde57339ca6625664a77af84"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.4",
+        "wheel": "pydantic_core-2.50.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "download_url": "https://files.pythonhosted.org/packages/91/ff/1117a3cccabb67305bd98d992a84eaf275939a9a043b4f14126ed7252e4f/pydantic_core-2.50.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "release_sha256": "70dbc9f83c41f37a4faa62dae5203853847223a891da446f48ef2efcfd5df806",
+        "download_sha256": "70dbc9f83c41f37a4faa62dae5203853847223a891da446f48ef2efcfd5df806",
+        "archive_bytes": 2128667,
+        "bundled_files": 12,
+        "wheel_byte_matches": 10,
+        "generated_metadata": [
+          {
+            "path": "pydantic_core-2.50.4.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "pydantic_core-2.50.4.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "240bc71844582f5857adfe46948849320889f46558db674901de39bba00d57c2"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0",
+        "wheel": "starlette-1.10.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl",
+        "release_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+        "download_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+        "archive_bytes": 80571,
+        "bundled_files": 42,
+        "wheel_byte_matches": 40,
+        "generated_metadata": [
+          {
+            "path": "starlette-1.10.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "starlette-1.10.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "fc94012939570c40c90b4f3bb115d8bed2153372c0c1e9291e7ed24b21ad6a34"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "release_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "download_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "archive_bytes": 45571,
+        "bundled_files": 6,
+        "wheel_byte_matches": 4,
+        "generated_metadata": [
+          {
+            "path": "typing_extensions-4.16.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "typing_extensions-4.16.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "d9c7c4c2b4b297c98f532b40a1f736672ca210e7bc59beefc2736c6849cbf59c"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "wheel": "typing_inspection-0.4.5-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl",
+        "release_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+        "download_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+        "archive_bytes": 14874,
+        "bundled_files": 10,
+        "wheel_byte_matches": 8,
+        "generated_metadata": [
+          {
+            "path": "typing_inspection-0.4.5.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "typing_inspection-0.4.5.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "3aafdd5a2db06e705d3dca4d81e333c6a17348957689586b429e252a50b4da9f"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0",
+        "wheel": "uvicorn-0.54.0-py3-none-any.whl",
+        "download_url": "https://files.pythonhosted.org/packages/38/0c/b54a4fdd7f90a3af8b02ebc9ce6712c2c208b7926a2f7bad95c33ebbe943/uvicorn-0.54.0-py3-none-any.whl",
+        "release_sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+        "download_sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+        "archive_bytes": 87427,
+        "bundled_files": 53,
+        "wheel_byte_matches": 50,
+        "generated_metadata": [
+          {
+            "path": "uvicorn-0.54.0.dist-info/INSTALLER",
+            "kind": "pip INSTALLER",
+            "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+          },
+          {
+            "path": "uvicorn-0.54.0.dist-info/RECORD",
+            "kind": "pip-generated RECORD; shipped-file hashes checked",
+            "sha256": "52e9a7e14ef9b055a00625321c116535c592927cce4ff8c09ef6f2a7a1937fe1"
+          },
+          {
+            "path": "uvicorn-0.54.0.dist-info/REQUESTED",
+            "kind": "explicit REQUESTED marker",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "wheel_files_not_bundled": []
+      }
+    ],
+    "bundled_files": 482,
+    "wheel_byte_matches": 452,
+    "generated_metadata": 30,
+    "generated_kinds": {
+      "pip INSTALLER": 14,
+      "pip-generated RECORD; shipped-file hashes checked": 14,
+      "explicit REQUESTED marker": 2
+    },
+    "published_archive_digests_match": true,
+    "all_bundled_files_match_build_inputs": true,
+    "installed_records_cover_all_shipped_nonrecord_files": true
+  },
+  "npm": {
+    "packages": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "download_url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+        "archive_sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+        "archive_bytes": 26394,
+        "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+        "integrity_matches_lock_and_registry": true,
+        "cache_file_count": 27,
+        "cache_tree_exactly_matches_release": true
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "download_url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+        "archive_sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+        "archive_bytes": 1410652,
+        "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+        "integrity_matches_lock_and_registry": true,
+        "cache_file_count": 43,
+        "cache_tree_exactly_matches_release": true
+      },
+      {
+        "name": "scheduler",
+        "version": "0.28.0",
+        "download_url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+        "archive_sha256": "302995d590e3c0a11eeb40d1d0f299c1df1800135d599d85cdd5faeb614f32d6",
+        "archive_bytes": 10011,
+        "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+        "integrity_matches_lock_and_registry": true,
+        "cache_file_count": 15,
+        "cache_tree_exactly_matches_release": true
+      }
+    ],
+    "cache_files_matched": 85,
+    "cache_unchanged_after_build": true
+  },
+  "frontend": {
+    "asset_files": 9,
+    "assets": {
+      "dashboard": {
+        "file_count": 3,
+        "files": {
+          "assets/dashboard-CeLkOb0Q.css": {
+            "sha256": "d65f004692c0c223d037373a5fcf057adf42ea38fc1b433612d0a1caa36d638e",
+            "bytes": 4637
+          },
+          "assets/dashboard-qH5ctov-.js": {
+            "sha256": "12188cad3f5d71a720def7f5a158da2c51aeaa5eb2967d37dfa0961a517a387c",
+            "bytes": 334874
+          },
+          "dashboard.html": {
+            "sha256": "f62772a190018da2a7de2a71419c9cfdf3e0f5dd0391e168a2c791da6743b034",
+            "bytes": 369
+          }
+        },
+        "exact": true
+      },
+      "history": {
+        "file_count": 3,
+        "files": {
+          "assets/history-CeLkOb0Q.css": {
+            "sha256": "d65f004692c0c223d037373a5fcf057adf42ea38fc1b433612d0a1caa36d638e",
+            "bytes": 4637
+          },
+          "assets/history-ClYoHf1A.js": {
+            "sha256": "61941721fafbfc21c2d0970f9da77c4306dbc6eabfed0e511daf81968f53b395",
+            "bytes": 233083
+          },
+          "history.html": {
+            "sha256": "de66e6bd4b375eef839f3df3c89bb47ccecadeaebefcd56c945ac546d79fa6b1",
+            "bytes": 368
+          }
+        },
+        "exact": true
+      },
+      "setup": {
+        "file_count": 3,
+        "files": {
+          "assets/setup-7Eyag-9T.js": {
+            "sha256": "9b1e443a138ce5f483d3756fd3c1ab7296e3d306a1f735e7328068c51b131a3f",
+            "bytes": 236312
+          },
+          "assets/setup-CeLkOb0Q.css": {
+            "sha256": "d65f004692c0c223d037373a5fcf057adf42ea38fc1b433612d0a1caa36d638e",
+            "bytes": 4637
+          },
+          "setup.html": {
+            "sha256": "8a8a3085b3cf20c7d723862ef6152bf1e7a5aff859555fb60f0466e13dbdde23",
+            "bytes": 362
+          }
+        },
+        "exact": true
+      }
+    },
+    "all_rebuilt_bytes_match_artifact": true,
+    "source_manifest": "560376067b816c98e7eba4535417d36fe43094dd20db4b29109049e3ae7b84f0",
+    "node_version": "v26.13.1",
+    "node_sha256": "de21e5b6e081aa16f86413aeba8c77fac44670cb6fe2748cc7c00329e6e6aa3a",
+    "builds": 3
+  },
+  "native": {
+    "result": "passed",
+    "name": "nlohmann/json",
+    "version": "3.12.0",
+    "upstream_commit": "55f93686c01528224f448c19128836e7df245f72",
+    "files": [
+      {
+        "path": "collector/third_party/nlohmann/json.hpp",
+        "upstream_url": "https://raw.githubusercontent.com/nlohmann/json/55f93686c01528224f448c19128836e7df245f72/single_include/nlohmann/json.hpp",
+        "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+        "bytes": 953436,
+        "matches": true
+      },
+      {
+        "path": "collector/third_party/nlohmann/LICENSE.MIT",
+        "upstream_url": "https://raw.githubusercontent.com/nlohmann/json/55f93686c01528224f448c19128836e7df245f72/LICENSE.MIT",
+        "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+        "bytes": 1076,
+        "matches": true
+      }
+    ],
+    "scope": "vendored bytes match this upstream commit; not signature or compiler/binary attestation"
+  },
+  "private_receipt_sha256": {
+    "python-comparison.json": "0dacc8fb481d0d850b6c853ad64750134edecba3d83dcee8827e82167e656c21",
+    "npm-release-files.json": "5637e4cdfe345c5be7a37dfdeabf753930c2cee03f4d549178d5ffc4271bcdb9",
+    "npm-cache-provenance.json": "8f91aa5c722d41d99d0310255ff1b087184f53d2fab0e270429f3ac219bc8cf0",
+    "npm-comparison.json": "115affc34c7cbb6463ef4fa8c068442d880fff89490e7c85f678179cdc5b7830",
+    "native-comparison.json": "95a950a105b8e9c9699b6b3b346a14b39fc815d0bf1b8b0a35fe97e573fbe3be",
+    "asset-comparison.json": "c9260d1f6409c25294856892b9c833d26c791189f141c8e3893cbe67201ca79b",
+    "dependency-provenance-receipts.tar.gz": "b475edf913e76af9066103e09c1ea6fd5afb080913d11afa708b0e10870f4ab1"
+  },
+  "changes": {
+    "dependency_installations": false,
+    "new_downloaded_archives_executed": false,
+    "application_code_changes": false,
+    "new_installer_built": false,
+    "installed_build_promoted": false
+  },
+  "limitations": [
+    "Registry digest/byte equality is not signature, publisher-identity, attestation or safe-code proof",
+    "30 pip-generated metadata files are separately checked, not claimed identical to wheel payload",
+    "Current npm cache and fresh assets were compared; Node/Vite/other build tools were not independently authenticated",
+    "Native header/notice match is source-level, not a complete compiler/binary attestation",
+    "Not a complete transitive Rust/ELF/OS/interpreter/browser SBOM or vulnerability audit; no release/human/other-feature gate closed"
+  ]
+}

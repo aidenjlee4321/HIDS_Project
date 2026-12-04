@@ -1,3 +1,21 @@
+December4 release-byte comparison for private .91 is complete:
+[evidence and boundaries](docs/validation/dependency-provenance91.md),
+[result JSON](docs/research/dependency-provenance91.json).14 published wheels
+matched recorded digests;452 bundled files match wheel bytes and30 installer-
+generated metadata files are separately checked. Three npm archives/85 cache files
+match; cache stays unchanged after three targeted builds whose nine asset files
+match .91. Vendored nlohmann header/notice match pinned upstream commit. No new
+installer, dependency/code change, installation, promotion or newly downloaded
+archive execution. Original final25 passed; .60/real state/keys/empty choices/all22
+installers remain intact. Isolated .87 was not started/promoted. Previous .91 full
+Python/native/install receipts remain pinned; new execution is targeted asset
+builds and preservation only. Copilot reviewed permitted guide/manifests/reference
+source, not excluded scripts/research/private archives, and did not verify hashes.
+No signature, publisher identity, whole-toolchain/SBOM/security/release clearance
+follows. Preserve prior artifacts/failures/media and13 remaining feature gates.
+6973ade is approved/pushed/remotely verified; never re-ask it. This new result/
+documentation checkpoint requires its own exact Git approval.
+
 December3 read-only public dependency observation is complete:
 [scope, API evidence and limits](docs/validation/dependency-advisory91.md),
 [observational JSON](docs/research/dependency-advisory91.json),
@@ -10,8 +28,9 @@ complete SBOM/security clearance or release approval. No dependency/code/artifac
 collection/policy/Mac change or VM start. Copilot reviewed permitted guide/manifests
 only, not private API responses or excluded scripts/research. Product test receipts
 stay pinned to .91, not newly run here. a5522ee is approved/pushed/remotely verified;
-never request it again. This new documentation/JSON checkpoint needs its own exact
-Git approval; all13 other feature/human/promotion/release gates remain separate.
+never request it again. The owner subsequently approved this checkpoint, now
+pushed/remotely verified as6973ade. All13 other feature/human/promotion/release gates
+remain separate from later release-file comparisons.
 
 December3 private `.91` removes journal build-folder variability:
 [exact proof, compiler/source/artifact pins and limits](docs/validation/journal-build-paths91.md),

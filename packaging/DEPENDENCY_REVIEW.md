@@ -34,3 +34,28 @@ installation, VM start, collection or operating-system setting change was needed
 The observation becomes historical as public records evolve, even if pins stay
 unchanged. Do not describe empty results as a clean bill of health, close other
 release/security gates or change dependencies without the applicable approval.
+
+## Subsequent release-file comparison
+
+The separate [December 4 comparison](../docs/validation/dependency-provenance91.md)
+checks the existing private .91 installer against release archives, without
+changing dependencies or building another installer. All14 wheel downloads match
+their recorded PyPI SHA256 digests. Of482 bundled Python files,452 match wheel
+bytes; the other30 are14 pip INSTALLER files,14 rewritten RECORD files and two
+empty REQUESTED markers. Shipped-file hashes in installed RECORDs are checked
+separately. Do not describe all482 as identical to upstream wheel payloads.
+
+Three npm archives match registry/lock SHA512 integrity values, and all85 files
+in the prepared source cache match those archives before and after a targeted
+build. Three fresh frontend builds with the existing .91 source/toolchain produce
+the same nine asset files as the installer. This relates the observed cache to
+reproducible asset bytes; it does not independently authenticate Node, Vite or
+the entire build-tool dependency graph. The new downloaded archives themselves
+were neither installed nor executed.
+
+The vendored nlohmann header and license also match an explicit upstream commit
+resolved from v3.12.0. That is a source-byte comparison, not a native binary,
+signature, publisher-identity or reproducible-toolchain attestation. Archive
+digest equality does not establish safe code or absence of vulnerabilities.
+The earlier advisory observation keeps its own date/scope; this comparison adds
+no new advisory, human, platform or release acceptance.

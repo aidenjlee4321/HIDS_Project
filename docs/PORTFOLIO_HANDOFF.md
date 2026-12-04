@@ -31,6 +31,11 @@ records17 matching release versions and no matching OSV IDs in that query set.
 This is limited, dated research; it changes no dependency or build and supplies
 no general security clearance or new publication/promotion authority.
 
+The subsequent [.91 release-file comparison](validation/dependency-provenance91.md)
+adds wheel/cache/native-source byte evidence and reproduces the nine frontend
+asset files with the existing toolchain. Installation metadata is counted
+separately. No dependency, installed demonstration track or release status changes.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |
@@ -91,6 +96,7 @@ checkpoint `a0d75e4` and MIT/attribution `eb23648` are also approved/pushed/veri
 no image or installer was thereby published. Licensed .89 checkpoint `e74377d` is
 also approved/pushed/remotely verified. Installer-fix checkpoint `6449a90` is also
 approved/pushed/remotely verified. Build-tool checkpoint `a5522ee` is also approved/
-pushed/remotely verified. The subsequent public-observation documentation/JSON
-checkpoint needs its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
+pushed/remotely verified. Public-observation checkpoint `6973ade` is also approved/
+pushed/remotely verified. The subsequent release-file comparison checkpoint needs
+its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
 original `.60` promotion are separate decisions.

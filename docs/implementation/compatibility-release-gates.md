@@ -77,6 +77,13 @@ query set. The separate positive control returned records. It does not establish
 cached-file/package authenticity, transitive/OS/browser/native dependency coverage
 or absence of vulnerabilities; those broader review/release gates remain open.
 
+The [December4 release-byte comparison](../validation/dependency-provenance91.md)
+adds452 Python wheel-byte matches plus30 separately checked installation metadata
+files, three verified npm archives/85 cache files/nine reproducible assets, and
+two vendored native source/notice matches at an explicit upstream commit. This
+does not authenticate every publisher/signature/build tool or close transitive
+Rust/OS/interpreter/browser, vulnerability, human or release acceptance gates.
+
 
 The portfolio review handoff is ready. Its next human/publishing decisions do not
 require more feature work. A public installable product would additionally need:

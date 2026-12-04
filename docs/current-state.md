@@ -15,6 +15,27 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Release-byte comparison — December 4, 2026
+
+Approved public-observation checkpoint `6973ade` is pushed/remotely verified on
+extra-development. A subsequent [comparison against public releases](validation/dependency-provenance91.md)
+matched452 actual .91 Python payload files to14 verified wheels and separately
+checked30 pip-generated metadata files. Three verified npm archives match85 cache
+files before/after rebuilding; all nine freshly built dashboard/history/setup
+assets match .91. Vendored nlohmann header/license match a pinned upstream commit.
+[Exact URLs, hashes, counts and exclusions](research/dependency-provenance91.json).
+
+No dependency/application/build-tool change, new installer or promotion occurred;
+newly downloaded archives were not installed/executed. Three targeted asset builds
+used existing verified source/cache/toolchain. Original final25 passed, preserving
+.60, real state/keys/empty choices/all22 installers and inactive product units.
+Isolated .87 was not started/promoted. Earlier full Python/native/install results
+remain pinned to .91; the advisory lookup retains its December3 date/query scope.
+Copilot reviewed permitted guide/manifests only; cryptographic results were checked
+independently. This is scoped byte equality, not publisher/signature/whole-toolchain,
+complete SBOM or security/release clearance. The documentation/result checkpoint
+needs its own exact Git approval; all13 other feature/human/release gates remain.
+
 ## Public dependency observation — December 3, 2026
 
 Approved build checkpoint `a5522ee` is pushed/remotely verified on
@@ -32,7 +53,7 @@ Copilot checked only allowed guide/manifests and confirmed the query set; it did
 not independently check live APIs. No dependency/application/artifact or OS/Mac
 setting changed, no VM was started and no new collection or product test ran.
 Earlier .91 tests/preservation remain pinned to their original receipts. The
-new documentation/JSON checkpoint needs its own Git approval; human review,
+owner-approved checkpoint6973ade is pushed/remotely verified; human review,
 promotion/publication and the13 other feature decisions remain separate.
 
 ## Journal build-folder independence — December 3, 2026
