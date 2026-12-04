@@ -9,7 +9,7 @@ machine, installation, account permission or release/publication is approved**.
 The [pinned lab recipe](../../packaging/OBSERVATION_LAB.md) targets Ubuntu26.04
 ARM64/Python3.14/systemd and an exact separately prepared browser. Its two-host
 setup is deliberate: original Linux2 runs guarded copy-on-write installation
-tests; the separate2CPU/2GiB/HVF capture VM holds optional `.85` and uses its
+tests; the separate2CPU/2GiB/HVF capture VM earlier accepted optional .85, now retains .87, and uses its
 explicitly approved GIC workaround. That workaround is lab wiring, not a general
 product prerequisite or evidence for other hypervisors/native machines.
 
@@ -38,7 +38,7 @@ roots share a host OS; they are not two independent clean machines.
 | Lifecycle/context load | Disabled optional work, quiet, rapid exit, burst, exec/credential transition, bounded CPU/I/O pressure, expiry/Stop/failure | Preserve measured best-effort gaps. Declare workloads/attempts, report all refusals; no retry-until-green or raised limits |
 | Storage/ledgers | Row/file/free-space/pending/revision/archive/session limits independently; no automatic pruning | Already tested scoped refusals; archive/epoch/export budgets are separate decisions |
 | Clock and namespaces | Boot/time-vantage mismatch, suspend/clock-step/ABA vectors, raw precision, unavailable estimates | Pure fixtures first. New real namespace/clock/source experiments need their own controlled scope; no host clock/boot changes here |
-| Access and UI | Old/foreign token denial, explicit new scopes, bounded frozen membership, cursor/filter isolation, expiry/logout/late replies | Existing scopes remain approved; context search/refresh/export/rule views are new gates |
+| Access and UI | Old/foreign token denial, explicit new scopes, bounded frozen membership, cursor/filter isolation, expiry/logout/late replies | Existing scopes remain approved; bounded D-SEARCH separately passed .87. Further refresh/export/rule views remain gated |
 | Human accessibility | Two normal longer-route walkthroughs, personal explanation, keyboard/zoom/focus and agreed assistive technology | Prepared script/automated checks are not completion. Human participation is a separate pending gate |
 
 Run only affected tiers for a change, then one integrated package/installed trial.
@@ -58,6 +58,12 @@ and teardown first. Do not create it or enlarge the current VM/Mac/storage budge
 from this proposal. x86_64 or another distribution is a separate later choice.
 
 ## D-RELEASE: distinguish presentation from a product
+
+Subsequent [read-only .87 attribution observations](../validation/dependency-attribution87.md)
+record17 retained third-party notice files and exact metadata hashes. The
+[original-code MIT decision](project-license-review.md) is owner-approved/applied;
+this partial inventory does not close transitive licensing/security/release gates.
+
 
 The portfolio review handoff is ready. Its next human/publishing decisions do not
 require more feature work. A public installable product would additionally need:

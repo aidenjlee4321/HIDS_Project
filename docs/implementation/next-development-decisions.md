@@ -30,7 +30,7 @@ export, migration or platform from a generic instruction to continue proposals.
 | D-ARCHIVE | Finite context store refuses at capacity without pruning | Defer a root-only stopped-store archive/rotation contract until extra storage is approved; no current cap/history reset |
 | D-CHOICE-EPOCH | Immutable selection revisions/pending archives are finite | Separate versioned configuration-epoch proposal; store archival alone does not free selection history |
 | D-PLATFORM | Ubuntu26.04 ARM64/Python3.14/systemd and exact browser inputs tested | Prepare the matrix; additional hosts/architectures/dependencies or Mac/VM changes require their own scope. [Compatibility/release gates](compatibility-release-gates.md) |
-| D-RELEASE | Development installer/private media are not a public product | Human/assistive testing, destination, dependency/license/security review and measured release requirements remain separate from Git checkpoint approval |
+| D-RELEASE | Development installer/private media are not a public product | Original-code MIT was separately approved/applied; human/assistive testing, destination, transitive dependency/security review and measured release requirements remain separate from Git checkpoint approval |
 
 No blanket "approve all" recommendation is made. D-SEARCH was subsequently
 approved by the owner after its exact new-access/implementation request. That

@@ -15,6 +15,24 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Dependency and attribution observations — December 3, 2026
+
+After owner-approved portfolio checkpoint `a0d75e4` was pushed/verified, a read-only
+[.87 artifact inventory](validation/dependency-attribution87.md) matched all14
+Python pins and their14 retained License-File bytes against RECORD/build provenance.
+The three top-level nlohmann/React/React DOM notices are present; cached Scheduler
+notice bytes match the included React notices. Direct NEEDED metadata for the three
+HIDS native binaries was read, not executed. No compiler/install/runtime tests,
+source activation, protected-record read or isolated-VM startup was needed.
+
+No root project license or prior global choice existed at observed commit a0d75e4.
+The owner then explicitly approved the [standard MIT original-code proposal](implementation/project-license-review.md),
+now applied at root LICENSE. Third-party notices remain intact; the inspected .87
+archive is unchanged and has not gained a new file. This source choice adds no
+agent publication, release, machine or broader feature authorization. Exact source/artifact
+hashes and limits are recorded; this is not a complete SBOM, vulnerability scan or legal clearance.
+The LICENSE/documentation/observational JSON checkpoint is not committed or pushed yet.
+
 ## Private .87 search storyboard — December3,2026
 
 After pushed/verified implementation checkpoint `114d76f`, the independent
@@ -29,8 +47,9 @@ fictional expectations, not the policy-excluded test worker. No policy was widen
 Original .60 and prior .85 visuals/.60 recording remain separate and intact.
 The isolated .87 VM has no desktop/display; private image review is ready, while
 a personal live-browser route and human/assistive acceptance remain separate.
-This checkpoint adds documentation and a fixture-only harness, with exact Git
-approval still pending. No other proposal, promotion or publication is approved.
+That documentation/fixture-harness checkpoint is approved/pushed/verified as
+`a0d75e4`; do not request it again. The subsequent license/inventory checkpoint
+keeps its own Git approval. No other proposal, promotion or publication is approved.
 
 ## Accepted D-SEARCH increment — December3,2026
 

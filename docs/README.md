@@ -1,5 +1,8 @@
 # Portfolio entry points
 
+[Dependency/attribution observations for .87](validation/dependency-attribution87.md) ·
+[Original-project license decision](implementation/project-license-review.md).
+
 [New private .87 search storyboard](PORTFOLIO_SEARCH.md) ·
 [Capture provenance and review limits](validation/context-search-portfolio.md).
 

@@ -1,3 +1,20 @@
+December3 read-only .87 dependency/attribution inventory is prepared:
+[evidence](docs/validation/dependency-attribution87.md),
+[license proposal](docs/implementation/project-license-review.md).
+Matched14 Python notice files/versions to pinned .87 metadata, three top-level
+third-party notices, cached Scheduler notice bytes and three native ELF dependency
+lists. No installer/runtime, collection-contract or operating-access change
+or isolated VM startup.
+Root LICENSE was absent at observed commit a0d75e4. The owner subsequently
+explicitly answered “Approve MIT proposal (Recommended)” for original HIDS code,
+with `Copyright (c) 2026 HIDS Project contributors`. Standard MIT is now applied at
+root LICENSE; terms/copyright match the reviewed draft, only trailing whitespace
+normalized. Third-party notices are unchanged. Do not re-ask this settled choice
+or infer that it approves another license/relicensing, commits/pushes, publication,
+new artifacts, promotion or product/source/access changes. Agent operating
+approvals remain separate and add no restriction to the standard MIT license. Inventory is not full SBOM/security/legal clearance.
+Portfolio checkpoint a0d75e4 is already approved/pushed/verified; do not re-ask it.
+
 December3 .87 search portfolio preparation is complete within private scope:
 [storyboard](docs/PORTFOLIO_SEARCH.md), [evidence](docs/validation/context-search-portfolio.md).
 Six fictional PNGs passed7 worker/5 outer checks and were individually inspected;
@@ -8,7 +25,8 @@ live-browser route. Copilot's test-file policy stayed intact: its review covered
 allowed existing interfaces/fictional expectations only. Preserve old failed
 attempts and all media privately; new images/installer/records do not enter Git.
 Implementation `114d76f` is already approved/pushed/verified; do not re-ask it.
-Prepare the exact media-harness/documentation checkpoint for separate Git approval.
+The media-harness/documentation checkpoint a0d75e4 is approved/pushed/verified;
+do not request it again. Later checkpoints retain their own Git approval.
 The13 remaining feature proposals, publication, promotion and Mac boundaries stay.
 
 December3 D-SEARCH is implemented and passed in optional isolated `.87`:

@@ -1,0 +1,385 @@
+{
+  "format": "hids.dependency-attribution-observation/1",
+  "status": "observational_inventory_not_project_license_or_release_approval",
+  "artifact": {
+    "version": "0.1.0~dev20261203.87",
+    "sha256": "11c3bcf88c17109233e8f3d8c8d2e7d367bbd02f9f9d02f39b17c96c495a3750",
+    "bytes": 3235868,
+    "source_manifest": "6f277a11fbbe65355b9c15940f7a8610ccb21eb3d7e1abe95308eaf77e90e6d4",
+    "build_inputs_sha256": "a692279fc7c679592a93c30ade2643cfd6fd8ad66e99961ff0a56f63c31f6bc8"
+  },
+  "original_hids_license": {
+    "top_level_file_present": false,
+    "decision": "undecided at observed source commit; subsequent approved source decision recorded separately",
+    "scope": "original source at observed commit; artifact .87 has no original-project license file"
+  },
+  "python": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.6",
+      "declared_license": "MIT",
+      "metadata_sha256": "bc2ae0bab6e707bb7dd723e78e1f5db6bec1b81e7e7f0c5d8aa77e8cf51079d4",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/annotated_doc-0.0.6.dist-info/licenses/LICENSE",
+          "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+          "bytes": 1086,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "declared_license": "MIT",
+      "metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+          "bytes": 1083,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "declared_license": "MIT",
+      "metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/anyio-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+          "bytes": 1081,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "declared_license": "BSD-3-Clause",
+      "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+      "notices": [
+        {
+          "declared_name": "LICENSE.txt",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "bytes": 1475,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.162.5",
+      "declared_license": "MIT",
+      "metadata_sha256": "e816ce5c89d7c923175ff95cff85a2d892dee87218a7f1e4e34d7597b7444ab1",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/fastapi-0.162.5.dist-info/licenses/LICENSE",
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+          "bytes": 1086,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "declared_license": "MIT",
+      "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "notices": [
+        {
+          "declared_name": "LICENSE.txt",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+          "bytes": 1124,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "declared_license": "BSD-3-Clause",
+      "metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+      "notices": [
+        {
+          "declared_name": "LICENSE.md",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/idna-3.20.dist-info/licenses/LICENSE.md",
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "bytes": 1541,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "declared_license": "Apache-2.0",
+      "metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/opentelemetry_api-1.45.2.dist-info/licenses/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.3",
+      "declared_license": "MIT",
+      "metadata_sha256": "c3eb8984172bedc8e056655e1419351f4497374a91b7b709dbc4a1340f50e1e9",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/pydantic-2.14.3.dist-info/licenses/LICENSE",
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+          "bytes": 1129,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.4",
+      "declared_license": "MIT",
+      "metadata_sha256": "bb1956097beb504f190f8ea20c859b5dfea567679a247ce252d7813dd73f361d",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/pydantic_core-2.50.4.dist-info/licenses/LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a",
+          "bytes": 1080,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "declared_license": "BSD-3-Clause",
+      "metadata_sha256": "82f72dde2c5c3c55d45d9461adce5e30973481f7f3e10b59e497bbc5b8abf598",
+      "notices": [
+        {
+          "declared_name": "LICENSE.md",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md",
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+          "bytes": 1518,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "bytes": 13936,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "declared_license": "MIT",
+      "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+      "notices": [
+        {
+          "declared_name": "LICENSE",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+          "bytes": 1090,
+          "record_and_build_input_match": true
+        }
+      ]
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "declared_license": "BSD-3-Clause",
+      "metadata_sha256": "9399e5ddda3d26e842d6fb5420c38b0857aac568d53badbdc224b3a21339efa8",
+      "notices": [
+        {
+          "declared_name": "LICENSE.md",
+          "package_path": "opt/hids-dashboard/venv/lib/python3.14/site-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md",
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+          "bytes": 1526,
+          "record_and_build_input_match": true
+        }
+      ]
+    }
+  ],
+  "top_level_third_party_notices": [
+    {
+      "name": "nlohmann-json-LICENSE.MIT",
+      "package_path": "usr/share/doc/hids-development/nlohmann-json-LICENSE.MIT",
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+      "bytes": 1076
+    },
+    {
+      "name": "react-LICENSE",
+      "package_path": "usr/share/doc/hids-development/react-LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088
+    },
+    {
+      "name": "react-dom-LICENSE",
+      "package_path": "usr/share/doc/hids-development/react-dom-LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088
+    }
+  ],
+  "frontend_runtime_lock_entries": [
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "declared_license": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "declared_license": "MIT"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "declared_license": "MIT"
+    }
+  ],
+  "frontend_bundle_markers": [
+    {
+      "package_path": "opt/hids-dashboard/assets/assets/dashboard-qH5ctov-.js",
+      "sha256": "12188cad3f5d71a720def7f5a158da2c51aeaa5eb2967d37dfa0961a517a387c",
+      "literal_ascii_byte_probes": {
+        "@license React": false,
+        "@license Scheduler": false
+      },
+      "probe_scope": "exact literal patterns only; not a complete copyright/comment scan"
+    },
+    {
+      "package_path": "opt/hids-dashboard/assets-history/assets/history-ClYoHf1A.js",
+      "sha256": "61941721fafbfc21c2d0970f9da77c4306dbc6eabfed0e511daf81968f53b395",
+      "literal_ascii_byte_probes": {
+        "@license React": false,
+        "@license Scheduler": false
+      },
+      "probe_scope": "exact literal patterns only; not a complete copyright/comment scan"
+    },
+    {
+      "package_path": "opt/hids-dashboard/assets-setup/assets/setup-7Eyag-9T.js",
+      "sha256": "9b1e443a138ce5f483d3756fd3c1ab7296e3d306a1f735e7328068c51b131a3f",
+      "literal_ascii_byte_probes": {
+        "@license React": false,
+        "@license Scheduler": false
+      },
+      "probe_scope": "exact literal patterns only; not a complete copyright/comment scan"
+    }
+  ],
+  "limitations": [
+    "Not a transitive source/ELF/Rust dependency SBOM or vulnerability scan",
+    "License expressions are reported metadata, not a complete legal interpretation",
+    "Vendor Chromium is a separately prepared dependency and is not bundled",
+    "OS libraries and Python interpreter are separately installed dependencies",
+    "Project licensing, browser distribution and public product release remain owner-dependent"
+  ],
+  "debian_control": {
+    "package": "hids-development",
+    "version": "0.1.0~dev20261203.87",
+    "architecture": "arm64",
+    "declared_os_dependencies": "python3 (>= 3.14), python3 (<< 3.15), libc6, libstdc++6, libgcc-s1, systemd, passwd, sudo, openssl, libnss3-tools, libsystemd0",
+    "control_sha256": "e3485b0669deb81242092a76cfb050543a9eb8ef0e6b6ee0c34759a0c2c7ccc0"
+  },
+  "vendor_browser_binary_in_payload": false,
+  "observed_source_commit": "a0d75e45fe7376449a50d5bd1feb61e4e3d9d045",
+  "frontend_cached_notice_observation": [
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "license_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "license_bytes": 1088
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "license_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "license_bytes": 1088
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT",
+      "license_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "license_bytes": 1088
+    }
+  ],
+  "native_dynamic_dependencies": [
+    {
+      "package_path": "opt/hids-process-pipeline/process-collector",
+      "sha256": "05da98a83b3600a03bc3946c586fdbdd37f035ac6916d9b464f9a282cc6a81f4",
+      "needed_libraries": [
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "actual_archive_bytes_match_build_and_readelf_input": true
+    },
+    {
+      "package_path": "opt/hids-process-pipeline/context-reader",
+      "sha256": "e1a306ed2ce9105422d5dde8299c9170974de89302011968343cfb2aff1e3c57",
+      "needed_libraries": [
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "actual_archive_bytes_match_build_and_readelf_input": true
+    },
+    {
+      "package_path": "opt/hids-ssh-pipeline/journal-reader",
+      "sha256": "317b51b67002b93fe67c1f349f85347f30c8bcacad33ffe230e994324ec8befa",
+      "needed_libraries": [
+        "libsystemd.so.0",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "actual_archive_bytes_match_build_and_readelf_input": true
+    }
+  ],
+  "scheduler_notice_observation": "cached scheduler0.28.0 LICENSE bytes match both packaged React notices; not a full bundler/transitive-source proof",
+  "native_json": {
+    "name": "nlohmann/json",
+    "version": "3.12.0",
+    "version_source": "collector/third_party/nlohmann/json.hpp version macros",
+    "license_notice": "usr/share/doc/hids-development/nlohmann-json-LICENSE.MIT",
+    "header_sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+  },
+  "subsequent_original_source_license": {
+    "status": "MIT approved and applied to current source; commit/push still pending",
+    "license_file": "LICENSE",
+    "sha256": "c1f1a286923297b515749683823c44c1464943c981a9b4b533dc36367e9a5982",
+    "copyright": "Copyright (c) 2026 HIDS Project contributors",
+    "scope": "original HIDS contributions; third-party terms unchanged",
+    "existing_artifact_modified": false
+  }
+}

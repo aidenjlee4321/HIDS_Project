@@ -126,3 +126,14 @@ arguments/environment, durable process identities and verified ancestry remain a
 Broad detection coverage, automatic remediation, and production readiness are not delivered. Automated
 accessibility checks do not substitute for human or screen-reader testing.
 The controlled VM results do not establish compatibility with every Ubuntu system.
+
+## Dependency attribution and project licensing
+
+The [pinned .87 attribution inventory](docs/validation/dependency-attribution87.md)
+records the installer’s retained third-party notices and dependency metadata.
+Original HIDS contributions are licensed under [MIT](LICENSE). Third-party
+components retain their own terms and notices; the [license decision record](docs/implementation/project-license-review.md)
+describes that boundary. The inspected .87 installer is unchanged and does not
+contain this subsequently added source-license file. A future package build will
+include it through the existing packaging path. No new installer or public
+release is implied.
