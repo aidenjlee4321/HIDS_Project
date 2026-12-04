@@ -21,6 +21,15 @@ when root explicitly prepares/opens the dashboard. No collection is enabled or
 started by installation or reboot. Existing Ubuntu Audit/journal/PAM policy is not
 changed. Existing history and source choices are never automatically removed.
 
+## License and dependency notices
+
+Original HIDS contributions use the MIT license, retained in licensed builds at
+`/usr/share/doc/hids-development/LICENSE`. Third-party components keep their own
+terms: nlohmann/React notices are alongside this guide, and bundled Python
+notices remain in each distribution's dist-info directory. Build/version/file
+provenance is recorded in BUILD_INPUTS.json. Earlier artifacts are immutable;
+a source-license addition does not rewrite an already-built installer.
+
 ## Install and prepare the browser on Ubuntu
 
 Use the locally verified artifact named in the acceptance record:
@@ -115,7 +124,7 @@ claiming support for a particular artifact.
 
 ## Optional process observations workspace (CE-3A)
 
-For the separately tested `.85` context build, menu **15** opens **Open process
+For context-enabled builds with menu15 (.85 and later), menu **15** opens **Open process
 observations workspace**, equivalent to:
 
 ```sh
@@ -133,10 +142,35 @@ whether a lookup ran. Inspect field availability, received/sampling times and
 snapshot limits, then log out and close. Reopen with fresh authorization for newer
 saved records; there is no live refresh or source control in the browser.
 
-This is a source-guide amendment for the existing `.85` artifact; its already-built
-embedded guide predates this paragraph. Use the checkout's current guide/evidence
-for the corrected menu15 instructions. It does not create a newly built installer
-or authorize promotion over the original `.60`.
+The existing .85 embedded guide predates the menu15 source-guide amendment.
+Current instructions do not rewrite that older artifact or authorize promotion
+over the original .60. A desktop/terminal and prepared ordinary browser route
+are prerequisites; a headless acceptance VM does not gain a desktop from HIDS.
+
+## Optional frozen context search (D-SEARCH)
+
+Menu **16** offers a separately authorized search view, equivalent to:
+
+```sh
+sudo hids-dashboard open --with-process-investigation-search --temporary-browser-userns
+```
+
+Close an existing viewer before choosing the new session. Its fresh exclusive
+permission includes the process-observation workspace and filters over its already
+loaded context samples. Menu15 and older credentials keep their existing rights.
+Opening this view starts no collection and does not add source fields or inspect
+a current PID. The bounded last-two-activation slice includes at most128 events
+and128 samples; omitted disk history is outside the search.
+
+Choose **Search included samples**. Exact sampled real/effective numeric UID
+filters and the executable availability filter combine with AND on one sample.
+A UID must be observed to match, including UID0; an unavailable field never equals
+zero. No-match describes that query and slice, not safety or complete monitoring.
+Use Apply after editing; the applied labels/counts identify the active filters.
+Clear removes filters and selected detail. Previous/Next browse that frozen
+selection; inspect a matching sample and use Back, then log out and close.
+Reopen with fresh root authorization for a new snapshot. There is no live refresh,
+new detector, filesystem lookup, export or source Start/Stop operation here.
 
 ## Open HIDS without memorizing commands
 

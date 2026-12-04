@@ -48,8 +48,9 @@ Two installation tracks are kept distinct:
 | Optional `.87` | Separate controlled Ubuntu ARM64 acceptance VM | Default-off executable/numeric-UID samples, request links, number navigation and separately authorized frozen-sample UID/availability search; missing-data/time limits remain explicit |
 
 The [accepted .87 search](docs/validation/context-search-acceptance.md) starts no collection
-and grants no new rights to existing tokens. The private visuals and reproducibility
-casebook remain explicitly pinned to earlier .85.
+and grants no new rights to existing tokens. The reproducibility casebook and
+earlier visuals retain their .85 pins; the later private .87 search storyboard
+is labelled separately.
 
 The optional workspace groups reported numbers; it does not establish process
 lifetimes or verified parent relationships. A later sample is never presented as
@@ -57,6 +58,10 @@ proof of the actor at an earlier event. `.85` passed controlled sampling, instal
 HTTPS/browser and enlarged-layout checks. The [lab recipe](packaging/OBSERVATION_LAB.md)
 pins artifacts, dependencies, owned fixtures and explicit installation/capture steps;
 it is not a turnkey installer or evidence for other platforms.
+
+A later [private licensed .89 candidate](docs/validation/licensed-installer89.md)
+includes the approved original-code MIT notice and current viewing guide, with
+fresh/upgrade checks. Installed demonstration tracks and media pins remain unchanged.
 
 [Private .87 search storyboard](docs/PORTFOLIO_SEARCH.md) ·
 [Capability/evidence matrix](docs/PORTFOLIO_CAPABILITIES.md) ·

@@ -1,3 +1,20 @@
+December3 private licensed `.89` installer is verified:
+[exact candidate, checks and retained failures](docs/validation/licensed-installer89.md).
+Includes the approved MIT LICENSE/current menu15/16 guide; no runtime-contract,
+data/rule/access or OS-policy change. Corrected staged-vs-payload counter retains
+the full content/link audit; three regressions reproduced and fixed it. Passed914
+Python/17 dashboard (76 client/13 HTTPS), eight archive guards, fresh18/upgrade20
+and original final25. Native28 explicitly reused after required input equality.
+All17 prior third-party notices match .87. Rebuilt journal-reader ELF differs only
+in an embedded source path/build ID; do not claim wholly byte-identical binaries
+or byte-reproducible packaging. Restricted Copilot reviewed permitted guide/existing
+interfaces only, not excluded builder/tests. Original .60/22 installers/real state
+remain intact; isolated .87 VM remains stopped/retained. No promotion/publication,
+collection, Mac-global change or deletion. Preserve private .88/failures/media pins.
+MIT/attribution checkpoint eb23648 is approved/pushed/verified; never re-ask it.
+New .89 source/documentation checkpoint requires its own exact Git approval.
+The13 other feature/human/release gates remain separate.
+
 December3 read-only .87 dependency/attribution inventory is prepared:
 [evidence](docs/validation/dependency-attribution87.md),
 [license proposal](docs/implementation/project-license-review.md).

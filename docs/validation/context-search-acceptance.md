@@ -45,8 +45,13 @@ is not a passing build, browser result or deliberate product policy change.
 
 ## Accepted optional candidate .87
 
-Version **0.1.0~dev20261203.87**, **3,235,868 bytes /830 payload files**, SHA256
+Version **0.1.0~dev20261203.87**, **3,235,868 bytes /826 regular payload files
+and one symlink**, SHA256
 `11c3bcf88c17109233e8f3d8c8d2e7d367bbd02f9f9d02f39b17c96c495a3750`.
+The original builder receipt reported830 staged regular files, including four
+DEBIAN control files absent from the data archive. A later
+[archive check and count-only builder correction](licensed-installer89.md)
+confirmed826; neither the old receipt nor artifact bytes were rewritten.
 Source `hids-src-20261203T224530Z-02650692167e`,693 files, manifest
 `6f277a11fbbe65355b9c15940f7a8610ccb21eb3d7e1abe95308eaf77e90e6d4`.
 The interrupted build was retained; a new output set reran all checks against

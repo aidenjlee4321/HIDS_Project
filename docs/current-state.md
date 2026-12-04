@@ -15,6 +15,29 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Private licensed installer — December 3, 2026
+
+The owner-approved MIT/attribution checkpoint `eb23648` is pushed and remotely
+verified on `extra-development`; main remains unchanged. A subsequent private
+[.89 installer](validation/licensed-installer89.md) includes the exact approved
+LICENSE and updated menu15/16 guide. All17 third-party notices and runtime inputs
+remain intact. Its827 regular payload files/one symlink match the corrected builder
+count; the old counter included four DEBIAN control files. The freshly compiled
+journal reader differs only in its embedded build path/build ID, independently
+verified across the whole ELF; byte-reproducible distribution remains unclaimed.
+
+Passed914 Python tests,17 dashboard phases (76 client/13 HTTPS), eight archive
+guards, fresh18/.87-to-.89 upgrade20 and original final25. Native28 are explicitly
+reused after required input equality. Restricted Copilot reviewed only the guide
+and permitted existing interfaces; builder/tests were independently exercised.
+Original Linux2 stays installed at .60 with real state/keys/empty choices/all22
+installers intact; the isolated .87 VM remains stopped. No native collection,
+promotion, new field/rule/right, policy/Mac-global change, deletion or publication.
+The private .88 intermediate and failed verifier/count attempts are retained.
+This new checkpoint is not committed/pushed and needs its own exact Git approval.
+Human/assistive review, media/release destination, promotion and the13 remaining
+feature decisions stay separate; existing .60/.85/.87 media retain their labels.
+
 ## Dependency and attribution observations — December 3, 2026
 
 After owner-approved portfolio checkpoint `a0d75e4` was pushed/verified, a read-only
@@ -31,7 +54,9 @@ now applied at root LICENSE. Third-party notices remain intact; the inspected .8
 archive is unchanged and has not gained a new file. This source choice adds no
 agent publication, release, machine or broader feature authorization. Exact source/artifact
 hashes and limits are recorded; this is not a complete SBOM, vulnerability scan or legal clearance.
-The LICENSE/documentation/observational JSON checkpoint is not committed or pushed yet.
+The owner-approved LICENSE/documentation/observational JSON checkpoint is pushed
+and remotely verified as `eb23648` on extra-development. The later private .89
+packaging verification is a separate checkpoint, described above.
 
 ## Private .87 search storyboard — December3,2026
 

@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Private licensed .89 installer: actual archive comparison, corrected counts and fresh/upgrade checks](validation/licensed-installer89.md).
+
 [Dependency/attribution observations for .87](validation/dependency-attribution87.md) ·
 [Original-project license decision](implementation/project-license-review.md).
 

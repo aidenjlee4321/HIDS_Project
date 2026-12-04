@@ -20,7 +20,10 @@ license file. A complete preview is privately retained outside the checkout as
 `3fb3011683209269bbff882381593a8b6d2f9ddeab6a3ccb2374645ac3a49a50`.
 The approved terms are now installed at root [LICENSE](../../LICENSE), with trailing
 whitespace normalized only; the word/punctuation sequence is unchanged. Active
-file SHA256 is `c1f1a286923297b515749683823c44c1464943c981a9b4b533dc36367e9a5982`. It has not been packaged into a new artifact. The nlohmann file,
+file SHA256 is `c1f1a286923297b515749683823c44c1464943c981a9b4b533dc36367e9a5982`.
+It was subsequently included byte-for-byte in the private
+[.89 development installer](../validation/licensed-installer89.md), without
+replacing either installed .60/.87 or publishing an artifact. The nlohmann file,
 its copyright attribution and every other third-party notice remain untouched.
 The active target is root `LICENSE`; README records its original-code scope
 and preserves third-party terms.

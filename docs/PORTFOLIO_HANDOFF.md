@@ -10,6 +10,12 @@ passed in optional .87, now retained/stopped in the isolated VM. Original .60 an
 the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
 menu15 retains its old rights. No .87 media/publication or original promotion follows.
 
+The later [private licensed .89 installer](validation/licensed-installer89.md)
+packages the approved original-code MIT notice and current menu15/16 guide. It
+passed source/archive/copy-on-write fresh/upgrade checks and preserves both
+installed .60/.87. It is not a newly installed demonstration track or published
+download; existing visuals and live-browser/human limitations keep their labels.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |
@@ -65,7 +71,8 @@ pixels must never be described as native capture or authentication proof.
 
 Owner-approved portfolio checkpoint `48034dd`, step5 documentation `744943b`
 and D-SEARCH implementation `114d76f` are pushed/verified on `extra-development`.
-The13 other expansion proposals remain unapproved. The new private search
-storyboard/capture checkpoint needs its own exact Git approval; no image is thereby
-published. `main` remains `d8f4e19`; merging, release assets, media publication and
+The13 other expansion proposals remain unapproved. Search storyboard/capture
+checkpoint `a0d75e4` and MIT/attribution `eb23648` are also approved/pushed/verified;
+no image or installer was thereby published. The subsequent .89 packaging checkpoint
+needs its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
 original `.60` promotion are separate decisions.

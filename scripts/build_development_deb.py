@@ -25,7 +25,7 @@ def copy(src,dst,mode=0o644):
 
 
 def audit_stage(stage):
-    """No runtime state, lab manuals, private keys or unexpected external links."""
+    """Audit all staged files; count regular data-archive files only."""
     count=0
     for path in stage.rglob('*'):
         rel=path.relative_to(stage).as_posix()
@@ -33,7 +33,8 @@ def audit_stage(stage):
         if path.is_symlink():
             require(rel=='opt/hids-dashboard/venv/bin/python3' and os.readlink(path)=='/usr/bin/python3');continue
         if not path.is_file():continue
-        count+=1;require(not (rel.startswith(('opt/hids-dashboard/code/','opt/hids-process-pipeline/code/','opt/hids-ssh-pipeline/code/')) and path.suffix=='.md'))
+        if path.relative_to(stage).parts[0]!='DEBIAN':count+=1
+        require(not (rel.startswith(('opt/hids-dashboard/code/','opt/hids-process-pipeline/code/','opt/hids-ssh-pipeline/code/')) and path.suffix=='.md'))
         data=path.read_bytes()
         require(b'-----BEGIN PRIVATE KEY-----' not in data and b'-----BEGIN RSA PRIVATE KEY-----' not in data)
     return count
