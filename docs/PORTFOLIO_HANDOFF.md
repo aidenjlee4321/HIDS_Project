@@ -16,6 +16,11 @@ passed source/archive/copy-on-write fresh/upgrade checks and preserves both
 installed .60/.87. It is not a newly installed demonstration track or published
 download; existing visuals and live-browser/human limitations keep their labels.
 
+Subsequent private [.90 installer safety fixes](validation/installer-preflight90.md)
+reject existing-account aliases/root groups, dangling service overrides and invalid
+retained process metadata before provisioning. Fresh/upgrade/conflict checks passed;
+both installed demonstration tracks and all prior media remain unchanged.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |
@@ -73,6 +78,7 @@ Owner-approved portfolio checkpoint `48034dd`, step5 documentation `744943b`
 and D-SEARCH implementation `114d76f` are pushed/verified on `extra-development`.
 The13 other expansion proposals remain unapproved. Search storyboard/capture
 checkpoint `a0d75e4` and MIT/attribution `eb23648` are also approved/pushed/verified;
-no image or installer was thereby published. The subsequent .89 packaging checkpoint
+no image or installer was thereby published. Licensed .89 checkpoint `e74377d` is
+also approved/pushed/remotely verified. The subsequent .90 installer-fix checkpoint
 needs its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
 original `.60` promotion are separate decisions.

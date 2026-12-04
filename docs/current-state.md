@@ -15,6 +15,28 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Installer conflict refusal — December 3, 2026
+
+The approved licensed-installer checkpoint `e74377d` is pushed/remotely verified
+on extra-development. A subsequent focused source review independently reproduced
+four installer refusal gaps; private [.90](validation/installer-preflight90.md)
+now rejects shared configured-role UIDs, primary GID0, dangling unit/drop-in
+overrides and invalid retained process metadata before provisioning. No new
+collection, role privilege, API scope, rule or automatic repair was added.
+
+Passed920 Python/17 dashboard phases (76 client/13 HTTPS), exact archive checks,
+fresh19/.89-to-.90 upgrade21 and original final25. Each final isolated root runs16
+real-metadata conflicts; that subtest alone stubs systemd liveness, with positive
+controls, while surrounding dpkg gates remain unstubbed. Native28 explicitly
+reused after required input equality. Corrected acceptance source changes only
+test order, preserving the initial old-predecessor failure and all product/build
+inputs. Restricted Copilot reviewed the original/fixed permitted source only.
+The installer, licenses, code manifests and known native build-path difference
+are independently verified. Original .60/real data/keys/empty choices/all22
+installers and the stopped isolated .87 VM remain unchanged. This new checkpoint
+is uncommitted and needs its own exact Git approval; other13 feature/human/release
+decisions remain separate. Private outputs remain below12GiB.
+
 ## Private licensed installer — December 3, 2026
 
 The owner-approved MIT/attribution checkpoint `eb23648` is pushed and remotely
@@ -34,7 +56,7 @@ Original Linux2 stays installed at .60 with real state/keys/empty choices/all22
 installers intact; the isolated .87 VM remains stopped. No native collection,
 promotion, new field/rule/right, policy/Mac-global change, deletion or publication.
 The private .88 intermediate and failed verifier/count attempts are retained.
-This new checkpoint is not committed/pushed and needs its own exact Git approval.
+The owner approved this11-file checkpoint; e74377d is pushed and remotely verified.
 Human/assistive review, media/release destination, promotion and the13 remaining
 feature decisions stay separate; existing .60/.85/.87 media retain their labels.
 

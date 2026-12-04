@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Installer .90: conflict refusals, focused Copilot review and isolated fresh/upgrade acceptance](validation/installer-preflight90.md).
+
 [Private licensed .89 installer: actual archive comparison, corrected counts and fresh/upgrade checks](validation/licensed-installer89.md).
 
 [Dependency/attribution observations for .87](validation/dependency-attribution87.md) ·

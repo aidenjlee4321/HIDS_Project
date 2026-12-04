@@ -1,3 +1,20 @@
+December3 bounded installer review/fixes passed in private `.90`:
+[findings, exact inputs, review and retained failures](docs/validation/installer-preflight90.md).
+Preflight rejects three-role UID aliases, primary GID0, dangling unit/drop-in
+overrides and invalid retained process metadata before provisioning. Existing
+contracts/limits, stdlib-only preinst and no automatic repair remain. Passed920
+Python/17 dashboard (76 client/13 HTTPS), archive checks, fresh19/upgrade21 and
+original final25. Each final namespace runs16 real-metadata conflict cases with
+only stopped() stubbed inside that metadata subtest; surrounding dpkg gates are
+unstubbed. Corrected acceptance source differs only in test ordering from the
+artifact source; old-predecessor failure and verifier/harness mistakes are retained.
+Native28 explicitly reused after required input equality. Copilot initial and
+follow-up reviews used only allowed source; no excluded scripts/tests or records.
+Original .60/all22 installers/real state and stopped isolated .87 remain intact;
+no promotion, collection, new scope/rule/field, policy/Mac change or deletion.
+e74377d is approved/pushed/remotely verified; do not request it again. This new
+checkpoint needs its own exact Git approval; all13 remaining feature gates stay.
+
 December3 private licensed `.89` installer is verified:
 [exact candidate, checks and retained failures](docs/validation/licensed-installer89.md).
 Includes the approved MIT LICENSE/current menu15/16 guide; no runtime-contract,

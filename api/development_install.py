@@ -53,12 +53,29 @@ def preflight():
         require(not any(Path('/usr/lib/systemd/system',name).exists() for name in (*CONTEXT_UNITS,'hids-context.slice')))
     # Refuse unknown local unit overrides instead of overwriting or bypassing them.
     for name in (*UNITS,'hids-context.slice'):
-        require(not Path('/etc/systemd/system',name).exists() and not Path('/run/systemd/system',name).exists())
-        require(not Path('/etc/systemd/system',name+'.d').exists() and not Path('/run/systemd/system',name+'.d').exists())
+        for parent in ('/etc/systemd/system','/run/systemd/system'):
+            for suffix in ('','.d'):
+                path=Path(parent,name+suffix)
+                require(not path.exists() and not path.is_symlink())
+    role_uids=set()
     for name in ('hids-ingest','hids-process','hids-journal'):
         try:
-            p=pwd.getpwnam(name);require(p.pw_uid>0 and p.pw_shell=='/usr/sbin/nologin' and sorted(set(os.getgrouplist(name,p.pw_gid)))==[p.pw_gid])
+            p=pwd.getpwnam(name)
+            require(p.pw_uid>0 and p.pw_gid>0 and p.pw_uid not in role_uids and p.pw_shell=='/usr/sbin/nologin' and sorted(set(os.getgrouplist(name,p.pw_gid)))==[p.pw_gid])
+            role_uids.add(p.pw_uid)
         except KeyError:pass
+    cfgpath=Path('/etc/hids/process.json')
+    if cfgpath.exists() or cfgpath.is_symlink():load_process_config(cfgpath)
+    else:require_fresh_process_config(cfgpath)
+
+
+def load_process_config(path):
+    """Validate retained metadata before provisioning, also in standalone preinst."""
+    safe(path);cfg=json.loads(path.read_text())
+    require(type(cfg) is dict and set(cfg)=={'version','source_id','code','binary','binary_sha256','max_events','max_bytes','minimum_free'} and cfg['version']==1 and type(cfg['source_id']) is str and cfg['code']=='/opt/hids-process-pipeline/code' and cfg['binary']=='/opt/hids-process-pipeline/process-collector')
+    source=uuid.UUID(cfg['source_id'])
+    require(source.version==4 and str(source)==cfg['source_id'])
+    return cfg
 
 
 def directory(path,mode,uid=0,gid=0):
@@ -152,9 +169,7 @@ def configure():
         require_fresh_process_config(cfgpath)
         write(cfgpath,dict(version=1,source_id=str(uuid.uuid4()),code='/opt/hids-process-pipeline/code',binary=str(binary),binary_sha256=digest,max_events=10000,max_bytes=64*1024*1024,minimum_free=256*1024*1024),0o440,backend.pw_gid)
     else:
-        safe(cfgpath);cfg=json.loads(cfgpath.read_text())
-        from engine.ingestion import process_contract as c
-        require(type(cfg) is dict and set(cfg)=={'version','source_id','code','binary','binary_sha256','max_events','max_bytes','minimum_free'} and cfg['version']==1 and c.uuid_valid(cfg['source_id']) and cfg['code']=='/opt/hids-process-pipeline/code' and cfg['binary']==str(binary))
+        cfg=load_process_config(cfgpath)
         if cfg['binary_sha256']!=digest:
             update_process_config(cfgpath,cfg,digest,backend.pw_gid)
     subprocess.run(['/usr/bin/systemd-tmpfiles','--create','/usr/lib/tmpfiles.d/hids-process.conf'],check=True)

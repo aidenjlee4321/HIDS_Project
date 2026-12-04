@@ -23,6 +23,55 @@ def command(*args,**kw):return subprocess.run(list(map(str,args)),check=True,std
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def installer_conflict_checks():
+    """Poison metadata only in this disposable chroot; restore every fixture."""
+    passwd=Path('/etc/passwd');cfg=Path('/etc/hids/process.json')
+    watched=[passwd,Path('/etc/group'),Path('/etc/shadow'),Path('/etc/gshadow'),cfg,Path('/etc/hids/ssh.json'),Path('/var/lib/hids/install.json')]
+    before={str(p):sha(p) for p in watched}
+    original_passwd=passwd.read_bytes();original_config=cfg.read_bytes();cases=0;created=[]
+    # This namespace has no systemd manager. Exercise real installed metadata
+    # checks with only stopped() stubbed; the surrounding dpkg gates are unstubbed.
+    code='import sys;sys.path.insert(0,"/opt/hids-dashboard/code");from api import development_install as d;from unittest.mock import patch\nwith patch.object(d,"stopped"):d.preflight()'
+    def invoke():return subprocess.run(['/usr/bin/python3','-I','-B','-c',code],capture_output=True,timeout=10)
+    def refused():
+        snapshot={str(p):sha(p) for p in watched}
+        result=invoke()
+        assert result.returncode!=0 and snapshot=={str(p):sha(p) for p in watched}
+    assert invoke().returncode==0
+    try:
+        roles={name:pwd.getpwnam(name) for name in ('hids-ingest','hids-process','hids-journal')}
+        for first,second in [('hids-ingest','hids-process'),('hids-ingest','hids-journal'),('hids-process','hids-journal')]:
+            lines=[line.split(':') for line in original_passwd.decode().splitlines()]
+            for line in lines:
+                if line[0]==second:line[2]=str(roles[first].pw_uid)
+            passwd.write_text('\n'.join(':'.join(line) for line in lines)+'\n');refused();cases+=1
+            passwd.write_bytes(original_passwd)
+        for name in roles:
+            lines=[line.split(':') for line in original_passwd.decode().splitlines()]
+            for line in lines:
+                if line[0]==name:line[3]='0'
+            passwd.write_text('\n'.join(':'.join(line) for line in lines)+'\n');refused();cases+=1
+            passwd.write_bytes(original_passwd)
+        for parent in ('/etc/systemd/system','/run/systemd/system'):
+            for directory in reversed([Path(parent),*Path(parent).parents]):
+                if not directory.exists():directory.mkdir();created.append(directory)
+            for name in ('hids-process-runtime.service','hids-context.slice'):
+                for suffix in ('','.d'):
+                    link=Path(parent,name+suffix);assert not link.exists() and not link.is_symlink()
+                    link.symlink_to('/nonexistent/hids-installer-conflict-fixture')
+                    try:refused();cases+=1
+                    finally:link.unlink()
+        for raw in (b'{broken',b'{}'):
+            cfg.write_bytes(raw);refused();cases+=1
+            cfg.write_bytes(original_config)
+    finally:
+        passwd.write_bytes(original_passwd);cfg.write_bytes(original_config)
+        for directory in reversed(created):directory.rmdir()
+    assert before=={str(p):sha(p) for p in watched}
+    assert invoke().returncode==0
+    return cases
+
+
 def config_crash_checks(configure_module,cfg,gid):
     parent=Path('/etc/hids/install-crash-tests');parent.mkdir(mode=0o700)
     points=('after_archive_sync','after_pending_sync','before_publish','after_publish','before_directory_sync','after_directory_sync')
@@ -241,6 +290,11 @@ store.interval(v["interval"],v["producer"]);print("ready",flush=True);sys.stdin.
             downgrade=subprocess.run(['/usr/bin/dpkg','-i','/input.deb'],capture_output=True,text=True,timeout=30)
             checks['downgrade_refused_without_data_change']=downgrade.returncode!=0 and all(sha(p)==h for p,h in before.items())
         import importlib
+        # Run candidate-specific metadata refusals after the upgrade, so an old
+        # predecessor is not incorrectly required to contain the new fixes.
+        # NSS files/links/config are in this private root, never on the host.
+        report['installer_conflict_cases']=installer_conflict_checks()
+        checks['installer_conflicts_refused_without_metadata_change']=report['installer_conflict_cases']==16
         from api import development_install
         development_install=importlib.reload(development_install)
         report['actual_config_sigkill_cases']=config_crash_checks(development_install,expected_cfg,backend.pw_gid)

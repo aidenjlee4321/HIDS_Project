@@ -23,6 +23,11 @@ changed. Existing history and source choices are never automatically removed.
 
 ## License and dependency notices
 
+Installation refuses conflicting local service definitions, including dangling
+unit/drop-in links, shared identities among HIDS service roles, root primary
+groups and invalid retained process metadata. It does not repair accounts,
+replace unknown overrides or invent a new source identity to bypass a refusal.
+
 Original HIDS contributions use the MIT license, retained in licensed builds at
 `/usr/share/doc/hids-development/LICENSE`. Third-party components keep their own
 terms: nlohmann/React notices are alongside this guide, and bundled Python
