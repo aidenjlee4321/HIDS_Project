@@ -1,3 +1,24 @@
+December3 D-SEARCH is implemented and passed in optional isolated `.87`:
+[contract](docs/implementation/context-search-review.md),
+[acceptance and retained failures](docs/validation/context-search-acceptance.md).
+Fresh exclusive `process-investigation:search`, root flag/menu16, same-frozen-sample
+UID/state filters and bounded MAC cursors; old menu15/tokens keep their rights.
+Passed911 Python/76 client/13 transport,17 dashboard phases, fresh18/upgrade20,
+synthetic10+4 (new12), actual search8+10 and old investigation10/context9+10,
+final guest8/original25. Native28 explicitly reused after required input equality;
+all520 tested non-Markdown inputs match. Preserve `.60`, all22 installers, data/
+keys/empty choices, failed receipts and stopped/retained test VM. Both VMs were
+observed off mid-build; existing disk unlock restored Linux2 without settings or
+credential changes. The13 other proposals remain unapproved. Exact Git checkpoint
+still requires approval; do not promote/publish .87 or rerun .85 casebook as .87.
+
+December3: owner approved D-SEARCH by continuing after the exact bounded-context-search
+permission request. Implement/test fresh exclusive process-investigation:search
+sessions, observed real/effective uint32 UID equality and executable availability
+filters over the same frozen sample slice. Preserve old token rights, source/data
+contracts, budgets, original .60 and isolated VM limits. No other proposal is
+approved. Git checkpoint approval remains separate.
+
 ## Current owner priority and usage boundary
 
 December 2: the owner directed that work requiring their input automatically rank

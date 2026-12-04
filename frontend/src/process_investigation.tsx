@@ -2,6 +2,7 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import type {SessionClient} from './session_client';
 import {displayTime} from './record_presentation';
 import {contextDuration,contextReason,contextOutcome,unlinkedRequestMessage} from './process_context_data';
+import {ContextSearch} from './context_search';
 import {ObservationGuide} from './observation_guide';
 import {investigationPage,investigationDetail,investigationSummary,investigationPrefix as P} from './process_investigation_data';
 type Select=(kind:'events'|'samples'|'groups',key:string,button:HTMLButtonElement)=>void;
@@ -82,8 +83,9 @@ export function ProcessInvestigation({session,generation}:{session:SessionClient
  {summary&&<><p>Lifecycle: {summary.families.process.available?summary.counts.events+' included events':'Unavailable / Unknown'} · Context: {summary.families.context.available?summary.counts.samples+' included samples':'Unavailable / Unknown'}</p><p>Lifecycle snapshot loaded: {displayTime(summary.families.process.snapshot?.view_loaded_at)} · Context snapshot loaded: {displayTime(summary.families.context.snapshot?.view_loaded_at)}</p>
  {(summary.families.process.snapshot?.truncated||summary.families.context.snapshot?.truncated)&&<p>Snapshot shortened to its bounded limits; omitted records remain outside this view.</p>}
  <nav className="button-row" aria-label="Investigation lists">{[['events','Saved events'],['groups','Reported PIDs'],['relationships','Reported parent numbers'],['unlinked','Unlinked samples'],['samples','All included samples']].map(([kind,label])=><button key={kind} aria-pressed={mode===kind} onClick={()=>{++serial.current;setStack([]);setBusy(false);setError(false);setMode(kind);}}>{label}</button>)}</nav>
+ {session.getSnapshot().contextSearchAccess&&<button aria-pressed={mode==='search'} onClick={()=>{navigate();setStack([]);setMode('search');}}>Search included samples</button>}
  {mode==='unlinked'&&<p>An unlinked sample may refer to an event outside this view or to different source/request details. This view does not infer which case applies.</p>}
- <Rows key={mode} session={session} generation={generation} kind={mode} path={P+'/'+mode} view={summary.view_id} onSelect={select} onNavigate={navigate} available={summary.families[['events','groups','relationships'].includes(mode)?'process':'context'].available} contextAvailable={summary.families.context.available}/></>}
+ {mode==='search'?<ContextSearch session={session} generation={generation} view={summary.view_id} available={summary.families.context.available} onSelect={select} onNavigate={()=>{navigate();setStack([]);}}/>:<Rows key={mode} session={session} generation={generation} kind={mode} path={P+'/'+mode} view={summary.view_id} onSelect={select} onNavigate={navigate} available={summary.families[['events','groups','relationships'].includes(mode)?'process':'context'].available} contextAvailable={summary.families.context.available}/>}</>}
  {error&&<p role="status">This view could not be opened, or the eight-step navigation limit was reached. Return to a list or reopen with root authorization.</p>}
  {busy&&<p role="status">Loading selected observation…</p>}
  {current&&<section ref={panel} className="selected-detail" tabIndex={-1} aria-label="Selected investigation record"><h3>{v.available===false?'Unavailable record':current.kind==='events'?'Reported PID '+v.pid+' · '+v.action:current.kind==='groups'?'Reported PID '+v.pid:'Sample observation'}</h3><button onClick={back}>Back to {stack.length>1?'prior observation':'selected row'}</button>

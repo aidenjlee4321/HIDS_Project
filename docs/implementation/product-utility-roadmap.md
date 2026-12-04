@@ -20,7 +20,7 @@ or require repeated approval for routine work already covered by them.
 Updated December 2, 2026, following the owner's instruction to rank work requiring
 their input below all independently executable work. This order governs upcoming
 work; the older phase inventory below preserves its original decisions and history.
-The current presentation reference is [accepted optional build .85](../validation/observation-readability.md),
+The earlier presentation/media reference is [accepted optional build .85](../validation/observation-readability.md),
 with collection/reliability evidence pinned to [`.83`](../validation/process-context-reliability.md),
 while installed demonstration build `.60` remains preserved on Linux 2.
 
@@ -37,6 +37,11 @@ request the existing specific Git approval, commit/push on `extra-development`,
 and verify the remote checkpoint before beginning the next step. Do not merge or
 promote the experimental build over `.60`. A commit preserves a reviewed state;
 it does not substitute for passing checks or make failed evidence pass.
+
+**Subsequent approved increment:** after steps1–5 and pushed step5 checkpoint
+`744943b`, the owner separately approved D-SEARCH. Optional .87 now passed its
+[bounded frozen-sample search acceptance](../validation/context-search-acceptance.md).
+The next exact Git checkpoint remains pending; all other13 gates stay unapproved.
 
 ### Work that can proceed independently
 

@@ -122,9 +122,13 @@ def wait_ready(cert):
         reap_probe();raise
 
 
-def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=False,with_ssh_findings=False,with_ssh_evidence=False,with_process_context=False,with_process_investigation=False):
+def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=False,with_ssh_findings=False,with_ssh_evidence=False,with_process_context=False,with_process_investigation=False,with_process_investigation_search=False):
     if os.getuid()!=os.geteuid() or os.getuid()!=0:raise Denied()
     if type(with_status) is not bool or type(with_search) is not bool:raise Denied()
+    if type(with_process_investigation) is not bool:raise Denied()
+    if type(with_process_investigation_search) is not bool or with_process_investigation_search and (selected or bindings or with_status or with_search or with_ssh or with_ssh_findings or with_ssh_evidence or with_process_context or with_process_investigation):raise Denied()
+    investigation_search=with_process_investigation_search
+    with_process_investigation=with_process_investigation or investigation_search
     if type(with_process_investigation) is not bool or with_process_investigation and (selected or bindings or with_status or with_search or with_ssh or with_ssh_findings or with_ssh_evidence or with_process_context):raise Denied()
     if type(with_process_context) is not bool or with_process_context and (selected or bindings or with_status or with_search or with_ssh or with_ssh_findings or with_ssh_evidence):raise Denied()
     if type(with_ssh_evidence) is not bool or with_ssh_evidence and (not with_status or with_search or with_ssh or with_ssh_findings):raise Denied()
@@ -142,7 +146,7 @@ def prepare(selected,bindings,*,with_status=False,with_search=False,with_ssh=Fal
     if with_ssh:cfg['ssh']=None
     if with_ssh_findings:cfg['ssh_findings']=None
     if with_process_context:cfg.update(version=8,context=None)
-    if with_process_investigation:cfg.update(version=9,context=None);selected=recent('process')
+    if with_process_investigation:cfg.update(version=10 if investigation_search else 9,context=None);selected=recent('process')
     for family,path,field,values in [('context',Path('/var/lib/hids/process-context/store.sqlite'),'selected',recent('context') if with_process_context or with_process_investigation else []),('ssh_findings',Path('/var/lib/hids/ssh-findings/store.sqlite'),'selected',ssh_selected if with_ssh_findings else []),('ssh',Path('/var/lib/hids/ssh/store.sqlite'),'selected',ssh_selected),('process',Path('/var/lib/hids/process/store.sqlite'),'selected',selected),('history',Path('/var/lib/hids/m4/store/handoff.sqlite'),'bindings',bindings)]:
         if not values:continue
         # Missing/unsafe data does not prevent a working family or authorization.
@@ -300,7 +304,9 @@ def main():
     p.add_argument('--with-ssh-evidence',action='store_true',help='Explicitly authorize one SSH capture-evidence sample; requires status and excludes search/SSH history')
     p.add_argument('--with-process-context',action='store_true',help='Fresh authorization for a context-only frozen snapshot; excludes other history/status/search flags')
     p.add_argument('--with-process-investigation',action='store_true',help='Fresh exclusive authorization for the bounded process/context workspace')
+    p.add_argument('--with-process-investigation-search',action='store_true',help='Fresh exclusive authorization for process observations with bounded context sample search')
     a=p.parse_args()
+    if a.with_process_investigation_search and (a.process or a.binding or a.recent_process or a.retained_audit or a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings or a.with_ssh_evidence or a.with_process_context or a.with_process_investigation):p.error('--with-process-investigation-search requires a separate search session')
     if a.with_process_investigation and (a.process or a.binding or a.recent_process or a.retained_audit or a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings or a.with_ssh_evidence or a.with_process_context):p.error('--with-process-investigation requires a separate investigation session')
     if a.with_process_context and (a.process or a.binding or a.recent_process or a.retained_audit or a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings or a.with_ssh_evidence):p.error('--with-process-context requires a separate context-only session')
     if a.with_ssh_evidence and (not a.with_status or a.with_search or a.with_ssh or a.with_ssh_findings):p.error('--with-ssh-evidence requires --with-status and excludes search/SSH-history flags')
@@ -328,9 +334,9 @@ def main():
             if bindings:raise Denied()
             bindings=recent('history')
         if a.operation=='prepare':
-            prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation);print('Frozen dashboard prepared. Collection unchanged.');return 0
+            prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation,with_process_investigation_search=a.with_process_investigation_search);print('Frozen dashboard prepared. Collection unchanged.');return 0
         try:
-            cert=prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation)
+            cert=prepare(selected,bindings,with_status=a.with_status,with_search=a.with_search,with_ssh=a.with_ssh,with_ssh_findings=a.with_ssh_findings,with_ssh_evidence=a.with_ssh_evidence,with_process_context=a.with_process_context,with_process_investigation=a.with_process_investigation,with_process_investigation_search=a.with_process_investigation_search)
             browser(user,a.browser,a.certutil,cert,temporary_userns=a.temporary_browser_userns)
         finally:stop()
         print('Dashboard closed and authorization revoked.');return 0

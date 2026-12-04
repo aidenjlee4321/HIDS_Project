@@ -1,8 +1,10 @@
 # Context data, search, refresh and retention options
 
-December3,2026. **Unapproved expansion contracts**, separately selectable through
+December3,2026. **Expansion contracts**, separately selectable through
 the [decision index](next-development-decisions.md). No current source/profile,
-scope, query, export, store or permission changes. Approved R-04/CE-3A behavior
+scope, query, export, store or permission changes follow from preparation alone. D-SEARCH
+was separately owner-approved December3 after its exact permission request; the
+other options remain unapproved. Approved R-04/CE-3A behavior
 continues; this preparation does not ask for renewed approval of it.
 
 ## D-FIELDS: value before more collection
@@ -41,6 +43,10 @@ Arguments need a concrete secret-handling decision;
 heuristic display redaction cannot promise that retained raw bytes are secret-free.
 
 ## D-SEARCH: fresh, bounded sample filters
+
+**Owner-approved December3,2026** by the continuation after the exact
+implementation/new-access request. [Implementation contract](context-search-review.md).
+Implementation acceptance remains separate from this approval.
 
 The existing [R-03 search](snapshot-search-review.md) operates on already frozen
 process/Audit families; `api/snapshot_search.py` has no context family. CE-3A's

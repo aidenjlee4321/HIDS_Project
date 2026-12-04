@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Latest optional .87 bounded context search: approval, tests and preservation](validation/context-search-acceptance.md).
+
 Current portfolio polish: [installed `.60`, validation and remaining presentation gates](validation/portfolio-polish.md).
 
 [Project overview](../README.md) · [Portfolio demonstration plan](PORTFOLIO_DEMO.md) · [Current state](current-state.md)
@@ -17,7 +19,7 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 [Earlier `.80` reply-timing/scheduling correction and repeated acceptance](validation/process-context-deadline.md).
 [`.83` reliability matrix, Stop/ownership fixes and preserved acceptance](validation/process-context-reliability.md).
 
-[Latest optional `.85` observation readability, keyboard/layout acceptance and retained failures](validation/observation-readability.md).
+[Earlier optional `.85` observation readability, keyboard/layout acceptance and retained failures](validation/observation-readability.md).
 
 [Reproduce the bounded Ubuntu ARM64 observation lab](../packaging/OBSERVATION_LAB.md) ·
 [Casebook tests, controlled trial and preservation evidence](validation/observation-lab-reproducibility.md).
@@ -25,7 +27,7 @@ Optional development: [process context expansion plan and R-04 evidence gates](i
 [Portfolio review handoff](PORTFOLIO_HANDOFF.md) · [Capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) ·
 [Private media preparation and installed walkthrough verification](validation/portfolio-observation-preparation.md).
 
-[Next-development decision packets (proposals only)](implementation/next-development-decisions.md) ·
+[Remaining decision packets (D-SEARCH separately approved)](implementation/next-development-decisions.md) ·
 [Model replay, fictional cases and preparation evidence](validation/next-decision-preparation.md).
 
 Next: [portfolio finishing roadmap — phases, deliverables and completion gates](PORTFOLIO_DEMO.md#remaining-roadmap).

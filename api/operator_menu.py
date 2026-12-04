@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 ACTIONS={
+ '16':('/usr/bin/hids-dashboard','open','--with-process-investigation-search','--temporary-browser-userns'),
  '13':('/usr/bin/hids-sources','start-process-context'),
  '15':('/usr/bin/hids-dashboard','open','--with-process-investigation','--temporary-browser-userns'),
  '14':('/usr/bin/hids-dashboard','open','--with-process-context','--temporary-browser-userns'),
@@ -54,6 +55,7 @@ VIEW SAVED ACTIVITY (starts no collection)
 12 Check SSH capture evidence (separate sample)
 14 Open sampled process context (separate authorization)
 15 Open process observations workspace (separate authorization)
+16 Search context observations (new separate authorization)
 
 CHECK OR STOP
 2  Check sources, saved choices and requirements
@@ -77,7 +79,7 @@ def main():
  print('Opening/checking does not start collection. Closing does not stop a collector.')
  try:
   while True:
-   print(MENU);choice=input('Choose 0–15: ').strip()
+   print(MENU);choice=input('Choose 0–16: ').strip()
    if choice=='0':return 0
    if choice=='5':print(HELP);continue
    if choice not in ACTIONS:print('Choose one of the listed numbers.');continue

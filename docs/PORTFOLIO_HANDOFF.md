@@ -5,6 +5,11 @@ and media publication remain separate. Start with the
 [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) and
 [two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
 
+The subsequent owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
+passed in optional .87, now retained/stopped in the isolated VM. Original .60 and
+the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
+menu15 retains its old rights. No .87 media/publication or original promotion follows.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |

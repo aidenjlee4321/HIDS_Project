@@ -15,6 +15,28 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Accepted D-SEARCH increment — December3,2026
+
+After the exact new-access request, the owner approved implementation by continuing.
+Optional **.87** in the isolated acceptance VM adds fresh root-authorized context
+snapshot search; original Linux2 stays on **.60**. Menu16 uses the new exclusive
+permission, menu15 remains unchanged. Filter the same later sample by observed
+real/effective numeric UID and executable availability; no new collection, fields,
+source read, disk-history search, detector, refresh, export or identity claim.
+
+[Contract](implementation/context-search-review.md) ·
+[Exact acceptance/artifact and failed attempts](validation/context-search-acceptance.md).
+Passed911 Python/76 client/13 transport checks,17 dashboard phases, fresh18/
+upgrade20, ten synthetic phases+four preservation checks, real search8+outer10,
+existing investigation10/context9+outer10 and final guest8/original25. Native28
+are explicitly reused after required input equality. All520 tested non-Markdown
+inputs remain exact. The test VM is retained/stopped, original Linux2 running
+with real state/keys/empty v2 revision26 choices/all22 installers preserved.
+Private media/recipe remain pinned to .85. Source .87 and original .60 have not
+been promoted/merged or published. The exact implementation Git checkpoint is
+pending approval; step5 documentation checkpoint `744943b` is pushed/verified.
+The13 remaining proposal gates still need their own decision; do not re-ask D-SEARCH.
+
 ## Remaining-decision preparation step5 — December3,2026
 
 [Fourteen separate decision gates](implementation/next-development-decisions.md),

@@ -32,7 +32,7 @@ def main():
     try:
         assert not profile_present(name);attempted=True
         subprocess.run(['/usr/sbin/apparmor_parser','--skip-cache','--replace',str(file)],check=True,capture_output=True,timeout=5)
-        for phase,script in [('readability','dashboard_usability_browser.py'),('navigation','dashboard_navigation_browser.py'),('setup','setup_usability_browser.py'),('search','snapshot_search_browser.py'),('ssh','ssh_snapshot_browser.py'),('ssh_findings','ssh_findings_browser.py'),('ssh_evidence','ssh_evidence_browser.py'),('process_context','context_browser.py'),('process_investigation','investigation_browser.py')]:
+        for phase,script in [('readability','dashboard_usability_browser.py'),('navigation','dashboard_navigation_browser.py'),('setup','setup_usability_browser.py'),('search','snapshot_search_browser.py'),('ssh','ssh_snapshot_browser.py'),('ssh_findings','ssh_findings_browser.py'),('ssh_evidence','ssh_evidence_browser.py'),('process_context','context_browser.py'),('process_investigation','investigation_browser.py'),('context_search','context_search_browser.py')]:
             target=a.source/'tests/integration'/script;assets=a.setup_assets if phase=='setup' else a.assets
             wrapper='import sys,runpy;sys.path.insert(0,"/opt/hids-ce3a-lab/tools/python-site");sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")'
             cmd=role_command(role,'/usr/bin/python3','-I','-B','-c',wrapper,str(target),'--expected-manifest',a.manifest,'--assets',str(assets),'--output',str(output))

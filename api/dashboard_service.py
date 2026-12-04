@@ -38,9 +38,9 @@ def config():
         from api.source_status import identifier
         if not identifier(value.get('status_sample')):raise Denied()
     elif 'status_sample' in value:raise Denied()
-    if type(value['version']) is not int or value['version'] not in (1,2,3,4,5,6,7,8,9) or value['mode']!='frozen-dashboard' or type(value['port']) is not int or value['port']!=18765:raise Denied()
-    if ('context' in value)!=(value['version'] in (8,9)):raise Denied()
-    if value['version']==9 and value['history'] is not None:raise Denied()
+    if type(value['version']) is not int or value['version'] not in (1,2,3,4,5,6,7,8,9,10) or value['mode']!='frozen-dashboard' or type(value['port']) is not int or value['port']!=18765:raise Denied()
+    if ('context' in value)!=(value['version'] in (8,9,10)):raise Denied()
+    if value['version'] in (9,10) and value['history'] is not None:raise Denied()
     if value['version']==8 and (value['process'] is not None or value['history'] is not None):raise Denied()
     if ('evidence_sample' in value)!=(value['version']==7):raise Denied()
     if value['version']==7 and not identifier(value['evidence_sample']):raise Denied()
@@ -49,7 +49,7 @@ def config():
     if not uuid_valid(value['tls_generation']) or type(value['certificate_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',value['certificate_sha256']):raise Denied()
     if ('ssh' in value)!=(value['version'] in (5,6)):raise Denied()
     if ('ssh_findings' in value)!=(value['version']==6):raise Denied()
-    for family,field in [('process','selected'),('history','bindings')]+([('ssh','selected')] if value['version'] in (5,6) else [])+([('context','selected')] if value['version'] in (8,9) else []):
+    for family,field in [('process','selected'),('history','bindings')]+([('ssh','selected')] if value['version'] in (5,6) else [])+([('context','selected')] if value['version'] in (8,9,10) else []):
         part=value[family]
         if part is None:continue
         if type(part) is not dict or set(part)!={'identity',field}:raise Denied()
@@ -82,13 +82,13 @@ async def run():
             if not os.statvfs(path).f_flag&os.ST_RDONLY:raise Denied()
             return loader(part[field],part['identity'])
         except Exception:return None
-    process=None if cfg['version']==9 else family('process','/var/lib/hids/process',process_load,'selected')
+    process=None if cfg['version'] in (9,10) else family('process','/var/lib/hids/process',process_load,'selected')
     history=family('history','/var/lib/hids/m4/store',history_load,'bindings')
     class DashboardSessions(Sessions):
         def mint(self):
             tls()  # Never mint into an expired/replaced/unsafe TLS configuration.
             return super().mint()
-    scope={1:'dashboard:read',2:'dashboard:inspect',3:'dashboard:search',4:'dashboard:inspect-search',5:'dashboard:ssh',6:'dashboard:ssh-findings',7:'dashboard:ssh-evidence',8:'process-context:read',9:'process-investigation:read'}[cfg['version']]
+    scope={1:'dashboard:read',2:'dashboard:inspect',3:'dashboard:search',4:'dashboard:inspect-search',5:'dashboard:ssh',6:'dashboard:ssh-findings',7:'dashboard:ssh-evidence',8:'process-context:read',9:'process-investigation:read',10:'process-investigation:search'}[cfg['version']]
     state=DashboardSessions(scope=scope)
     sample=None
     if cfg['version'] in (2,4,5,6,7):
@@ -114,7 +114,7 @@ async def run():
         from api.context_view import load_view as context_load
         context=family('context','/var/lib/hids/process-context',context_load,'selected')
     investigation=None
-    if cfg['version']==9:
+    if cfg['version'] in (9,10):
         from api.investigation_view import load_view as investigation_load
         try:investigation=investigation_load(cfg)
         except Exception:pass

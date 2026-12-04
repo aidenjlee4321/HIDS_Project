@@ -40,12 +40,16 @@ The current portfolio build also brings saved activity ahead of long explanation
 and groups the operator menu while preserving existing permissions and confirmations.
 [Validation and remaining presentation gates](docs/validation/portfolio-polish.md).
 
-Two tested demonstration checkpoints are kept distinct:
+Two installation tracks are kept distinct:
 
 | Checkpoint | Where it runs | What it demonstrates |
 | --- | --- | --- |
 | Preserved `.60` | Original Linux2 lab | Saved process/Audit/SSH history, informational findings, scoped search/status and the existing private 2:20 automated walkthrough |
-| Optional `.85` | Separate controlled Ubuntu ARM64 acceptance VM | Default-off executable/numeric-UID samples, exact requesting-event links and bounded process-observation navigation, with explicit missing-data/time limits |
+| Optional `.87` | Separate controlled Ubuntu ARM64 acceptance VM | Default-off executable/numeric-UID samples, request links, number navigation and separately authorized frozen-sample UID/availability search; missing-data/time limits remain explicit |
+
+The [accepted .87 search](docs/validation/context-search-acceptance.md) starts no collection
+and grants no new rights to existing tokens. The private visuals and reproducibility
+casebook remain explicitly pinned to earlier .85.
 
 The optional workspace groups reported numbers; it does not establish process
 lifetimes or verified parent relationships. A later sample is never presented as
