@@ -70,6 +70,13 @@ verified collector inputs/compiler on the existing host; the packaged third buil
 matches. This removes one known path dependency only. It does not close the
 whole-package, other-toolchain/header/library or independent-host release gates.
 
+A subsequent [point-in-time public lookup](../validation/dependency-advisory91.md)
+matched14 pinned Python/three non-development npm releases, compared three npm
+integrity metadata strings and received no matching OSV advisory IDs for that
+query set. The separate positive control returned records. It does not establish
+cached-file/package authenticity, transitive/OS/browser/native dependency coverage
+or absence of vulnerabilities; those broader review/release gates remain open.
+
 
 The portfolio review handoff is ready. Its next human/publishing decisions do not
 require more feature work. A public installable product would additionally need:

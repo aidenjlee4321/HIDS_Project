@@ -15,6 +15,26 @@ that exact checkpoint and obtain the standing Git approval before proceeding to
 the next step. Other pending approvals do not block unrelated work.
 Current collection/access, original `.60`, VM/Mac and Git boundaries remain intact.
 
+## Public dependency observation — December 3, 2026
+
+Approved build checkpoint `a5522ee` is pushed/remotely verified on
+extra-development. A subsequent [read-only lookup](validation/dependency-advisory91.md)
+found matching public release names/versions for all14 Python pins/three
+non-development npm entries; npm integrity metadata matches the lock. OSV returned
+no advisory IDs for those17 queries, with complete empty result objects and no
+page tokens. A separate non-project positive control returned18 advisory IDs.
+This is a point-in-time observation, not proof of no vulnerabilities, downloaded-
+file authentication, complete SBOM or general release/security clearance.
+
+[Exact observations/input/receipt hashes](research/dependency-advisory91.json) ·
+[Developer procedure and exclusions](../packaging/DEPENDENCY_REVIEW.md).
+Copilot checked only allowed guide/manifests and confirmed the query set; it did
+not independently check live APIs. No dependency/application/artifact or OS/Mac
+setting changed, no VM was started and no new collection or product test ran.
+Earlier .91 tests/preservation remain pinned to their original receipts. The
+new documentation/JSON checkpoint needs its own Git approval; human review,
+promotion/publication and the13 other feature decisions remain separate.
+
 ## Journal build-folder independence — December 3, 2026
 
 Approved installer checkpoint `6449a90` is pushed/remotely verified on
@@ -32,8 +52,8 @@ program), three input/output refusals,920 Python/17 dashboard phases (76 client/
 final25. Process/context native28 are explicitly reused after required equality.
 Copilot reviewed only permitted guide/unchanged native entry/I-O; excluded build/
 test scripts were independently exercised. Original .60, real state/keys/empty
-choices/all22 installers and the stopped .87 VM remain intact. The new checkpoint
-is uncommitted and needs its own Git approval. No promotion/publication, new
+choices/all22 installers and the stopped .87 VM remain intact. The owner approved
+this checkpoint, now pushed/remotely verified as a5522ee. No promotion/publication, new
 collection, Mac-global change or retained-material deletion follows; all13 other
 feature/human/release gates remain separate. [Reproducible offline check](../packaging/JOURNAL_BUILD_CHECK.md).
 

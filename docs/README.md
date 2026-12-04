@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Point-in-time public dependency/advisory lookup: exact query set, observed results and exclusions](validation/dependency-advisory91.md).
+
 [Journal .91 build-folder independence: identical native outputs, source pins, offline and installer checks](validation/journal-build-paths91.md) ·
 [Repeat the scoped check](../packaging/JOURNAL_BUILD_CHECK.md).
 

@@ -1,3 +1,18 @@
+December3 read-only public dependency observation is complete:
+[scope, API evidence and limits](docs/validation/dependency-advisory91.md),
+[observational JSON](docs/research/dependency-advisory91.json),
+[developer guide](packaging/DEPENDENCY_REVIEW.md). All14 Python pins/three
+non-development npm entries have matching public release names/versions; three
+registry integrity strings match the lock. OSV returned17 empty objects/no page
+tokens; separate non-project Jinja2 positive control returned18 advisory IDs.
+These are point-in-time metadata/advisory observations, not file authentication,
+complete SBOM/security clearance or release approval. No dependency/code/artifact/
+collection/policy/Mac change or VM start. Copilot reviewed permitted guide/manifests
+only, not private API responses or excluded scripts/research. Product test receipts
+stay pinned to .91, not newly run here. a5522ee is approved/pushed/remotely verified;
+never request it again. This new documentation/JSON checkpoint needs its own exact
+Git approval; all13 other feature/human/promotion/release gates remain separate.
+
 December3 private `.91` removes journal build-folder variability:
 [exact proof, compiler/source/artifact pins and limits](docs/validation/journal-build-paths91.md),
 [developer check](packaging/JOURNAL_BUILD_CHECK.md). Same C++ sources/flags/order,
@@ -13,8 +28,9 @@ guide/unchanged native entry/I-O only; excluded builder/tests were independently
 verified. Original .60/real state/22 installers and stopped .87 remain unchanged;
 no promotion/publication, policy/Mac change or retained-material deletion. Preserve
 old artifacts/failures/media labels. Prior installer checkpoint6449a90 is approved,
-pushed/remotely verified; never re-ask it. New .91 checkpoint needs its own exact
-Git approval. All13 remaining feature/human/release gates stay separate.
+pushed/remotely verified; never re-ask it. The owner subsequently approved the .91
+checkpoint, now pushed/remotely verified as a5522ee. All13 remaining feature/human/
+release gates stay separate from later dependency observations.
 
 December3 bounded installer review/fixes passed in private `.90`:
 [findings, exact inputs, review and retained failures](docs/validation/installer-preflight90.md).

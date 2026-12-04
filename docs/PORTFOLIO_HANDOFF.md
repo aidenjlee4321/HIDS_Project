@@ -26,6 +26,11 @@ same journal-reader bytes across two verified source folders; the packaged build
 matches. This is a scoped reproducibility improvement, not a new installed demo,
 whole-package reproducibility or additional live-source/human acceptance.
 
+The later [public dependency observation](validation/dependency-advisory91.md)
+records17 matching release versions and no matching OSV IDs in that query set.
+This is limited, dated research; it changes no dependency or build and supplies
+no general security clearance or new publication/promotion authority.
+
 ## Frozen build references
 
 | Track | Artifact and retained state | Intended presentation |
@@ -85,6 +90,7 @@ The13 other expansion proposals remain unapproved. Search storyboard/capture
 checkpoint `a0d75e4` and MIT/attribution `eb23648` are also approved/pushed/verified;
 no image or installer was thereby published. Licensed .89 checkpoint `e74377d` is
 also approved/pushed/remotely verified. Installer-fix checkpoint `6449a90` is also
-approved/pushed/remotely verified. The subsequent .91 build-tool checkpoint needs
-its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
+approved/pushed/remotely verified. Build-tool checkpoint `a5522ee` is also approved/
+pushed/remotely verified. The subsequent public-observation documentation/JSON
+checkpoint needs its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
 original `.60` promotion are separate decisions.
