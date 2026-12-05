@@ -1,3 +1,29 @@
+December5 harness-only capacity preflight follow-up is tested/reviewed and approved for publication:
+[scope, pins, read-only refusal proof and completed review](docs/validation/reliability-capacity-preflight.md).
+On extra-development after published6d1dc52, the runner now checks each existing
+store's independent page budget as well as its row planning reserve, before any
+fixture or source authorization. No product/source/schema/access/cap/retention
+change or installer. Six new regressions and final926 Ubuntu Python tests passed;
+actual installed .92 full-store refusal passed11 outer checks, preserving178
+files/service invocations and creating no workload/consent. The final snapshot's
+runner matches that actual proof exactly; only unit-fixture transaction batching
+changed before final926. Old failed results remain. Positive page headroom does
+not predict a whole run fits. No collection or store substitution in this step.
+Isolated .92 is powered off/retained; original .60 final25 passed with real state,
+keys/empty choices/all22 installers intact. Main remains6d1dc52; that prior commit/
+push/main promotion is complete and must not be re-requested.
+After automatic approval review rejected general egress consent, the owner
+answered “continue” to the exact35,789-byte guide/two-store-source Copilot request.
+The same digest/current file bytes were verified and the approved packet reviewed
+December5, job cf65d5d00ffd41a5a89f5b6c7d8ed8e2. No concrete defect found in the
+described capacity contract/guide; no tools or reported file changes. Excluded
+tests were independently verified, not sent to the model. Do not ask again for
+this completed specific review. All528 tested non-Markdown inputs remain exact.
+The owner subsequently answered “continue” to the exact six-file commit/push
+request for HIDS_Project on extra-development. This checkpoint publication is
+approved; do not re-request it. Verify actual Git/remote refs for completion.
+No new main promotion is authorized. All13 feature/release gates remain separate.
+
 December4 extra-development merge-readiness testing is complete:
 [scoped result, fresh counts, capacity finding and retained failures](docs/validation/extra-development-merge-readiness92.md).
 Tested5da2c7d against ancestor main d8f4e19; fresh .92 passed920 Python,

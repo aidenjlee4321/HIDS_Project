@@ -202,6 +202,13 @@ Do not start the next case while a source/viewer is active or cleanup is unknown
 - Store/headroom refusal happens before the scenario starts. Keep the failed
   receipt and old data. Never prune history, increase limits or reuse another
   installation identity to force a pass. Read-only/synthetic work can continue.
+  The current reliability runner checks both its row planning reserve and the
+  independent database page budget. A 16 MiB page limit may be reached before
+  10,000 rows; the 64 MiB store-directory/WAL allowance is a different limit.
+  Its report includes aggregate page counts and refuses an already exhausted
+  budget before creating workloads or authorizing collection. Positive headroom
+  is not a prediction that every selected workload will fit. This runner change
+  does not update old pinned casebooks/artifacts or authorize an archive/reset.
 - apt lock: inspect the existing updater and wait within a declared bound. Do not
   kill it, disable automatic updates or imply installation passed before unpack.
 - Driver error/interruption: preserve root logs, inspect source/viewer units and

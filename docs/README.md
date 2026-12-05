@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Reliability preflight follow-up: refuse an exhausted page budget before any workload or source start](validation/reliability-capacity-preflight.md).
+
 [Extra-development full regression and Ubuntu acceptance pass: merge-readiness evidence, retained capacity finding and exact restoration](validation/extra-development-merge-readiness92.md).
 
 [Private .91 dependency release-byte comparison: wheel files, generated metadata, npm cache/assets and pinned native source](validation/dependency-provenance91.md).

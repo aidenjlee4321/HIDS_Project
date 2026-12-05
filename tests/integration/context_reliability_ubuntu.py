@@ -66,6 +66,36 @@ def rows(kind, activation=None):
         db.close()
 
 
+def store_capacity(kind, *, path=None):
+    """Read page budgets without changing persistent settings or creating a store."""
+    from engine.database import context_store, process_store
+    settings = {
+        'context': ('/var/lib/hids/process-context/store.sqlite', context_store.MAX_PAGES, context_store.MAX_ROWS),
+        'process': ('/var/lib/hids/process/store.sqlite', process_store.MAX_PAGES, process_store.MAX_EVENTS),
+    }
+    fixed, page_limit, row_limit = settings[kind]
+    target = Path(fixed if path is None else path)
+    db = sqlite3.connect(target.as_uri()+'?mode=ro', uri=True, timeout=.05)
+    try:
+        db.execute('PRAGMA query_only=ON'); db.execute('PRAGMA trusted_schema=OFF')
+        size = db.execute('PRAGMA page_size').fetchone()[0]
+        pages = db.execute('PRAGMA page_count').fetchone()[0]
+        free = db.execute('PRAGMA freelist_count').fetchone()[0]
+        assert size == 4096 and 0 <= free <= pages <= page_limit
+        return dict(page_size=size, page_count=pages, freelist_count=free,
+                    page_limit=page_limit, available_pages=page_limit-pages+free,
+                    row_limit=row_limit)
+    finally:
+        db.close()
+
+
+def capacity_headroom(initial_rows, capacity, scenario_count):
+    # The row reserve is a planning estimate. Positive page headroom only rules
+    # out an already exhausted page budget; neither check guarantees a run fits.
+    return all(initial_rows[kind]+512*(scenario_count+1) <= capacity[kind]['row_limit']
+               and capacity[kind]['available_pages'] > 0 for kind in ('context', 'process'))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--nonce', required=True)
@@ -196,9 +226,10 @@ def main():
         return True
     try:
         check('initial_sources_viewer_stopped', inactive((*CORE, *OPTIONAL, 'hids-dashboard.service')))
-        # A conservative test-planning reserve, never an increased product cap
-        # or permission to delete prior rows. Refusal gets a terminal receipt.
-        check('store_capacity_headroom', all(len(v)+512*(len(matrix)+1) <= 10000 for v in previous.values()))
+        # Check both independent budgets before creating fixtures or authorizing
+        # a source. The page limit can be reached before the row limit.
+        report['store_capacity'] = {kind: store_capacity(kind) for kind in previous}
+        check('store_capacity_headroom', capacity_headroom(report['initial_rows'], report['store_capacity'], len(matrix)))
         for name, value, append in (('oversized_command', 'x'*512, False),
                                     ('too_many_children', 'hold 13', False),
                                     ('append_io_descriptor', 'io 1', True)):
