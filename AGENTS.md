@@ -1,3 +1,30 @@
+December4 extra-development merge-readiness testing is complete:
+[scoped result, fresh counts, capacity finding and retained failures](docs/validation/extra-development-merge-readiness92.md).
+Tested5da2c7d against ancestor main d8f4e19; fresh .92 passed920 Python,
+native28, M1/M2 sanitized regressions, M3 component13 (128 native cases,
+11 API faults/124 allocation cuts/58 SIGKILL boundaries), dashboard17
+(76 client/13 HTTPS), journal8, fresh19/unchanged upgrade21, synthetic10+4,
+installed views/search, all10 native scenarios and actual52/browser7.
+The retained process test store reached its existing16MiB/4096-page cap at7784
+events; row-only test headroom is insufficient. Failed retained-store runs stay
+failed. Final live cases used explicitly separate temporary lab stores initialized
+through normal authorized Start/Stop; both complete original directories were
+restored with exact bytes/inodes/owners/modes, and all fresh data retained privately.
+Do not retry collection against the restored full store or infer a pruning/archive
+contract. Unassisted35.285s reboot preserved155 files/no authority; postboot12 and
+original final25 passed. Original .60/real state/keys/empty choices/all22 installers
+remain intact; isolated .92 is powered off/retained. Private outputs7.936GiB/12GiB.
+One predecessor-install namespace failure remains unexplained; diagnostic and
+unchanged repeats passed21, without claiming that anomaly fixed. Copilot's bounded
+follow-up found no concrete merge blocker; an incomplete larger request remains
+rejected. Testing made no implementation, limits, policy, Mac-global or main
+change. The owner subsequently answered “continue” to the exact request to commit
+and push these three documentation files on extra-development, then fast-forward
+and push main in https://github.com/aidenjlee4321/HIDS_Project. That specific
+publication/promotion is approved; do not re-ask it. Verify actual Git/remote refs
+for completion. No VM promotion or additional implementation/Git work follows
+from this approval. All13 feature/release gates remain.
+
 December4 release-byte comparison for private .91 is complete:
 [evidence and boundaries](docs/validation/dependency-provenance91.md),
 [result JSON](docs/research/dependency-provenance91.json).14 published wheels
