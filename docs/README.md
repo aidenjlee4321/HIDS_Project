@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Current private .93 portfolio refresh: fresh build/install checks, bounded search, six inspected fictional images and preserved walkthrough failure](validation/portfolio-refresh93.md).
+
 [Installer-test evidence follow-up: bounded failure receipts, fresh/upgrade acceptance and an honest unresolved anomaly](validation/installer-failure-diagnostics.md).
 
 [Reliability preflight follow-up: refuse an exhausted page budget before any workload or source start](validation/reliability-capacity-preflight.md).
@@ -20,10 +22,10 @@
 [Dependency/attribution observations for .87](validation/dependency-attribution87.md) ·
 [Original-project license decision](implementation/project-license-review.md).
 
-[New private .87 search storyboard](PORTFOLIO_SEARCH.md) ·
-[Capture provenance and review limits](validation/context-search-portfolio.md).
+[Current private search storyboard](PORTFOLIO_SEARCH.md) ·
+[Historical .87 capture provenance and review limits](validation/context-search-portfolio.md).
 
-[Latest optional .87 bounded context search: approval, tests and preservation](validation/context-search-acceptance.md).
+[Original .87 bounded context search: approval, tests and preservation](validation/context-search-acceptance.md).
 
 Current portfolio polish: [installed `.60`, validation and remaining presentation gates](validation/portfolio-polish.md).
 

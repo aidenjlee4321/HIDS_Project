@@ -45,12 +45,20 @@ Two installation tracks are kept distinct:
 | Checkpoint | Where it runs | What it demonstrates |
 | --- | --- | --- |
 | Preserved `.60` | Original Linux2 lab | Saved process/Audit/SSH history, informational findings, scoped search/status and the existing private 2:20 automated walkthrough |
-| Optional `.87` | Separate controlled Ubuntu ARM64 acceptance VM | Default-off executable/numeric-UID samples, request links, number navigation and separately authorized frozen-sample UID/availability search; missing-data/time limits remain explicit |
+| Private `.93` | Separate controlled Ubuntu ARM64 acceptance VM | Same observation/search runtime as accepted `.92`; current private portfolio preparation, with default-off samples, request links and bounded frozen-sample search |
 
-The [accepted .87 search](docs/validation/context-search-acceptance.md) starts no collection
-and grants no new rights to existing tokens. The reproducibility casebook and
-earlier visuals retain their .85 pins; the later private .87 search storyboard
-is labelled separately.
+The [private .93 refresh](docs/validation/portfolio-refresh93.md) aligns current
+build provenance and presentation materials. Its runtime payload matches `.92`;
+this adds no product feature. The retained isolated process store has reached
+its existing page limit, so presentation uses read-only or clearly fictional
+routes. Actual installed search passed; the separate event/sample walkthrough
+could not find its controlled fixture in the bounded slice and remains failed.
+No history is removed to manufacture another capture pass.
+
+The [approved search contract](docs/validation/context-search-acceptance.md) starts
+no collection and grants no new rights to existing tokens. The original `.85`
+casebook/visuals and `.87` search captures keep their historical pins; current
+private media is identified separately by its manifest.
 
 The optional workspace groups reported numbers; it does not establish process
 lifetimes or verified parent relationships. A later sample is never presented as
@@ -61,9 +69,10 @@ it is not a turnkey installer or evidence for other platforms.
 
 A later [private licensed .89 candidate](docs/validation/licensed-installer89.md)
 includes the approved original-code MIT notice and current viewing guide, with
-fresh/upgrade checks. Installed demonstration tracks and media pins remain unchanged.
+fresh/upgrade checks. Its historical installation and media pins remain labelled
+separately from the current private candidate.
 
-[Private .87 search storyboard](docs/PORTFOLIO_SEARCH.md) ·
+[Private search storyboard](docs/PORTFOLIO_SEARCH.md) ·
 [Capability/evidence matrix](docs/PORTFOLIO_CAPABILITIES.md) ·
 [Optional observation walkthrough](docs/PORTFOLIO_DEMO.md#optional-observation-walkthrough) ·
 [Scoped reliability results and retained failures](docs/validation/process-context-reliability.md)

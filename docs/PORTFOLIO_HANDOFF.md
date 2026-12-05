@@ -1,25 +1,30 @@
 # Portfolio review handoff
 
-December3,2026. Automated preparation is complete; personal rehearsal, promotion
-and media publication remain separate. Start with the
+Updated December5,2026. The [private .93 refresh](validation/portfolio-refresh93.md)
+now supplies the current isolated candidate; original Linux2 remains `.60`.
+Browser/search/media verification and exact pins are in that record; the separate
+retained-event walkthrough could not find its controlled sample in the bounded
+slice and remains failed. Prepared fictional material is the current search route.
+Personal rehearsal, original-build promotion and media publication remain separate.
+Start with the
 [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) and
 [two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
 
-The subsequent owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
-passed in optional .87, now retained/stopped in the isolated VM. Original .60 and
+The owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
+first passed in optional .87; the isolated VM has since advanced to .93. Original .60 and
 the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
 menu15 retains its old rights. No .87 media/publication or original promotion follows.
 
 The later [private licensed .89 installer](validation/licensed-installer89.md)
 packages the approved original-code MIT notice and current menu15/16 guide. It
-passed source/archive/copy-on-write fresh/upgrade checks and preserves both
-installed .60/.87. It is not a newly installed demonstration track or published
+passed source/archive/copy-on-write fresh/upgrade checks and at that stage preserved
+installed .60/.87. It was not a newly installed demonstration track or published
 download; existing visuals and live-browser/human limitations keep their labels.
 
 Subsequent private [.90 installer safety fixes](validation/installer-preflight90.md)
 reject existing-account aliases/root groups, dangling service overrides and invalid
 retained process metadata before provisioning. Fresh/upgrade/conflict checks passed;
-both installed demonstration tracks and all prior media remain unchanged.
+at that stage both installed demonstration tracks and all prior media remained unchanged.
 
 Private [.91 build tooling](validation/journal-build-paths91.md) now produces the
 same journal-reader bytes across two verified source folders; the packaged build
@@ -36,23 +41,25 @@ adds wheel/cache/native-source byte evidence and reproduces the nine frontend
 asset files with the existing toolchain. Installation metadata is counted
 separately. No dependency, installed demonstration track or release status changes.
 
-## Frozen build references
+## Current and historical build references
 
 | Track | Artifact and retained state | Intended presentation |
 | --- | --- | --- |
 | Preserved `.60` | `0.1.0~dev20261129.60`; SHA256 `086d7b2a08fd54f27b26900f173470030d216055ef6f45994524dcd268afdc1b`; original Linux2 and all22 installers intact | Existing saved process/SSH/Audit/finding demonstration and private captioned 2:20 automated video |
-| Optional `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; separate normally stopped acceptance VM | Later executable/numeric-UID observations, exact request provenance, explicit uncertainty and bounded number navigation |
+| Current private `.93` | `0.1.0~dev20261205.93`; SHA256 `622feb99bad5718c64479fecc1856a8aca069aba6f9786cf42a284b9e56086b8`; isolated acceptance VM | Read-only or fictional-data presentation of the existing observation/search interface; retained process store is full, so no new capture trial |
+| Historical `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; installer/media retained | Original observation figures and pinned casebook; not the currently installed isolated version |
 
-No new package was built for this documentation/media step. The checkout's
+No new package was built for the earlier December3 documentation/media step. The checkout's
 operator guide adds menu15 instructions; the existing `.85` embedded guide
 predates that amendment. A source-guide update is not a new installer. There is
 no hosted download or published `.85` media asset.
 
 ## Private materials ready for owner review
 
-New: [the .87 search storyboard](PORTFOLIO_SEARCH.md), six private fictional PNGs
-and [capture provenance](validation/context-search-portfolio.md). These supplement
-the preserved .85 figures and .60 video. The isolated .87 VM has no display; a
+Current: [the search storyboard](PORTFOLIO_SEARCH.md), with the .93 verification
+status in [the refresh record](validation/portfolio-refresh93.md). The earlier
+.87 figures and [capture provenance](validation/context-search-portfolio.md)
+remain preserved alongside .85 figures and the .60 video. The isolated VM has no display; a
 new image-led script does not close its human live-browser preparation gate.
 
 - Existing `.60` video and captions at the private portfolio60 artifact directory,
@@ -80,7 +87,7 @@ pixels must never be described as native capture or authentication proof.
 ## Remaining owner-dependent checks, batched for later
 
 1. Personally rehearse the chosen track using normal terminal/browser navigation.
-   Two complete longer `.60` menu2→1→11→12 runs, optional `.85` keyboard fluency
+   Two complete longer `.60` menu2→1→11→12 runs, optional current-track keyboard fluency
    and assistive-technology acceptance remain open. Prepared media is not a pass.
 2. Review the private media/captions for legibility, explanation and contribution
    claims before selecting any publication destination. No destination or public
@@ -97,6 +104,9 @@ no image or installer was thereby published. Licensed .89 checkpoint `e74377d` i
 also approved/pushed/remotely verified. Installer-fix checkpoint `6449a90` is also
 approved/pushed/remotely verified. Build-tool checkpoint `a5522ee` is also approved/
 pushed/remotely verified. Public-observation checkpoint `6973ade` is also approved/
-pushed/remotely verified. The subsequent release-file comparison checkpoint needs
-its own exact Git approval. `main` remains `d8f4e19`; merging, release assets, media publication and
-original `.60` promotion are separate decisions.
+pushed/remotely verified. The release-file comparison was published as `5da2c7d`;
+the owner-approved full-test checkpoint `6d1dc52` was then fast-forwarded/pushed to
+`main`. Capacity safeguard `640af38` and installer-test diagnostics `7bb2649` are
+published on `extra-development`. The combined .93 portfolio refresh is a later
+checkpoint, not a new main-promotion approval. Release assets, media publication
+and original `.60` promotion remain separate decisions.

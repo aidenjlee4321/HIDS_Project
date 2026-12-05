@@ -1,3 +1,23 @@
+December5 current continuation: the owner requested going further before asking
+for input. For this continuation, combine the related private portfolio candidate,
+installation/browser verification, fictional media and documentation reconciliation
+into one meaningful checkpoint. Routine reversible preparation proceeds together;
+the existing explicit Git approval still applies to the final combined checkpoint.
+Do not turn each small file change into a separate approval interruption. This
+does not approve new fields/rules/access/retention, original .60 promotion, media
+publication, Mac-global changes or a main update. Preserve existing records,
+credentials, artifacts and failure labels. Main6d1dc52 and extra7bb2649 publication
+are complete; do not re-request them. The isolated .93 retained store is full:
+use read-only/synthetic presentation routes, not another collection attempt.
+The combined [portfolio refresh](docs/validation/portfolio-refresh93.md) is now
+verified within its stated scope: fresh native28/Python933/UI17, fresh19/upgrade21,
+actual upgrade, installed search and six inspected fictional images. The separate
+retained-event walkthrough stays failed/unavailable in its bounded128-event slice.
+All prior data/keys/choices/policy are exact; isolated .93 is cleanly stopped,
+original .60/all22 installers preserved. No fresh collection or wider history.
+The combined checkpoint still requires its own specific Git approval; no main
+update, original-build promotion, media publication or other13 gates are approved.
+
 December5 installer-test failure diagnostics are verified and approved for publication:
 [scope, exact proof and unresolved historical anomaly](docs/validation/installer-failure-diagnostics.md).
 After published640af38, test-only diagnostics retain bounded first-dpkg stdout/

@@ -4,6 +4,30 @@ Start here for ongoing work. Read the linked authority for the area being change
 use chronological chat/evidence only when a decision or result needs tracing.
 This summary does not override the owner, AGENTS.md or accepted decisions.
 
+## Latest continuation — December 5, 2026
+
+The owner requested one larger independent batch before the next input request.
+The [private .93 refresh](validation/portfolio-refresh93.md) combines fresh native28,
+Python933/dashboard17, isolated fresh19/upgrade21, actual `.92→.93` upgrade,
+ten-phase synthetic browser checks, actual HTTPS search and six inspected
+fictional screenshots. Runtime payload bytes match accepted `.92`; only packaged
+BUILD_INPUTS changes. This adds no product feature, scope or collection.
+
+The retained process store remains full:7784 events/4096 pages; context has1266
+samples. The event/sample walkthrough did not find its controlled fixture in the
+existing bounded 128-event selection, so that result stays failed; current search
+and clearly fictional presentation material are separate passing routes. No new
+collection, store substitution, pruning or widened selection is authorized here.
+All preexisting data/keys/choices/logging policy are preserved; original Linux2
+stays `.60`. Exact final preservation and shutdown receipts are in the refresh record.
+
+Git: `main` is the approved/pushed `6d1dc52` test checkpoint. Subsequent capacity
+preflight `640af38` and installer-test diagnostics `7bb2649` are approved/pushed
+on `extra-development`. The combined .93 changes need their own exact Git approval;
+no new main update, original-build promotion or media/download publication is
+approved. All13 other feature/release gates and human rehearsal remain pending.
+The dated sections below preserve historical observations, not current pins.
+
 **December 2 execution priority:** follow the owner's
 [ranked limitation plan](implementation/product-utility-roadmap.md#current-limitation-priorities).
 Reliability measurement/fixes, existing-data accessibility/clarity, supported-lab

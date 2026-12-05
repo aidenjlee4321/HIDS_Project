@@ -1,14 +1,16 @@
 # A two-minute context-search story
 
-December3,2026, Pacific. Optional **.87**; private review materials only.
+Updated December5,2026, Pacific. Current private candidate **.93**; private review materials only.
 [Capability matrix](PORTFOLIO_CAPABILITIES.md) ·
 [Implementation acceptance](validation/context-search-acceptance.md) ·
-[Capture provenance](validation/context-search-portfolio.md).
+[Current capture status/provenance](validation/portfolio-refresh93.md) ·
+[Historical .87 captures](validation/context-search-portfolio.md).
 
 ## Ready presentation route
 
-Use the six privately retained **fictional-data screenshots** and their matching
-captions for this storyboard. The images show the actual accepted .87 frontend;
+Use the current candidate's six **fictional-data screenshots** and their matching
+captions. Its [capture/inspection checks](validation/portfolio-refresh93.md) are
+complete; the separate retained-event walkthrough remains failed/unavailable. The earlier .87 set remains preserved separately. The current images use .93 frontend assets;
 they do not show native capture, a real authenticated session or a security incident.
 Keep that explanation visible whenever using them. The captions and image hashes
 are in the private media manifest outside the repository; no new image is published
@@ -16,17 +18,17 @@ or committed. Images02,03,04 and05 are the primary candidates;01 supplies contex
 and06 illustrates clearing the interface.
 
 The original Linux2 .60 remains the existing interactive demonstration track.
-The isolated .87 VM has no desktop/display. Its ordinary sandboxed browser and
-real HTTPS route passed automated acceptance; that does not make a local guest
-GUI or a human .87 walkthrough ready. Do not add a display, change trust/network
-settings, install .87 over .60 or use an unprepared live browser route to perform
+The isolated .93 VM has no desktop/display, and its retained process store is full.
+Automated browser acceptance does not make a local guest GUI or human walkthrough
+ready. Do not add a display, change trust/network settings, install .93 over .60
+or use an unprepared live browser route to perform
 this storyboard. A later personal walkthrough remains a separate gate.
 
 ## Storyboard
 
 | Time | Private image / action | Narration |
 | --- | --- | --- |
-| 0:00–0:20 | 01-synthetic-search-snapshot.png | “This is the tested .87 interface with four fictional samples. Search covers this frozen, shortened slice; it is not a live feed or all disk history.” |
+| 0:00–0:20 | 01-synthetic-search-snapshot.png | “This is the .93 interface with four fictional samples. Search covers this frozen, shortened slice; it is not a live feed or all disk history.” |
 | 0:20–0:45 | 02-synthetic-observed-uid-filter.png | “Both filters must match the same later sample. Here observed real UID1000 and observed executable availability select two samples. Numeric equality is not a person or earlier actor identity.” |
 | 0:45–1:05 | 03-synthetic-unavailable-filter.png | “An unavailable executable field is itself a recorded state we can find. Permission denial supplies no attack verdict.” |
 | 1:05–1:30 | 04-synthetic-unavailable-detail.png | “This fictional sample has denied executable and real UID fields, but an observed effective UID. The sample and its requesting event remain distinct. Sampling and receipt labels have different roles; this example renders within one visible second and separately shows a0.5ms monotonic duration.” |

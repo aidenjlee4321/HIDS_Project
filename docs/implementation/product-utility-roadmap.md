@@ -4,9 +4,9 @@
 
 **Starting build:** installed development `.17` (`0.1.0~dev20261115.17`).
 
-**Status:** owner requested this roadmap. R-01 snapshots are now explicitly
-approved and implemented; other future designs remain proposals, not new
-collection/access approvals or claims of implemented functionality.
+**Historical starting status (November14):** owner requested this roadmap. R-01 snapshots were explicitly
+approved and implemented at that point. Later deliveries/approvals are recorded
+below and in current-state; the original plan alone grants no new collection/access.
 
 This is the execution map for improving the first installable build. It complements
 [ADR-007/release scope](../release-scope.md) and the earlier
@@ -17,9 +17,10 @@ or require repeated approval for routine work already covered by them.
 
 ## Current limitation priorities
 
-Updated December 2, 2026, following the owner's instruction to rank work requiring
-their input below all independently executable work. This order governs upcoming
-work; the older phase inventory below preserves its original decisions and history.
+Updated December 5, 2026, retaining the owner's instruction to rank work requiring
+their input below all independently executable work. The current private candidate
+is [.93](../validation/portfolio-refresh93.md), with a full retained test store;
+use read-only/synthetic preparation. This order governs upcoming work; the older phase inventory below preserves its original decisions and history.
 The earlier presentation/media reference is [accepted optional build .85](../validation/observation-readability.md),
 with collection/reliability evidence pinned to [`.83`](../validation/process-context-reliability.md),
 while installed demonstration build `.60` remains preserved on Linux 2.
@@ -41,7 +42,13 @@ it does not substitute for passing checks or make failed evidence pass.
 **Subsequent approved increment:** after steps1–5 and pushed step5 checkpoint
 `744943b`, the owner separately approved D-SEARCH. Optional .87 now passed its
 [bounded frozen-sample search acceptance](../validation/context-search-acceptance.md).
-The next exact Git checkpoint remains pending; all other13 gates stay unapproved.
+Its `114d76f` checkpoint and subsequent tests/tooling are approved/pushed.
+Main is now the approved `6d1dc52` test checkpoint; extra-development has `7bb2649`.
+All other13 gates stay unapproved. For the current continuation only, the owner
+requested combining related candidate/browser/media/documentation work into one
+meaningful [portfolio checkpoint](../validation/portfolio-refresh93.md), followed
+by one exact Git approval. This does not waive future checkpoints or approve a
+new main update, retained-material deletion or new feature/release contract.
 
 ### Work that can proceed independently
 
@@ -144,8 +151,9 @@ The next exact Git checkpoint remains pending; all other13 gates stay unapproved
    release gates. Forty-nine fictional cases cover all14 gates; unchanged pure
    replay passed21 offline/12 model checks. [Preparation evidence](../validation/next-decision-preparation.md)
    distinguishes structural/model checks from unimplemented feature acceptance.
-   No new runtime behavior or decision is approved. Request the exact step5 Git
-   checkpoint; independent items1–5 are complete, leaving the owner-dependent queue.
+   No new runtime behavior was approved by proposal preparation. The step5
+   checkpoint `744943b` is approved/pushed; independent items1–5 are complete.
+   D-SEARCH was subsequently approved separately; the other13 gates stay open.
 
 ### Work deferred until owner input
 

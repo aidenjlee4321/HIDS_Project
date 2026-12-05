@@ -192,6 +192,14 @@ Do not start the next case while a source/viewer is active or cleanup is unknown
 
 ## Failures and cleanup
 
+For private portfolio captures, the current search-media worker requires an
+explicit `--package-version`. Its label does not authenticate the assets: the
+outer root controller must verify installed package bytes and compare every
+copied asset with that verified installation. Preserve the source/asset/image
+digests and captions in the private media manifest. Keep historical `.85`/`.87`
+figures labelled with their original versions; new fictional screenshots do not
+prove native collection, authentication or a human walkthrough.
+
 - Integrity, drift or unsafe path: retain the attempt, correct canonical inputs
   and create a new snapshot/casebook. Do not edit the immutable source or approve
   a failing artifact by recomputing its expected pin.

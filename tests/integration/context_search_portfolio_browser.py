@@ -1,4 +1,4 @@
-"""Private synthetic portfolio captures of actual .87 assets; no live records.
+"""Private synthetic portfolio captures of explicitly pinned assets; no live records.
 
 All document/API/assets requests are intercepted. This demonstrates rendering,
 not HTTPS authorization, a live backend, native capture or human acceptance.
@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -20,8 +21,10 @@ STAMP = '2026-12-01T10:00:00.000000Z'
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--expected-manifest', required=True)
+    parser.add_argument('--package-version', required=True)
     parser.add_argument('--assets', type=Path, required=True); parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    assert re.fullmatch(r'0\.1\.0~dev[0-9]{8}\.[0-9]{1,4}', args.package_version)
     assert os.getuid() != 0 and os.getuid() == os.geteuid()
     fields = dict(line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
     assert fields['NoNewPrivs'].strip() == '1' and all(int(fields[k], 16) == 0 for k in ('CapInh', 'CapPrm', 'CapEff', 'CapBnd', 'CapAmb'))
@@ -57,7 +60,7 @@ def main():
     view = InvestigationView(process, context)
     work = Path(tempfile.mkdtemp(prefix='context-search-portfolio.', dir=dev.private_dir(args.output.absolute())))
     home = work/'home'; home.mkdir(mode=0o700); checks = {}; images = []; browser = None; requests = []; mode = {'locked': False}
-    report = dict(result='running', synthetic_only=True, package_assets='0.1.0~dev20261203.87', source_manifest=args.expected_manifest)
+    report = dict(result='running', synthetic_only=True, package_assets=args.package_version, source_manifest=args.expected_manifest)
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch_persistent_context(str(home/'profile'), executable_path='/opt/hids-browser/chrome', headless=True,
@@ -96,7 +99,7 @@ def main():
             section = page.get_by_role('region', name='Search included context observations', exact=True)
             expect(section).to_contain_text('4 matching samples out of 4 included samples')
             expect(section).to_contain_text('shortened to its limits')
-            capture('01-synthetic-search-snapshot', section, 'Actual .87 UI, entirely fictional data: all four included samples, applied filters, bounded/truncated snapshot and no actor or safety verdict. Rendering only; not native capture or authentication proof.')
+            capture('01-synthetic-search-snapshot', section, f'Actual {args.package_version} UI, entirely fictional data: all four included samples, applied filters, bounded/truncated snapshot and no actor or safety verdict. Rendering only; not native capture or authentication proof.')
             checks['included_slice_and_truncation_visible'] = True
             real = section.get_by_label('Sampled real UID', exact=True)
             executable = section.get_by_label('Executable availability', exact=True)
@@ -123,7 +126,7 @@ def main():
             capture('05-synthetic-zero-is-not-unavailable', section, 'Fictional UID0 plus denied-executable query has no match: a denied real UID cannot equal zero. No-match is not a safety or collection-completeness verdict.')
             checks['unavailable_not_zero_and_no_match_not_safety'] = True
             page.get_by_role('button', name='Log out', exact=True).click(); expect(page.get_by_test_id('status')).to_have_text('Locked'); expect(workspace).to_have_count(0)
-            capture('06-synthetic-locked', page, 'Fictional logout rendering removes filters and results. Separate .87 installed HTTPS receipts establish scoped authentication behavior; this image does not.')
+            capture('06-synthetic-locked', page, 'Fictional logout rendering removes filters and results. Scoped authentication is tested separately; this image does not prove it.')
             checks.update(logout_removes_filters_and_results=True, only_intercepted_routes_used=all(p.startswith(('/v0/', '/assets/')) or p=='/' for p in requests), six_private_captures=len(images)==6)
             assert all(checks.values()); report.update(result='passed', checks=checks, images=images)
     except Exception as exc:
