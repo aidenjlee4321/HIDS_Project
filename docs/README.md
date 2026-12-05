@@ -1,5 +1,7 @@
 # Portfolio entry points
 
+[Installer-test evidence follow-up: bounded failure receipts, fresh/upgrade acceptance and an honest unresolved anomaly](validation/installer-failure-diagnostics.md).
+
 [Reliability preflight follow-up: refuse an exhausted page budget before any workload or source start](validation/reliability-capacity-preflight.md).
 
 [Extra-development full regression and Ubuntu acceptance pass: merge-readiness evidence, retained capacity finding and exact restoration](validation/extra-development-merge-readiness92.md).

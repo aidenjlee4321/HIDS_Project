@@ -9,6 +9,7 @@ import shutil
 import signal
 import socket
 import ssl
+import stat
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,53 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def command(*args,**kw):return subprocess.run(list(map(str,args)),check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=40,**kw)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def package_failure_diagnostics(error, initial=None, *, root=Path('/')):
+    """Bounded test metadata only; never read account secrets or product data."""
+    roles=('hids-ingest','hids-process','hids-journal')
+    result={}
+    def metadata(name,limit):
+        path=root/name;info=path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_size>limit:raise ValueError('metadata_file_refused')
+        with path.open('rb') as stream:raw=stream.read(limit+1)
+        if len(raw)>limit:raise ValueError('metadata_file_refused')
+        return raw.decode('utf-8',errors='replace')
+    # Only the fixed first dpkg invocation's output is included. Exceptions
+    # from later helpers may carry unrelated output and are not copied here.
+    if initial is None and isinstance(error,subprocess.CalledProcessError) and error.cmd==['/usr/bin/dpkg','-i','/input.deb']:
+        initial=error
+    if initial is not None:
+        log=dict(returncode=initial.returncode)
+        for name in ('stdout','stderr'):
+            value=getattr(initial,name,None) or ''
+            if isinstance(value,bytes):value=value.decode('utf-8',errors='replace')
+            log[name+'_tail']=value[-4096:];log[name+'_truncated']=len(value)>4096
+        result['initial_install']=log
+    for name,limit in (('etc/passwd',65536),('etc/nsswitch.conf',65536),('var/lib/dpkg/status',8*1024*1024)):
+        try:
+            value=metadata(name,limit)
+            if name=='etc/passwd':
+                names={line.partition(':')[0] for line in value.splitlines()}
+                result['local_roles_present']={role:role in names for role in roles}
+            elif name=='etc/nsswitch.conf':
+                result['nss_lookup_config']=[line.split('#',1)[0].strip()[:256] for line in value.splitlines() if line.startswith(('passwd:','group:'))][:2]
+            else:
+                record=next((p for p in value.split('\n\n') if p.startswith('Package: hids-development\n')),'')
+                result['package_status']={k:v.strip()[:256] for line in record.splitlines() for k,sep,v in [line.partition(':')] if sep and k in ('Status','Version')}
+        except (OSError,ValueError) as exc:result[name+'_error_type']=type(exc).__name__
+    try:
+        info=(root/'var/lib/dpkg/info/hids-development.postinst').lstat()
+        result['postinst_kind']=('regular' if stat.S_ISREG(info.st_mode) else 'symlink' if stat.S_ISLNK(info.st_mode) else 'character_device' if stat.S_ISCHR(info.st_mode) else 'other')
+    except OSError as exc:result['postinst_error_type']=type(exc).__name__
+    return result
+
+
+def record_package_failure(report,error,initial):
+    # Diagnostic failure must never hide the original failed acceptance result.
+    report.update(result='failed',error_type=type(error).__name__)
+    try:report['failure_diagnostics']=package_failure_diagnostics(error,initial)
+    except Exception as exc:report['diagnostic_error_type']=type(exc).__name__
 
 
 def installer_conflict_checks():
@@ -172,7 +220,7 @@ def inside(work,artifact,upgrade=None):
     for name in list(sys.modules):
         if name in ('api','engine') or name.startswith(('api.','engine.')):del sys.modules[name]
     sys.path[:]=[p for p in sys.path if p not in (str(ROOT),str(ROOT/'tests/unit'))]
-    checks={};report=dict(result='running',checks=checks)
+    checks={};report=dict(result='running',checks=checks);first=None
     try:
         first=command('/usr/bin/dpkg','-i','/input.deb');Path('/tmp/install.log').write_text(first.stdout+first.stderr)
         checks['fresh_install_configured']=True
@@ -317,8 +365,8 @@ store.interval(v["interval"],v["producer"]);print("ready",flush=True);sys.stdin.
         report['result']='passed' if all(checks.values()) else 'failed'
     except Exception as e:
         import traceback;traceback.print_exc(file=sys.stderr)
-        if isinstance(e,subprocess.CalledProcessError):print(e.stderr[-4000:],file=sys.stderr)
-        report.update(result='failed',error_type=type(e).__name__)
+        if isinstance(e,subprocess.CalledProcessError):print((e.stderr or '')[-4000:],file=sys.stderr)
+        record_package_failure(report,e,first)
     print(json.dumps(report),flush=True);return 0 if report['result']=='passed' else 1
 
 

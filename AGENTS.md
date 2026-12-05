@@ -1,3 +1,26 @@
+December5 installer-test failure diagnostics are verified and approved for publication:
+[scope, exact proof and unresolved historical anomaly](docs/validation/installer-failure-diagnostics.md).
+After published640af38, test-only diagnostics retain bounded first-dpkg stdout/
+stderr plus selected role-presence/status/NSS/file-kind metadata when namespace
+acceptance fails. No installer/account/resolver/product/rights/limit change.
+Seven new regressions and all933 Ubuntu Python tests passed. Existing .92 fresh19
+and .91-to-.92 upgrade21 passed in private copy-on-write roots; a deliberately
+injected post-install KeyError remained failed and passed8 diagnostic assertions.
+All2463 protected host files and original .60 final25/all22 installers remained
+intact. The separate .92 VM stayed stopped; no real collection or host upgrade.
+Original missing-role anomaly is NOT fixed/reproduced: old initial output was
+lost, and the injected case has different account/postinst evidence. Keep all
+old failures; do not apply speculative installer/NSS workarounds or claim closure.
+Tests remain excluded from Copilot packets. A573-byte source-free generic question
+returned no checklist/code review and is not counted as validation; no excluded
+test code, native records, private logs or credentials were sent. Unit/namespace/
+preservation checks verify this increment. The owner subsequently answered
+“continue” to the exact five-file commit/push request for HIDS_Project on
+extra-development. This checkpoint publication is approved; do not re-request it.
+Verify actual Git/remote refs for completion. No main update is authorized.
+Main remains6d1dc52 and capacity checkpoint640af38 is already pushed/verified;
+never re-request those completed approvals. All13 feature/release gates remain.
+
 December5 harness-only capacity preflight follow-up is tested/reviewed and approved for publication:
 [scope, pins, read-only refusal proof and completed review](docs/validation/reliability-capacity-preflight.md).
 On extra-development after published6d1dc52, the runner now checks each existing
