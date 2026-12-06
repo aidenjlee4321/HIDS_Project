@@ -1,10 +1,10 @@
 # Portfolio review handoff
 
-Updated December5,2026. The [private .97 recovery check](validation/saved-view-recovery97.md)
+Updated December5,2026. The [private .98 detail validation](validation/context-detail98.md)
 now supplies the current isolated candidate; original Linux2 remains `.60`.
-Current retry/fault checks and exact pins are in that record. The prepared media
+Current detail/fault checks and exact pins are in that record. The prepared media
 and failed fixture-dependent walkthrough remain pinned to `.94`; that unavailable
-walkthrough was not repeated as a `.97` acceptance pass. Prepared fictional
+walkthrough was not repeated as a `.98` acceptance pass. Prepared fictional
 material is the current search-presentation route.
 Personal rehearsal, original-build promotion and media publication remain separate.
 Start with the
@@ -12,7 +12,7 @@ Start with the
 [two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
 
 The owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
-first passed in optional .87; the isolated VM has since advanced to .97. Original .60 and
+first passed in optional .87; the isolated VM has since advanced to .98. Original .60 and
 the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
 menu15 retains its old rights. No .87 media/publication or original promotion follows.
 
@@ -47,7 +47,7 @@ separately. No dependency, installed demonstration track or release status chang
 | Track | Artifact and retained state | Intended presentation |
 | --- | --- | --- |
 | Preserved `.60` | `0.1.0~dev20261129.60`; SHA256 `086d7b2a08fd54f27b26900f173470030d216055ef6f45994524dcd268afdc1b`; original Linux2 and all22 installers intact | Existing saved process/SSH/Audit/finding demonstration and private captioned 2:20 automated video |
-| Current private `.97` | `0.1.0~dev20261205.97`; SHA256 `da4996916db7df36a7e3d224940b70736015958966ce416bb3a8a0936f9d94e3`; isolated acceptance VM | Same frozen-view collection/access with manual page retry and tested failure isolation; .94 fictional media remain separately pinned, retained process store is full |
+| Current private `.98` | `0.1.0~dev20261205.98`; SHA256 `8ecf6aeb9cdbd2daa13517bcf25af6e52b675330e59cf6c92dfde3ce0b6a9e0b`; isolated acceptance VM | Same frozen-view collection/access with manual page retry, defensive sample-detail checks and tested failure isolation; .94 fictional media remain separately pinned, retained process store is full |
 | Historical `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; installer/media retained | Original observation figures and pinned casebook; not the currently installed isolated version |
 
 No new package was built for the earlier December3 documentation/media step. The checkout's

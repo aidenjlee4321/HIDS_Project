@@ -2,7 +2,7 @@ import {FrozenPageRecovery} from './frozen_page_recovery';
 import React,{useEffect,useRef,useState} from 'react';
 import type {SessionClient} from './session_client';
 import {displayTime} from './record_presentation';
-import {contextPage,contextDuration,contextReason,contextOutcome} from './process_context_data';
+import {contextPage,contextDuration,contextReason,contextOutcome,contextDetail} from './process_context_data';
 import {ObservationGuide} from './observation_guide';
 export function ProcessContext({session,generation}:{session:SessionClient;generation:number}){
  const [page,setPage]=useState<any>(),[detail,setDetail]=useState<any>(),[summary,setSummary]=useState<any>();
@@ -38,14 +38,14 @@ export function ProcessContext({session,generation}:{session:SessionClient;gener
   return()=>{++serial.current;};
  },[generation]);
  useEffect(()=>{if(detail&&(document.activeElement===document.body||document.activeElement===origin.current)){panel.current?.focus({preventScroll:true});panel.current?.scrollIntoView({block:'start'});}},[detail]);
+ useEffect(()=>{if(error&&!busy&&origin.current?.isConnected&&(document.activeElement===document.body||document.activeElement===origin.current))origin.current.focus();},[error,busy]);
  async function show(key:string,button:HTMLButtonElement){
   const id=++serial.current,requestIntent=++intent.current;origin.current=button;setDetail(undefined);setBusy(true);setError(false);
   try{
    const result=await session.fetchProtected('/v0/process-context/samples/'+key);
    if(id!==serial.current||requestIntent!==intent.current||!active())return;
    if(!result||result.generation!==generation)throw new Error();
-   const v=result.data as any;
-   if(v?.available!==false&&(v?.sample_id!==key||v?.envelope?.historical_event_association!=='unverified'||v?.executable_display?.encoding!=='escaped_bytes'||!(v.executable_display.text===null||typeof v.executable_display.text==='string'&&/^[ -~]{0,16380}$/.test(v.executable_display.text))))throw new Error();
+   const v=contextDetail(result.data,key);
    setDetail(v);
   }catch{if(id===serial.current&&active())setError(true);}
   finally{if(id===serial.current&&active())setBusy(false);}

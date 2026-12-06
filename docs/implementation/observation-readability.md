@@ -1,6 +1,6 @@
 # Observation readability and keyboard navigation
 
-December 2–3, 2026, Pacific. Priority 2 of the
+December 2–5, 2026, Pacific. Priority 2 of the
 [limitation plan](product-utility-roadmap.md#current-limitation-priorities), after
 checkpoint `8a5220a` was committed and pushed to `extra-development` with the
 owner's approval. `main` and original Linux 2 `.60` remain unchanged.
@@ -28,6 +28,19 @@ control or new authorization. Existing grants, bounds and privacy decisions stay
 - Collapsed guides explain these times and the existing close/reopen workflow.
   Reopening chooses the named saved-view action, not a collection action, and
   requires fresh root/sudo authorization. Pagination does not refresh a snapshot.
+
+## Defensive detail handling
+
+Existing sampled-context and investigation detail replies are checked before
+nested values reach the interface. Selected/envelope sample IDs, request IDs and
+numeric primitives, lossless monotonic/witness values, availability states and
+withheld/observed dispositions must agree with the existing display contract.
+Malformed replies show the existing unavailable message; they do not supply
+invented user values or remove the valid list. A same-session selection can retry.
+Standalone error completion returns focus to its row only when focus has not moved
+elsewhere. These are defensive client checks, not a replacement for the backend's
+full native validator or a new historical-actor claim.
+[Scoped validation](../validation/context-detail98.md).
 
 ## Keyboard and state handling
 

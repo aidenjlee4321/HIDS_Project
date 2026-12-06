@@ -20,7 +20,7 @@ def main():
     from api.context_view import ContextView
     dev.verify(ROOT,args.expected_manifest);raw,selected=rows();view=ContextView(raw,selected,mode='synthetic')
     work=Path(tempfile.mkdtemp(prefix='context-browser.',dir=dev.private_dir(args.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
-    checks={};report={};context=None;requests=[];page_requests=[];mode=dict(scope='dashboard:read',summary_failed=False,unavailable=False,denied=False,page_fault='none');stage='setup'
+    checks={};report={};context=None;requests=[];page_requests=[];mode=dict(scope='dashboard:read',summary_failed=False,unavailable=False,denied=False,page_fault='none',detail_fault='none');stage='setup'
     try:
         with sync_playwright() as pw:
             context=pw.chromium.launch_persistent_context(str(home/'profile'),executable_path='/opt/hids-browser/chrome',headless=True,chromium_sandbox=True,viewport=dict(width=1100,height=800),env=dict(os.environ,HOME=str(home),XDG_DATA_HOME=str(home/'.local/share'),XDG_CONFIG_HOME=str(home/'.config'),XDG_CACHE_HOME=str(home/'.cache')))
@@ -45,7 +45,16 @@ def main():
                      value=view.page('process-context','B'*43,url.query[7:] if url.query else None)
                      if mode['page_fault']=='invalid':value['format']='invalid'
                      return r.fulfill(json=value)
-                    if path.startswith('/v0/process-context/samples/'):return r.fulfill(json=view.detail('process-context',path.rsplit('/',1)[-1]))
+                    if path.startswith('/v0/process-context/samples/'):
+                        value=view.detail('process-context',path.rsplit('/',1)[-1]);e=value['envelope'];fault=mode['detail_fault']
+                        if fault=='identity':e['sample_id']='ffffffff-ffff-4fff-8fff-ffffffffffff'
+                        if fault=='witness':e['witness']['before_ticks']={'invalid':'shape'}
+                        if fault=='uid':e['fields']['real_uid']['value']={'invalid':'shape'}
+                        if fault=='cause':e['cause']['pid']={'invalid':'shape'}
+                        if fault=='state':e['fields']['executable']['state']='__proto__'
+                        if fault=='withheld':e['outcome']='changed'
+                        if fault=='overflow':e['timing']['begin_ns']='18446744073709551616'
+                        return r.fulfill(json=value)
                 return r.fulfill(status=404,json=dict(error='unavailable'))
             context.route('**/*',route)
             context.add_init_script('(()=>{const real=window.fetch.bind(window);window.hidsPageDelay=false;window.hidsPageWaiting=false;window.fetch=async(...args)=>{const response=await real(...args);if(window.hidsPageDelay&&String(args[0]).split(\'?\')[0]==="/v0/process-context/samples"){window.hidsPageDelay=false;const text=await response.text();window.hidsPageWaiting=true;await new Promise(resolve=>window.hidsPageRelease=resolve);return new Response(text,{status:response.status,headers:response.headers});}return response;};})();')
@@ -54,6 +63,19 @@ def main():
             def open_session():page.goto('https://hids-context.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized')
             open_session();checks['old_scope_has_no_context_ui_or_fetch']=page.locator('#sampled-context').count()==0 and not any(path.startswith('/v0/process-context') for path in requests)
             mode['scope']='process-context:read';open_session();section=page.get_by_role('region',name='Sampled process context',exact=True);buttons=section.locator('ul button');expect(buttons).to_have_count(20)
+            stage='detail_validation';page_errors=[];page.on('pageerror',lambda error:page_errors.append(type(error).__name__));report['detail_fault_observations']={}
+            for fault in ('identity','witness','uid','cause','state','withheld','overflow'):
+                mode['detail_fault']=fault;open_session();expect(buttons).to_have_count(20);before_errors=len(page_errors);buttons.first.click();rejected=False
+                try:expect(section.get_by_text('This request could not be completed.',exact=False)).to_be_visible(timeout=1500);rejected=True
+                except AssertionError:pass
+                report['detail_fault_observations'][fault]=dict(detail_rendered=page.get_by_role('region',name='Selected sampled context',exact=True).count()>0,page_error_seen=len(page_errors)>before_errors)
+                checks['malformed_detail_'+fault+'_rejected']=rejected and buttons.count()==20 and page.get_by_test_id('status').inner_text()=='Authorized' and len(page_errors)==before_errors
+                if rejected:
+                    expect(buttons.first).to_be_focused();auths=requests.count('/v0/auth/redeem');mode['detail_fault']='none';buttons.first.focus();page.keyboard.press('Enter');fixed=page.get_by_role('region',name='Selected sampled context',exact=True);expect(fixed).to_be_focused();fixed.get_by_role('button',name='Back to sample row',exact=True).click();expect(buttons.first).to_be_focused();assert requests.count('/v0/auth/redeem')==auths
+            mode['detail_fault']='witness';open_session();expect(buttons).to_have_count(20);page.evaluate('window.hidsDelay=true;window.hidsWaiting=false');buttons.first.click();page.wait_for_function('window.hidsWaiting===true');logout=page.get_by_role('button',name='Log out',exact=True);logout.focus();page.evaluate('window.hidsRelease();window.hidsDelay=false');
+            if all(v for k,v in checks.items() if k.startswith('malformed_detail_')):
+                expect(section.get_by_text('This request could not be completed.',exact=False)).to_be_visible();expect(logout).to_be_focused();checks['invalid_detail_preserves_newer_focus_and_same_session_retry']=True
+            mode['detail_fault']='none';open_session();expect(buttons).to_have_count(20)
             stage='page_recovery'
             recovery_nav=section.get_by_role('navigation',name='Sampled context pages',exact=True)
             for fault in ('unavailable','invalid'):

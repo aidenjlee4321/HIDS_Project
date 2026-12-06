@@ -9,29 +9,29 @@ reference, not a startup requirement. Newer explicit owner decisions remain vali
 ## Current work and checkpoint
 
 Portfolio-presentable engineering is the priority; general product release is
-later. Last runtime/code checkpoint **`28554bb`** (.95 recovery) is owner-approved,
-pushed and remotely verified on `extra-development`. Earlier `.93` `28699e2` and
-`.94` `217419b` publication is also complete. Main was verified at **`6d1dc52`**;
-there is no new main-promotion approval. Read actual Git refs/status before claiming
-publication is pending or complete; later documentation-only commits may follow.
-Do not re-request completed checkpoint approvals from older pre-publication text.
+later. Last runtime/code checkpoint **`5cf5d2c`** (`.97` saved-view recovery) is
+owner-approved, pushed and remotely verified on `extra-development`. Earlier `.95`
+`28554bb` and documentation `48846d9` publication is complete. Main remains
+**`6d1dc52`**; there is no new main-promotion approval. Read actual Git refs/status
+before claiming publication is pending or complete. Do not re-request completed
+checkpoint approvals from older pre-publication text.
 
-The current private candidate is **`.97`**, with broader existing-list recovery
-and SSH finding metadata checks; its next commit/push needs exact approval.
-[Scoped evidence](validation/saved-view-recovery97.md) retains the failed `.96`
-navigation test and the corrected final run. The [instruction/handoff consolidation](validation/context-handoff-consolidation.md)
-is documentation-only: no runtime, installer, collection or VM change. Use the
-latest user request to choose work; archived pending-action text is not a current
-task. Each next specific commit/push retains its standing approval requirement.
+The current private candidate is **`.98`**, adding defensive checks for existing
+sample-detail responses and same-session keyboard recovery. Its own next
+commit/push needs exact approval. [Scoped evidence](validation/context-detail98.md)
+retains the `.97` malformed-response reproduction and final passing checks.
+The [instruction/handoff consolidation](validation/context-handoff-consolidation.md)
+adds no runtime, collection or VM rights. Archived pending-action text is not a
+current task; each next specific commit/push retains its standing requirement.
 
 ## What works and what was tested
 
 | Track | Current retained state and evidence |
 | --- | --- |
 | Original Linux2 | Preserved `.60`; real history/keys, empty choices v2/revision26 and all22 installers intact. Existing private automated recording remains .60 |
-| Isolated acceptance VM | Private `.97` installed; final preservation/shutdown recorded in scoped evidence. Package SHA256 `da4996916db7df36a7e3d224940b70736015958966ce416bb3a8a0936f9d94e3` |
-| Latest runtime checks | [.97 evidence](validation/saved-view-recovery97.md):939 Python,86 client/17 dashboard, fresh19/upgrade21, actual upgrade/search8+10, ten synthetic phases, guest12/original25 preservation |
-| Explicit reuse | Native28 stays pinned to `.93`, reused after65 required native inputs match. No fresh .97 native collection/M3 fault ladder/reliability matrix/reboot experiment |
+| Isolated acceptance VM | Private `.98` installed; final preservation/shutdown recorded in scoped evidence. Package SHA256 `8ecf6aeb9cdbd2daa13517bcf25af6e52b675330e59cf6c92dfde3ce0b6a9e0b` |
+| Latest runtime checks | [.98 evidence](validation/context-detail98.md):939 Python,92 client/17 dashboard,13 server-projection compatibility cases, fresh19/upgrade21, actual upgrade/search8+10, ten synthetic phases, guest12/original25 preservation |
+| Explicit reuse | Native28 stays pinned to `.93`, reused after65 required native inputs match. No fresh .98 native collection/M3 fault ladder/reliability matrix/reboot experiment |
 | Prepared presentation | [.94](validation/usability94.md) six inspected fictional images and checked offline HTML story; earlier .60/.85/.87/.93 media keep their original labels. No public media/download release |
 
 The program has authorized process lifecycle storage, optional SSH source and
@@ -42,7 +42,9 @@ and clears stale rows after failure; it does not refresh or widen the snapshot.
 `.97` extends manual recovery to legacy process/Audit/finding lists and standalone
 context/SSH lists; failed continuations label their retained last-valid page. SSH
 finding metadata must validate before counts display. CE-3A retains its `.95`
-clear-on-failure behavior. Use the [capability matrix](PORTFOLIO_CAPABILITIES.md) for exact claims and limits.
+clear-on-failure behavior. `.98` validates the existing sample-detail projection
+before either view renders it; malformed replies do not supply identity values.
+Use the [capability matrix](PORTFOLIO_CAPABILITIES.md) for exact claims and limits.
 
 ## Remaining limitations and retained failures
 
@@ -51,7 +53,7 @@ clear-on-failure behavior. Use the [capability matrix](PORTFOLIO_CAPABILITIES.md
   reset, substitute or prune these stores, or raise limits to manufacture a pass.
 - The [.94 retained-event walkthrough](validation/usability94.md) stays failed:
   controlled sample unavailable within128 events/15 examined samples. It was not
-  rerun/relabelled in .97. The separate failed .94 page-recovery reproduction is
+  rerun/relabelled in .98. The separate failed .94 page-recovery reproduction is
   preserved; .95 passes that simulated failure/retry case.
 - Earlier installer missing-role anomaly stays unexplained; later unchanged passes
   and injected diagnostic tests do not fix/reproduce it. [Evidence](validation/installer-failure-diagnostics.md).
@@ -72,7 +74,7 @@ existing guarded copy-on-write installation tests rather than upgrading the host
 or activating optional context there. The isolated HIDS Context Acceptance UUID
 `D09C0455-4680-43B2-8CE3-89606AD4673C` uses2CPUs/2048MiB/HVF and existing
 `kernel-irqchip=off`, with no display/directory/clipboard/USB sharing. Current private lab/work budget remains12GiB; the final measured size is in the
-[.97 evidence](validation/saved-view-recovery97.md); recheck before further VM work. Preserve
+[.98 evidence](validation/context-detail98.md); recheck before further VM work. Preserve
 its identity guards and current settings.
 Use existing authorized access/pinned host keys; keep credentials outside source,
 arguments and logs. No new CA/global browser trust; existing leaf-only private

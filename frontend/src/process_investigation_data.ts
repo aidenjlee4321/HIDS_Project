@@ -1,3 +1,4 @@
+import {contextDetail} from './process_context_data.ts';
 export const investigationPrefix='/v0/process-investigation';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const opaque=/^[A-Za-z0-9_-]{1,512}$/;
@@ -26,12 +27,8 @@ export function investigationDetail(v:any,kind:string,key:string){
   investigationPage({format:'hids.process.investigation-view/1',view_id:'0'.repeat(32),kind:'events',items:[v],next_cursor:null},'events');
   if(typeof v.envelope?.native?.timestamp_ns!=='string'||!/^\d{1,20}$/.test(v.envelope.native.timestamp_ns)||v.envelope.native.tgid!==v.pid||v.envelope.native.tid!==v.tid||v.event_id!==key||v.envelope?.event_id!==key||v.sample_list_path!==investigationPrefix+'/events/'+key+'/samples'||v.parent_number_group!==null&&!opaque.test(v.parent_number_group))throw new Error('invalid dossier');
  }else if(kind==='samples'){
-  if(v.sample_id!==key||v.envelope?.sample_id!==key||v.envelope?.historical_event_association!=='unverified'||v.linked_event_id!==null&&!uuid.test(v.linked_event_id)||v.executable_display?.encoding!=='escaped_bytes'||!(v.executable_display.text===null||typeof v.executable_display.text==='string'&&/^[ -~]{0,16380}$/.test(v.executable_display.text)))throw new Error('invalid observation');
-  const e=v.envelope;
-  if(!uuid.test(e.cause?.event_id)||typeof e.timing?.begin_at!=='string'||e.timing.begin_at.length>64||typeof e.timing?.end_at!=='string'||e.timing.end_at.length>64)throw new Error('invalid sample times');
-  for(const key of ['real_uid','effective_uid'])if(e.fields?.[key]?.state==='observed'&&(!Number.isInteger(e.fields[key].value)||e.fields[key].value<0||e.fields[key].value>4294967295))throw new Error('invalid uid');
-  for(const key of ['before_ticks','after_ticks'])if(e.witness?.[key]!==null&&(typeof e.witness?.[key]!=='string'||!/^\d{1,20}$/.test(e.witness[key])))throw new Error('invalid witness');
-  if(e.witness?.ticks_per_second!==null&&(!Number.isInteger(e.witness?.ticks_per_second)||e.witness.ticks_per_second<1||e.witness.ticks_per_second>1000000))throw new Error('invalid frequency');
+  contextDetail(v,key);
+  if(v.linked_event_id!==null&&!uuid.test(v.linked_event_id))throw new Error('invalid linked event');
  }else if(kind==='groups'){
   investigationPage({format:'hids.process.investigation-view/1',view_id:'0'.repeat(32),kind:'groups',items:[v],next_cursor:null},'groups');if(v.handle!==key)throw new Error('invalid number group');
  }else throw new Error('invalid detail kind');

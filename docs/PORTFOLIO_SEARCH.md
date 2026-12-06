@@ -1,6 +1,6 @@
 # A two-minute context-search story
 
-Updated December5,2026, Pacific. Prepared presentation **.94**; the isolated VM has since advanced to `.97`. Private review materials only.
+Updated December5,2026, Pacific. Prepared presentation **.94**; the isolated VM has since advanced to `.98`. Private review materials only.
 [Capability matrix](PORTFOLIO_CAPABILITIES.md) ·
 [Implementation acceptance](validation/context-search-acceptance.md) ·
 [Current capture status/provenance](validation/usability94.md) ·
@@ -23,7 +23,7 @@ or scripts; it is an image-led rehearsal rather than the authenticated applicati
 The private `demo-manifest.json` identifies its reviewed file and checksum.
 
 The original Linux2 .60 remains the existing interactive demonstration track.
-The isolated .97 VM has no desktop/display, and its retained process store is full.
+The isolated .98 VM has no desktop/display, and its retained process store is full.
 Automated browser acceptance does not make a local guest GUI or human walkthrough
 ready. Do not add a display, change trust/network settings, install another build over .60
 or use an unprepared live browser route to perform

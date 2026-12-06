@@ -11,9 +11,9 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 ## Current presentation tracks — December 5, 2026
 
 Use the [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) before choosing a
-claim. Original **`.60`** remains preserved on Linux2. Private **`.97`** is the
-current isolated acceptance candidate, adding manual retry of the same frozen page.
-[Recovery checks and pins](validation/saved-view-recovery97.md). The prepared search story
+claim. Original **`.60`** remains preserved on Linux2. Private **`.98`** is the
+current isolated acceptance candidate, validating existing sample details and keeping manual frozen-page retry.
+[Recovery checks and pins](validation/context-detail98.md). The prepared search story
 remains pinned to [.94 media](validation/usability94.md).
 
 - **Baseline story:** existing private 2:20 `.60` recording of saved controlled
@@ -45,7 +45,7 @@ promotion and media publication remain separate. See [review handoff](PORTFOLIO_
 
 ## Earlier observation walkthrough — .85 reference, about two minutes
 
-This is the preserved .85 reference script. The isolated VM now has .97 and no
+This is the preserved .85 reference script. The isolated VM now has .98 and no
 display; automated browser acceptance is not a ready human guest desktop. The
 [current .94 image-led storyboard](PORTFOLIO_SEARCH.md) can be reviewed without
 new collection or browser configuration. A live version of this reference route

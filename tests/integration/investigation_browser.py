@@ -14,7 +14,7 @@ def main():
     from api.investigation_view import InvestigationView,PREFIX
     dev.verify(ROOT,a.expected_manifest);process,context=fixture(change=lambda v,r:v['cause'].update(tid=43) if r['ordinal']==25 else v['cause'].update(event_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') if r['ordinal']==24 else None);process.truncated=True;view=InvestigationView(process,context);partial=InvestigationView(process,None)
     work=Path(tempfile.mkdtemp(prefix='investigation-browser.',dir=dev.private_dir(a.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
-    checks={};stage='setup';browser=None;requests=[];mode=dict(scope='dashboard:read',denied=False,partial=False,fail_page=False)
+    checks={};stage='setup';browser=None;requests=[];mode=dict(scope='dashboard:read',denied=False,partial=False,fail_page=False,detail_fault='none')
     try:
         with sync_playwright() as pw:
             browser=pw.chromium.launch_persistent_context(str(home/'profile'),executable_path='/opt/hids-browser/chrome',headless=True,chromium_sandbox=True,viewport=dict(width=1100,height=800),env=dict(os.environ,HOME=str(home),XDG_DATA_HOME=str(home/'.local/share'),XDG_CONFIG_HOME=str(home/'.config'),XDG_CACHE_HOME=str(home/'.cache')))
@@ -40,6 +40,15 @@ def main():
                 elif parts[0]=='events' and parts[2]=='samples':value=current.page('event-samples',token,key=parts[1])
                 elif parts[0]=='groups' and parts[2]=='events':value=current.page('group-events',token,key=current.group_number(parts[1],token))
                 else:return r.fulfill(status=404,json=dict(error='unavailable'))
+                if len(parts)==2 and parts[0]=='samples':
+                    e=value['envelope'];fault=mode['detail_fault']
+                    if fault=='identity':e['sample_id']='ffffffff-ffff-4fff-8fff-ffffffffffff'
+                    if fault=='witness':e['witness']['before_ticks']={'invalid':'shape'}
+                    if fault=='uid':e['fields']['real_uid']['value']={'invalid':'shape'}
+                    if fault=='cause':e['cause']['pid']={'invalid':'shape'}
+                    if fault=='state':e['fields']['executable']['state']='__proto__'
+                    if fault=='withheld':e['outcome']='changed'
+                    if fault=='overflow':e['timing']['begin_ns']='18446744073709551616'
                 return r.fulfill(json=value)
             browser.route('**/*',route)
             browser.add_init_script('''(()=>{const real=window.fetch.bind(window);window.hidsDelay=false;window.hidsWaiting=false;window.hidsDelayPage=false;window.hidsPageWaiting=false;window.fetch=async(...args)=>{const r=await real(...args);if(window.hidsDelayPage&&String(args[0]).startsWith('/v0/process-investigation/page?')){const text=await r.text();window.hidsPageWaiting=true;await new Promise(resolve=>window.hidsReleasePage=resolve);return new Response(text,{status:r.status,headers:r.headers});}if(window.hidsDelay&&/^\\/v0\\/process-investigation\\/events\\/[^/]+$/.test(String(args[0]))){const text=await r.text();window.hidsWaiting=true;await new Promise(resolve=>window.hidsRelease=resolve);return new Response(text,{status:r.status,headers:r.headers});}return r;};})();''')
@@ -59,6 +68,11 @@ def main():
             stage='event_dossier';row=buttons.last;row.focus();page.keyboard.press('Enter');panel=page.get_by_role('region',name='Selected investigation record',exact=True);expect(panel).to_be_focused();expect(panel).to_contain_text('18446744073709551615');expect(panel).to_contain_text('Reported process / thread');expect(panel).to_contain_text('Activity wall time');checks['keyboard_event_and_lossless_time_roles']=True
             samples=panel.locator('ul button');expect(samples).to_have_count(20);samples.first.focus();page.keyboard.press('Enter');expect(panel).to_contain_text('Historical event association: Unverified');expect(panel).to_contain_text('\\xff\\x0a\\x1b');expect(panel).to_contain_text('Sampled real numeric UID');expect(panel).to_contain_text('Sample received by HIDS');expect(panel).to_contain_text('Monotonic sampling duration');checks['sample_card_and_hostile_bytes_are_not_actors']=page.locator('img').count()==0 and not page.evaluate('window.hidsInjected===true')
             panel.get_by_role('button',name='Back to prior observation',exact=True).click();expect(panel).to_be_focused();panel.get_by_role('button',name='Back to selected row',exact=True).click();expect(row).to_be_focused();checks['nested_and_row_focus_return']=True
+            stage='invalid_sample_details';section.get_by_role('button',name='All included samples',exact=True).click();all_samples=section.get_by_role('region',name='Context observations',exact=True);sample_buttons=all_samples.locator('ul button');expect(sample_buttons).to_have_count(20);auths=requests.count('/v0/auth/redeem')
+            for fault in ('identity','witness','uid','cause','state','withheld','overflow'):
+                mode['detail_fault']=fault;sample_buttons.first.click();expect(section.get_by_text('This view could not be opened,',exact=False)).to_be_visible();expect(panel).to_have_count(0);expect(sample_buttons).to_have_count(20);expect(page.get_by_test_id('status')).to_have_text('Authorized')
+                mode['detail_fault']='none';sample_buttons.first.focus();page.keyboard.press('Enter');expect(panel).to_be_focused();expect(panel).to_contain_text('Historical event association: Unverified');panel.get_by_role('button',name='Back to selected row',exact=True).click();expect(sample_buttons.first).to_be_focused()
+            assert requests.count('/v0/auth/redeem')==auths;checks['shared_sample_validation_rejects_malformed_details_and_recovers_without_new_authority']=True
             stage='numbers';section.get_by_role('button',name='Reported PIDs',exact=True).click();section.get_by_role('button',name='Browse reported PID 41 · 25 observations',exact=True).click();expect(panel).to_contain_text('same PID may have been reused');expect(panel.get_by_role('navigation',name='Reported PID observation pages')).to_be_visible();checks['number_navigation_does_not_create_identity']=True
             stage='parent_facts';section.get_by_role('button',name='Reported parent numbers',exact=True).click();expect(section).to_contain_text('Reported parent TGID 29 / TID 30');expect(section).to_contain_text('No matching observations in this snapshot');checks['reported_parent_fields_not_entity_edges']=True
             stage='unlinked';section.get_by_role('button',name='Unlinked samples',exact=True).click();expect(section.get_by_text('No exact match for the requesting event in this snapshot.',exact=True)).to_have_count(2);unlinked=section.get_by_role('region',name='Unlinked request observations',exact=True);unlinked.locator('ul button').first.click();expect(panel).to_contain_text('No exact match for the requesting event in this snapshot.');expect(panel.get_by_role('button',name='Open requesting event',exact=True)).to_have_count(0);panel.get_by_role('button',name='Back to selected row',exact=True).click();checks['absent_and_mismatched_requests_use_neutral_wording']=True
