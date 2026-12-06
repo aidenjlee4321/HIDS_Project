@@ -1,10 +1,10 @@
 # Portfolio capability and evidence matrix
 
 Updated December5,2026. Use this page to choose an accurate demonstration claim.
-The preserved **`.60` original Linux2** and private **`.95` isolated acceptance VM**
-are distinct installations. [Current recovery evidence](validation/recovery95.md)
+The preserved **`.60` original Linux2** and private **`.97` isolated acceptance VM**
+are distinct installations. [Current recovery evidence](validation/saved-view-recovery97.md)
 records retry/fault checks. Collection/backend bytes match `.94`; the interface
-adds manual retry of the same frozen page. Prepared `.94` media and its classified
+adds manual retry across existing frozen lists and validates SSH finding metadata. Prepared `.94` media and its classified
 fixture-unavailable failure keep their old pins.
 The retained process store is full, so use read-only or clearly fictional routes.
 No release download, original-build promotion, media publication, human rehearsal
@@ -18,12 +18,12 @@ or assistive-technology certification is implied.
 | Informational SSH watchpoint | `.60` saved manually evaluated invalid-account message | Default-off, fresh future preparation/collection/confirmed Stop/evaluation; condition is not an attack verdict or failed password check. No old-history reevaluation | [Watchpoint acceptance](validation/ssh-watchpoint-acceptance.md) |
 | Frozen history and scoped search | `.60` normal saved-history/search menu actions | Fresh root-issued session, bounded selected snapshot, separate route scopes. Paging/search is not full disk history or a live feed | [Operator guide](../packaging/DEVELOPMENT.md), [trial guide](USER_TRIAL.md) |
 | Source status / SSH capture evidence | `.60` separate freshly authorized metadata samples | 30-second freshness; saved history remains usable after status becomes stale. READY/empty history does not prove delivery or complete retention | [Capture evidence](validation/ssh-capture-evidence-acceptance.md) |
-| Later process samples | `.95` code; existing `.92` controlled intervals and fictional figures | Fixed procfs stat/status/exe reads for admitted fork/exec targets; executable bytes/numeric real/effective UID may be unavailable. No arguments/environment/cwd/account names. Historical actor association always unverified | [Approved R-04 contract](implementation/process-context-foundation-review.md), [`.92` controlled acceptance](validation/extra-development-merge-readiness92.md) |
-| Bounded context sample search | `.95`, fresh exclusive menu16/root flag | Observed real/effective numeric UID equality and executable availability, same frozen sample only. Old tokens/menu15 gain no rights; no new collection or disk history | [Approved D-SEARCH](validation/context-search-acceptance.md), [current refresh](validation/usability94.md) |
-| Request-linked process workspace | `.95`, fresh exclusive menu15 view; context-only menu14 | Event dossier, exact request links, reported PID/parent-number navigation. No durable process identity, lifetime graph, verified ancestry or new process detector | [Approved CE-3A contract](implementation/process-investigation-review.md), [workspace acceptance](validation/process-investigation-implementation.md) |
+| Later process samples | `.97` code; existing `.92` controlled intervals and fictional figures | Fixed procfs stat/status/exe reads for admitted fork/exec targets; executable bytes/numeric real/effective UID may be unavailable. No arguments/environment/cwd/account names. Historical actor association always unverified | [Approved R-04 contract](implementation/process-context-foundation-review.md), [`.92` controlled acceptance](validation/extra-development-merge-readiness92.md) |
+| Bounded context sample search | `.97`, fresh exclusive menu16/root flag | Observed real/effective numeric UID equality and executable availability, same frozen sample only. Old tokens/menu15 gain no rights; no new collection or disk history | [Approved D-SEARCH](validation/context-search-acceptance.md), [current refresh](validation/usability94.md) |
+| Request-linked process workspace | `.97`, fresh exclusive menu15 view; context-only menu14 | Event dossier, exact request links, reported PID/parent-number navigation. No durable process identity, lifetime graph, verified ancestry or new process detector | [Approved CE-3A contract](implementation/process-investigation-review.md), [workspace acceptance](validation/process-investigation-implementation.md) |
 | Readability and keyboard behavior | Historical `.85` acceptance plus current `.94` ten-phase synthetic suite and16 targeted search checks | Time roles, neutral missing/unlinked explanations, bounded paging, stale-response cancellation, focus/Back/logout and enlarged narrow layouts. Automated checks are not human/screen-reader acceptance | [`.85` readability](validation/observation-readability.md) |
-| Stop/failure/resource behavior | `.92` ten-scenario acceptance; unchanged `.95` collection/backend payload | Revocation, endpoint/worker ownership and confirmed exit, finite stores and independent optional sampling. Sampling gaps and capacity refusals remain; current full store is not another capture-ready fixture | [`.92` integration pass](validation/extra-development-merge-readiness92.md), [preflight safeguard](validation/reliability-capacity-preflight.md) |
-| Installation / upgrade | Ubuntu26.04 ARM64/Python3.14/systemd development package | `.95` isolated fresh19/upgrade21 and actual guest upgrade preserve prior data/keys/choices. Browser is a separate pinned input; no hosted artifact or Mac installer | [Installation guide](../packaging/DEVELOPMENT.md), [`.95` exact evidence](validation/recovery95.md) |
+| Stop/failure/resource behavior | `.92` ten-scenario acceptance; unchanged `.97` collection/backend payload | Revocation, endpoint/worker ownership and confirmed exit, finite stores and independent optional sampling. Sampling gaps and capacity refusals remain; current full store is not another capture-ready fixture | [`.92` integration pass](validation/extra-development-merge-readiness92.md), [preflight safeguard](validation/reliability-capacity-preflight.md) |
+| Installation / upgrade | Ubuntu26.04 ARM64/Python3.14/systemd development package | `.97` isolated fresh19/upgrade21 and actual guest upgrade preserve prior data/keys/choices. Browser is a separate pinned input; no hosted artifact or Mac installer | [Installation guide](../packaging/DEVELOPMENT.md), [`.97` exact evidence](validation/saved-view-recovery97.md) |
 | Reproducible lab demonstration | Historical `.85` casebook; current `.94` source/asset/media pins kept separately | Metadata planner executes no cases. Old casebooks are not relabelled for a new artifact. Original Linux2 installation gates stay in copy-on-write namespaces; no portability or whole-package reproducibility promise | [Recipe](../packaging/OBSERVATION_LAB.md), [current refresh](validation/usability94.md) |
 
 The strongest supported demonstration is an observed record, the exact evidence
@@ -37,5 +37,5 @@ additional approved detectors, general platform support and production release
 acceptance. Their [decision/preparation queue](implementation/product-utility-roadmap.md#work-deferred-until-owner-input)
 does not authorize implementation. Human `.60` longer-route and optional observation walkthroughs remain pending.
 The `.94` retained-event walkthrough did not find its controlled sample in the
-bounded view; that failed receipt is preserved and was not rerun for `.95`. The headless VM is
+bounded view; that failed receipt is preserved and was not rerun for `.97`. The headless VM is
 not a prepared human presentation environment.

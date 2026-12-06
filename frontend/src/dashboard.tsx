@@ -1,3 +1,4 @@
+import {FrozenPageRecovery} from './frozen_page_recovery';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SessionClient} from './session_client';
@@ -25,11 +26,11 @@ type Loaded={generation:number;data:any};
 type DetailLoaded=Loaded&{intent:number};
 const headings:Record<Family,string>={process:'process-activity',events:'audit-history',findings:'saved-findings'};
 const names:Record<Family,string>={process:'process events',events:'Audit events',findings:'findings'};
-function PageControls({family,pager,busy,error,count,navigate}:{family:Family;pager:SnapshotPages;busy:boolean;error:boolean;count?:number;navigate:(move:Move)=>void}){
+function PageControls({family,pager,busy,error,count,navigate,retry}:{family:Family;pager:SnapshotPages;busy:boolean;error:boolean;count?:number;navigate:(move:Move)=>void;retry:()=>void}){
  const state=pager.state;
  return <nav className="page-controls" aria-label={names[family]+' pages'} aria-busy={busy}>
  <p role="status">{busy?'Loading '+names[family]+'…':state.page?'Page '+state.page+' · '+count+' records on this page':'Page not loaded'}{state.page&&!busy&&count!==undefined&&count>0?' · Snapshot rows '+(state.offset+1)+'–'+(state.offset+count):''}</p>
- {error&&<p role="status">This page could not be loaded. {state.page?'The current page remains available.':'Other sections may still be available.'} Reopen with root authorization if needed.</p>}
+ {error&&<FrozenPageRecovery busy={busy} shownPage={state.page||undefined} onRetry={retry}/>}
  <div className="button-row"><button disabled={busy||!state.previous} onClick={()=>navigate('previous')}>Previous {names[family]}</button><button disabled={busy||!state.next} onClick={()=>navigate('next')}>Next {names[family]}</button></div>
  </nav>;
 }
@@ -41,39 +42,36 @@ function App(){
  const [pageBusy,setPageBusy]=useState<Record<Family,boolean>>({process:false,events:false,findings:false});
  const [pageErrors,setPageErrors]=useState<Record<Family,boolean>>({process:false,events:false,findings:false});
  const [pageFocus,setPageFocus]=useState<{family:Family;serial:number;intent:number;navigation:Element|null}>();
- const interaction=useRef(0);
+ const interaction=useRef(0),attemptedMoves=useRef<Record<Family,Move>>({process:'first',events:'first',findings:'first'});
  const accessLabel=useRef<HTMLParagraphElement|null>(null),wasAuthorized=useRef(false);
  const [status,setStatus]=useState<{generation:number;snapshot:StatusPreview;age:number;began:number}>();
  const [statusUnavailable,setStatusUnavailable]=useState(false),[statusNow,setStatusNow]=useState(0);
  const detailRequest=useRef(0),detailOrigin=useRef<HTMLButtonElement|null>(null),detailPanel=useRef<HTMLElement|null>(null);
  const current=(item:Loaded|undefined)=>view.status==='Authorized'&&item?.generation===view.generation?item.data:undefined;
- const loadPage=async(family:Family,move:Move='first')=>{
+ const loadPage=async(family:Family,move:Move='first',manual=false)=>{
   const active=session.getSnapshot();if(active.status!=='Authorized')return;
   const pager=pagers[family],generation=active.generation;
   let ticket:ReturnType<SnapshotPages['begin']>;
-  try{ticket=pager.begin(move);}catch{return;}
+  try{ticket=pager.begin(move);attemptedMoves.current[family]=move;}catch{return;}
   setPageBusy(v=>({...v,[family]:true}));setPageErrors(v=>({...v,[family]:false}));
-  const intent=move==='first'?interaction.current:++interaction.current;
+  const userNavigation=manual||move!=='first',intent=userNavigation?++interaction.current:interaction.current;
   const activeNavigation=document.activeElement?.closest('nav')??null;
   const navigation=activeNavigation?.getAttribute('aria-label')===names[family]+' pages'?activeNavigation:null;
-  if(move!=='first'){++detailRequest.current;detailOrigin.current=null;setDetail(undefined);setDetailLoading(false);}
+  if(userNavigation){++detailRequest.current;detailOrigin.current=null;setDetail(undefined);setDetailLoading(false);}
   const result=await session.fetchProtected(ticket.path),latest=session.getSnapshot();
   if(latest.status!=='Authorized'||latest.generation!==generation||!pager.current(ticket))return;
   if(!result||result.generation!==generation){
    setPageBusy(v=>({...v,[family]:false}));setPageErrors(v=>({...v,[family]:true}));
-   if(move!=='first')setPageFocus({family,serial:ticket.serial,intent,navigation});
+   if(userNavigation)setPageFocus({family,serial:ticket.serial,intent,navigation});
    return;
   }
   try{
-   if(move==='first'&&result.data&&typeof result.data==='object'&&(result.data as {available?:boolean}).available===false){
-    ({process:setProcess,events:setEvents,findings:setFindings})[family]({generation,data:{available:false}});
-   }else{
-    const data=pager.accept(ticket,result.data);if(!data)return;
-    ({process:setProcess,events:setEvents,findings:setFindings})[family]({generation,data});
-   }
+   if(result.data&&typeof result.data==='object'&&(result.data as {available?:boolean}).available===false)throw Error();
+   const data=pager.accept(ticket,result.data);if(!data)return;
+   ({process:setProcess,events:setEvents,findings:setFindings})[family]({generation,data});
   }catch{setPageErrors(v=>({...v,[family]:true}));}
   setPageBusy(v=>({...v,[family]:false}));
-  if(move!=='first')setPageFocus({family,serial:ticket.serial,intent,navigation});
+  if(userNavigation)setPageFocus({family,serial:ticket.serial,intent,navigation});
  };
  const showDetail=async(path:string,origin:HTMLButtonElement)=>{
   const request=++detailRequest.current,generation=view.generation,intent=++interaction.current;
@@ -86,7 +84,7 @@ function App(){
  useEffect(()=>{
   ++detailRequest.current;detailOrigin.current=null;setDetailLoading(false);setStatus(undefined);setStatusUnavailable(false);
   setSummary(undefined);setProcess(undefined);setEvents(undefined);setFindings(undefined);setDetail(undefined);
-  Object.values(pagers).forEach(p=>p.reset());setPageBusy({process:false,events:false,findings:false});setPageErrors({process:false,events:false,findings:false});setPageFocus(undefined);
+  attemptedMoves.current={process:'first',events:'first',findings:'first'};Object.values(pagers).forEach(p=>p.reset());setPageBusy({process:false,events:false,findings:false});setPageErrors({process:false,events:false,findings:false});setPageFocus(undefined);
   if(view.status==='Authorized')void (async()=>{
    const value=await session.fetchProtected('/v0/dashboard'),latest=session.getSnapshot();
    if(!value||value.generation!==view.generation||latest.generation!==view.generation||latest.status!=='Authorized')return;
@@ -126,15 +124,15 @@ function App(){
  {p?.available===false&&<p>Process page unavailable.</p>}
  {p?.items?.length===0&&<p>No process events in this snapshot.</p>}
  {p?.items&&<><ul className="activity-list">{p.items.map((item:any)=><li key={item.event_id}><button data-testid="process-event" disabled={pageBusy.process} onClick={event=>void showDetail('/v0/process/events/'+item.event_id,event.currentTarget)}>{processTitle(item.action,item.pid,item.tid)} · Process {item.pid}{item.pid!==item.tid?' · Thread '+item.tid:''}</button><p>Observed by HIDS: <time dateTime={item.observed_at} title={item.observed_at}>{displayTime(item.observed_at)}</time></p></li>)}</ul></>}
- {p?.available!==false&&(s?.process?.available||p)&&<PageControls family="process" pager={pagers.process} busy={pageBusy.process} error={pageErrors.process} count={p?.items?.length} navigate={move=>void loadPage('process',move)}/> }
+ {p?.available!==false&&(s?.process?.available||p)&&<PageControls family="process" pager={pagers.process} busy={pageBusy.process} error={pageErrors.process} count={p?.items?.length} navigate={move=>void loadPage('process',move)} retry={()=>void loadPage('process',attemptedMoves.current.process,true)}/> }
  <h2 id="audit-history" tabIndex={-1}>Audit execution history</h2><p>Ordered by import time, then event ID. This is not execution chronology.</p>
  {e?.available===false&&<p>Audit page unavailable.</p>}
  {e?.items?.length===0&&<p>No Audit execution events in this snapshot.</p>}
  {e?.items&&<><ul className="activity-list">{e.items.map((item:any)=><li key={item.event_id}><button data-testid="event" disabled={pageBusy.events} onClick={event=>void showDetail('/v0/history/events/'+item.event_id,event.currentTarget)}>{item.exe_preview.text}{item.exe_preview.truncated?'… (truncated)':''} · Process {item.pid} · {evaluationTitle(item.evaluation_state)}</button><p>Imported into history: <time dateTime={item.imported_at} title={item.imported_at}>{displayTime(item.imported_at)}</time></p></li>)}</ul></>}
- {e?.available!==false&&(s?.history?.available||e)&&<PageControls family="events" pager={pagers.events} busy={pageBusy.events} error={pageErrors.events} count={e?.items?.length} navigate={move=>void loadPage('events',move)}/> }
+ {e?.available!==false&&(s?.history?.available||e)&&<PageControls family="events" pager={pagers.events} busy={pageBusy.events} error={pageErrors.events} count={e?.items?.length} navigate={move=>void loadPage('events',move)} retry={()=>void loadPage('events',attemptedMoves.current.events,true)}/> }
  <h2 id="saved-findings" tabIndex={-1}>Findings</h2>{f?.items?.length===0&&<p>No findings in this snapshot. This is not a statement that the system is safe.</p>}{f?.items&&<><ul className="activity-list">{f.items.map((item:any)=><li key={item.finding_id}><button data-testid="finding" disabled={pageBusy.findings} onClick={event=>void showDetail('/v0/history/findings/'+item.finding_id,event.currentTarget)}>Informational finding</button><p>{item.explanation}</p><button disabled={pageBusy.findings} onClick={event=>void showDetail('/v0/history/events/'+item.event_id,event.currentTarget)}>Triggering event</button></li>)}</ul></>}
  {f?.available===false&&<p>Findings page unavailable. Other activity may still be available.</p>}
- {f?.available!==false&&(s?.history?.available||f)&&<PageControls family="findings" pager={pagers.findings} busy={pageBusy.findings} error={pageErrors.findings} count={f?.items?.length} navigate={move=>void loadPage('findings',move)}/> }
+ {f?.available!==false&&(s?.history?.available||f)&&<PageControls family="findings" pager={pagers.findings} busy={pageBusy.findings} error={pageErrors.findings} count={f?.items?.length} navigate={move=>void loadPage('findings',move)} retry={()=>void loadPage('findings',attemptedMoves.current.findings,true)}/> }
  {view.searchAccess&&<SnapshotSearch key={view.generation} session={session} generation={view.generation} onSelect={(path,origin)=>void showDetail(path,origin)} onInteract={()=>{++detailRequest.current;setDetail(undefined);setDetailLoading(false);detailOrigin.current=null;return ++interaction.current;}} intent={()=>interaction.current}/>}
  {view.evidenceAccess&&<SshCaptureEvidence key={view.generation} session={session} generation={view.generation}/>}
  {view.sshFindingsAccess&&<SshFindings key={'ssh-findings-'+view.generation} session={session} generation={view.generation} onInteract={()=>{++detailRequest.current;setDetail(undefined);setDetailLoading(false);detailOrigin.current=null;return ++interaction.current;}} intent={()=>interaction.current}/>}

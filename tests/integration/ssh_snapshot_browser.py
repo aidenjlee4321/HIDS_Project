@@ -20,7 +20,7 @@ def main():
   value=json.loads(json.dumps(e));value['cursor']='synthetic-'+str(i)
   from engine.ingestion.m2_contract import event_id
   value['event_id']=event_id(value['source_id'],value['cursor']);records.append(row(value,i+1))
- view=SshView(records,selection(e));mode=dict(scope='dashboard:read',unavailable=False,deny=False);requests=[];checks={};report={};context=None;stage='setup'
+ view=SshView(records,selection(e));mode=dict(scope='dashboard:read',unavailable=False,deny=False,page_fault='none');requests=[];page_requests=[];checks={};report={};context=None;stage='setup'
  work=Path(tempfile.mkdtemp(prefix='ssh-browser.',dir=dev.private_dir(a.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
  try:
   with sync_playwright() as pw:
@@ -41,14 +41,37 @@ def main():
     if path.startswith('/v0/ssh'):
      if mode['deny']:return r.fulfill(status=403,json=dict(error='denied'))
      if mode['unavailable']:return r.fulfill(status=404,json=dict(error='unavailable'))
-     if path=='/v0/ssh/events':return r.fulfill(json=view.page('ssh','B'*43,u.query[7:] if u.query else None))
+     if path=='/v0/ssh/events':
+      page_requests.append(path+'?'+u.query)
+      if mode['page_fault']=='unavailable':return r.fulfill(status=404,json=dict(error='unavailable'))
+      value=view.page('ssh','B'*43,u.query[7:] if u.query else None)
+      if mode['page_fault']=='invalid':value['format']='invalid'
+      return r.fulfill(json=value)
      if path.startswith('/v0/ssh/events/'):return r.fulfill(json=view.detail('ssh',path.rsplit('/',1)[-1]))
     return r.fulfill(status=404,json=dict(error='unavailable'))
    context.route('**/*',route)
+   context.add_init_script('(()=>{const real=window.fetch.bind(window);window.hidsPageDelay=false;window.hidsPageWaiting=false;window.fetch=async(...args)=>{const response=await real(...args);if(window.hidsPageDelay&&String(args[0]).split(\'?\')[0]==="/v0/ssh/events"){window.hidsPageDelay=false;const text=await response.text();window.hidsPageWaiting=true;await new Promise(resolve=>window.hidsPageRelease=resolve);return new Response(text,{status:response.status,headers:response.headers});}return response;};})();')
    page=context.new_page();page.set_default_timeout(8000)
    def open_session():page.goto('https://hids-ssh.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized')
    open_session();checks['old_scope_has_no_ssh_ui_or_fetch']=page.locator('#ssh-history').count()==0 and not any(p.startswith('/v0/ssh') for p in requests)
    mode['scope']='dashboard:ssh';open_session();section=page.get_by_role('region',name='SSH journal messages');buttons=section.locator('ul button');expect(buttons).to_have_count(20);checks['fresh_scope_loads_bounded_list']=True
+   stage='page_recovery'
+   recovery_nav=section.get_by_role('navigation',name='SSH history pages',exact=True)
+   for fault in ('unavailable','invalid'):
+       mode['page_fault']=fault;open_session();expect(section.get_by_role('button',name='Retry this page',exact=True)).to_be_visible();expect(section.get_by_role('alert')).to_contain_text('unavailable');expect(buttons).to_have_count(0);expect(page.get_by_test_id('status')).to_have_text('Authorized')
+       request_path=page_requests[-1];auths=requests.count('/v0/auth/redeem');mode['page_fault']='none';retry=recovery_nav.get_by_role('button',name='Retry this page',exact=True);retry.focus();page.keyboard.press('Enter');expect(buttons).to_have_count(20)
+       expect(page.locator('#ssh-history')).to_be_focused();assert page_requests[-1]==request_path and requests.count('/v0/auth/redeem')==auths
+       mode['page_fault']=fault;recovery_nav.get_by_role('button',name='Next SSH messages',exact=True).click();expect(section.get_by_role('alert')).to_contain_text('Still showing page 1');expect(buttons).to_have_count(20)
+       request_path=page_requests[-1];mode['page_fault']='none'
+       if fault=='unavailable':
+           page.set_viewport_size(dict(width=320,height=800));page.evaluate("document.documentElement.style.fontSize='200%'");assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(work/'ssh-retry-error.png'));page.evaluate("document.documentElement.style.fontSize='100%'");page.set_viewport_size(dict(width=1100,height=800));page.evaluate('window.hidsPageDelay=true;window.hidsPageWaiting=false')
+       recovery_nav.get_by_role('button',name='Retry this page',exact=True).click()
+       if fault=='unavailable':
+           page.wait_for_function('window.hidsPageWaiting===true');logout=page.get_by_role('button',name='Log out',exact=True);logout.focus();page.evaluate('window.hidsPageRelease()');expect(logout).to_be_focused()
+       expect(buttons).to_have_count(5);assert page_requests[-1]==request_path and requests.count('/v0/auth/redeem')==auths;expect(section.get_by_role('alert')).to_have_count(0)
+       recovery_nav.get_by_role('button',name='Previous SSH messages',exact=True).click();expect(buttons).to_have_count(20)
+   checks['same_session_first_and_continuation_retry']=True;checks['failed_continuation_keeps_identified_previous_page']=True;checks['retry_preserves_newer_focus_and_enlarged_reflow']=True
+   stage='late_page_logout';page.evaluate('window.hidsPageDelay=true;window.hidsPageWaiting=false');recovery_nav.get_by_role('button',name='Next SSH messages',exact=True).click();page.wait_for_function('window.hidsPageWaiting===true');page.get_by_role('button',name='Log out',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');page.evaluate('window.hidsPageRelease()');page.wait_for_timeout(100);expect(section).to_have_count(0);checks['late_page_after_logout_cannot_restore_rows']=True;open_session();expect(buttons).to_have_count(20)
    stage='sibling_reconciliation';page.get_by_test_id('process-event').first.click();expect(page.get_by_test_id('detail')).to_be_focused();page.get_by_role('button',name='Back to selected row',exact=True).click();expect(page.get_by_test_id('search-process')).to_have_count(1);page.get_by_test_id('search-process').get_by_role('button',name='Apply Process activity filters',exact=True).click();expect(page.get_by_test_id('search-process').get_by_test_id('search-count')).to_contain_text('6 matches in 6');checks['ssh_and_existing_search_remain_single_after_parent_updates']=True
    stage='hostile_text';expect(buttons.first).to_contain_text('\\u{202e}');expect(buttons.first).to_contain_text('\\u{1b}');checks['hostile_message_is_text']=page.locator('img').count()==0 and not page.evaluate('window.hidsInjected===true')
    stage='detail';buttons.first.click();panel=section.locator('.selected-detail');expect(panel).to_be_focused();expect(panel.get_by_text('Message · escaped text',exact=True)).to_be_visible();checks['detail_focus_and_time_roles']=panel.get_by_text('Journal realtime · microseconds',exact=True).count()==1

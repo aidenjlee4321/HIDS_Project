@@ -25,7 +25,7 @@ def main():
   value['event_id']=event_id(value['source_id'],value['cursor']);records.append(row(value,i+1))
  view=SshView(records,selection(e));derived=Path(tempfile.mkdtemp(prefix='ssh-derived.',dir=dev.private_dir(a.output.absolute())));store=Store(derived/'store.sqlite',clock=lambda:NOW);events=[json.loads(x['envelope']) for x in records];selected_plan=plan(e);store.freeze(selected_plan,events)
  for value in events:store.put(selected_plan,value,RULE)
- store.complete(selected_plan);store.db.row_factory=__import__('sqlite3').Row;findings=FindingView([dict(x) for x in store.db.execute('SELECT * FROM findings')],view,evaluation_counts={'matched':33});store.close();mode=dict(scope='dashboard:read',unavailable=False,deny=False,hold=None);pending=[];requests=[];checks={};report={};context=None;stage='setup'
+ store.complete(selected_plan);store.db.row_factory=__import__('sqlite3').Row;findings=FindingView([dict(x) for x in store.db.execute('SELECT * FROM findings')],view,evaluation_counts={'matched':33});store.close();mode=dict(scope='dashboard:read',unavailable=False,deny=False,hold=None,page_fault='none');pending=[];requests=[];page_requests=[];checks={};report={};context=None;stage='setup'
  work=Path(tempfile.mkdtemp(prefix='ssh-findings-browser.',dir=dev.private_dir(a.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
  try:
   with sync_playwright() as pw:
@@ -49,12 +49,21 @@ def main():
     if path.startswith('/v0/ssh'):
      if mode['deny']:return r.fulfill(status=403,json=dict(error='denied'))
      if mode['unavailable']:return r.fulfill(status=404,json=dict(error='unavailable'))
-     if path=='/v0/ssh/findings':return deliver(r,findings.page('ssh-findings','B'*43,u.query[7:] if u.query else None),'finding_page' if u.query else 'first_page')
+     if path=='/v0/ssh/findings':
+      page_requests.append(path+'?'+u.query)
+      if mode['page_fault']=='unavailable':return r.fulfill(status=404,json=dict(error='unavailable'))
+      value=findings.page('ssh-findings','B'*43,u.query[7:] if u.query else None)
+      if mode['page_fault']=='invalid':value['format']='invalid'
+      if mode['page_fault']=='counts':value.pop('evaluation_counts')
+      if mode['page_fault']=='empty_counts':value['evaluation_counts']={}
+      if mode['page_fault']=='changed':value['view_id']='f'*32
+      return deliver(r,value,'finding_page' if u.query else 'first_page')
      if path.startswith('/v0/ssh/findings/'):return deliver(r,findings.detail('ssh-findings',path.rsplit('/',1)[-1]),'finding_detail')
      if path=='/v0/ssh/events':return r.fulfill(json=view.page('ssh','B'*43,u.query[7:] if u.query else None))
      if path.startswith('/v0/ssh/events/'):return deliver(r,view.detail('ssh',path.rsplit('/',1)[-1]),'ssh_detail')
     return r.fulfill(status=404,json=dict(error='unavailable'))
    context.route('**/*',route)
+   context.add_init_script('(()=>{const real=window.fetch.bind(window);window.hidsPageDelay=false;window.hidsPageWaiting=false;window.fetch=async(...args)=>{const response=await real(...args);if(window.hidsPageDelay&&String(args[0]).split(\'?\')[0]==="/v0/ssh/findings"){window.hidsPageDelay=false;const text=await response.text();window.hidsPageWaiting=true;await new Promise(resolve=>window.hidsPageRelease=resolve);return new Response(text,{status:response.status,headers:response.headers});}return response;};})();')
    page=context.new_page();page.set_default_timeout(8000)
    def release_held():
     deadline=time.monotonic()+3
@@ -65,6 +74,24 @@ def main():
    mode['scope']='dashboard:ssh';open_session();checks['old_ssh_scope_no_findings']=page.locator('#ssh-findings').count()==0 and page.get_by_role('navigation',name='Dashboard sections').get_by_role('link',name='SSH findings',exact=True).count()==0 and not any(p.startswith('/v0/ssh/findings') for p in requests)
    mode['scope']='dashboard:ssh-findings';open_session();section=page.get_by_role('region',name='SSH informational findings');buttons=section.get_by_test_id('ssh-finding');expect(buttons).to_have_count(20);checks['bounded_first_page']=True
    expect(section).to_contain_text('33 matched');expect(section).to_contain_text('Nothing evaluates automatically');expect(section).to_contain_text('Only the newest 32');checks['manual_meaning_and_count_limits']=True
+   stage='page_recovery'
+   recovery_nav=section.get_by_role('navigation',name='SSH findings pages',exact=True)
+   for fault in ('unavailable','invalid','counts','empty_counts'):
+       mode['page_fault']=fault;open_session();expect(section.get_by_role('button',name='Retry this page',exact=True)).to_be_visible();expect(section.get_by_role('alert')).to_contain_text('unavailable');expect(buttons).to_have_count(0);expect(page.get_by_test_id('status')).to_have_text('Authorized')
+       request_path=page_requests[-1];auths=requests.count('/v0/auth/redeem');mode['page_fault']='none';retry=recovery_nav.get_by_role('button',name='Retry this page',exact=True);retry.focus();page.keyboard.press('Enter');expect(buttons).to_have_count(20)
+       expect(page.locator('#ssh-findings')).to_be_focused();assert page_requests[-1]==request_path and requests.count('/v0/auth/redeem')==auths
+       mode['page_fault']=fault;recovery_nav.get_by_role('button',name='Next SSH findings',exact=True).click();expect(section.get_by_role('alert')).to_contain_text('Still showing page 1');expect(buttons).to_have_count(20)
+       request_path=page_requests[-1];mode['page_fault']='none'
+       if fault=='unavailable':
+           page.set_viewport_size(dict(width=320,height=800));page.evaluate("document.documentElement.style.fontSize='200%'");assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(work/'findings-retry-error.png'));page.evaluate("document.documentElement.style.fontSize='100%'");page.set_viewport_size(dict(width=1100,height=800));page.evaluate('window.hidsPageDelay=true;window.hidsPageWaiting=false')
+       recovery_nav.get_by_role('button',name='Retry this page',exact=True).click()
+       if fault=='unavailable':
+           page.wait_for_function('window.hidsPageWaiting===true');logout=page.get_by_role('button',name='Log out',exact=True);logout.focus();page.evaluate('window.hidsPageRelease()');expect(logout).to_be_focused()
+       expect(buttons).to_have_count(12);assert page_requests[-1]==request_path and requests.count('/v0/auth/redeem')==auths;expect(section.get_by_role('alert')).to_have_count(0)
+       recovery_nav.get_by_role('button',name='Previous SSH findings',exact=True).click();expect(buttons).to_have_count(20)
+   checks['same_session_first_and_continuation_retry']=True;checks['failed_continuation_keeps_identified_previous_page']=True;checks['retry_preserves_newer_focus_and_enlarged_reflow']=True
+   stage='changed_view_recovery';mode['page_fault']='changed';recovery_nav.get_by_role('button',name='Next SSH findings',exact=True).click();expect(section.get_by_role('alert')).to_contain_text('Still showing page 1');expect(buttons).to_have_count(20);mode['page_fault']='none';recovery_nav.get_by_role('button',name='Retry this page',exact=True).click();expect(buttons).to_have_count(12);recovery_nav.get_by_role('button',name='Previous SSH findings',exact=True).click();expect(buttons).to_have_count(20);checks['changed_finding_view_and_bad_counts_rejected_without_false_zero']=True
+   stage='late_page_logout';page.evaluate('window.hidsPageDelay=true;window.hidsPageWaiting=false');recovery_nav.get_by_role('button',name='Next SSH findings',exact=True).click();page.wait_for_function('window.hidsPageWaiting===true');page.get_by_role('button',name='Log out',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');page.evaluate('window.hidsPageRelease()');page.wait_for_timeout(100);expect(section).to_have_count(0);checks['late_page_after_logout_cannot_restore_rows']=True;open_session();expect(buttons).to_have_count(20)
    stage='detail';buttons.first.focus();page.keyboard.press('Enter');panel=section.locator('.selected-detail');expect(panel).to_be_focused();expect(panel).to_contain_text('does not establish a password check or malicious intent');checks['keyboard_finding_detail']=True
    trigger=panel.get_by_role('button',name='Triggering SSH entry',exact=True);trigger.focus();page.keyboard.press('Enter');expect(panel.get_by_role('region',name='Triggering SSH entry')).to_be_visible();checks['source_open_preserves_trigger_keyboard_focus']=trigger.evaluate('(element)=>document.activeElement===element');expect(panel.locator('pre').first).to_contain_text('Invalid user');checks['exact_source_link']=True
    panel.get_by_role('button',name='Back to SSH finding row',exact=True).click();expect(buttons.first).to_be_focused();checks['return_focus']=True

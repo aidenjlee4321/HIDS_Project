@@ -16,7 +16,10 @@ there is no new main-promotion approval. Read actual Git refs/status before clai
 publication is pending or complete; later documentation-only commits may follow.
 Do not re-request completed checkpoint approvals from older pre-publication text.
 
-The [instruction/handoff consolidation](validation/context-handoff-consolidation.md)
+The current private candidate is **`.97`**, with broader existing-list recovery
+and SSH finding metadata checks; its next commit/push needs exact approval.
+[Scoped evidence](validation/saved-view-recovery97.md) retains the failed `.96`
+navigation test and the corrected final run. The [instruction/handoff consolidation](validation/context-handoff-consolidation.md)
 is documentation-only: no runtime, installer, collection or VM change. Use the
 latest user request to choose work; archived pending-action text is not a current
 task. Each next specific commit/push retains its standing approval requirement.
@@ -26,9 +29,9 @@ task. Each next specific commit/push retains its standing approval requirement.
 | Track | Current retained state and evidence |
 | --- | --- |
 | Original Linux2 | Preserved `.60`; real history/keys, empty choices v2/revision26 and all22 installers intact. Existing private automated recording remains .60 |
-| Isolated acceptance VM | Private `.95` installed; cleanly stopped after preservation. Package SHA256 `d62ba820176261db31ff555416475c61e87968d2177bc6481a5d0ba2d553d863` |
-| Latest runtime checks | [.95 evidence](validation/recovery95.md):939 Python,80 client/17 dashboard, fresh19/upgrade21, actual upgrade/search8+10, ten synthetic phases including investigation21/context-search18, guest12/original25 preservation |
-| Explicit reuse | Native28 stays pinned to `.93`, reused after65 required native inputs match. No fresh .95 native collection/M3 fault ladder/reliability matrix/reboot experiment |
+| Isolated acceptance VM | Private `.97` installed; final preservation/shutdown recorded in scoped evidence. Package SHA256 `da4996916db7df36a7e3d224940b70736015958966ce416bb3a8a0936f9d94e3` |
+| Latest runtime checks | [.97 evidence](validation/saved-view-recovery97.md):939 Python,86 client/17 dashboard, fresh19/upgrade21, actual upgrade/search8+10, ten synthetic phases, guest12/original25 preservation |
+| Explicit reuse | Native28 stays pinned to `.93`, reused after65 required native inputs match. No fresh .97 native collection/M3 fault ladder/reliability matrix/reboot experiment |
 | Prepared presentation | [.94](validation/usability94.md) six inspected fictional images and checked offline HTML story; earlier .60/.85/.87/.93 media keep their original labels. No public media/download release |
 
 The program has authorized process lifecycle storage, optional SSH source and
@@ -36,7 +39,10 @@ informational watchpoint, scoped local HTTPS frozen-history search/detail/status
 optional later executable/numeric-UID samples, request-linked observation views
 and bounded sample search. `.95` adds manual retry of the same frozen page/cursor
 and clears stale rows after failure; it does not refresh or widen the snapshot.
-Use the [capability matrix](PORTFOLIO_CAPABILITIES.md) for exact claims and limits.
+`.97` extends manual recovery to legacy process/Audit/finding lists and standalone
+context/SSH lists; failed continuations label their retained last-valid page. SSH
+finding metadata must validate before counts display. CE-3A retains its `.95`
+clear-on-failure behavior. Use the [capability matrix](PORTFOLIO_CAPABILITIES.md) for exact claims and limits.
 
 ## Remaining limitations and retained failures
 
@@ -45,7 +51,7 @@ Use the [capability matrix](PORTFOLIO_CAPABILITIES.md) for exact claims and limi
   reset, substitute or prune these stores, or raise limits to manufacture a pass.
 - The [.94 retained-event walkthrough](validation/usability94.md) stays failed:
   controlled sample unavailable within128 events/15 examined samples. It was not
-  rerun/relabelled in .95. The separate failed .94 page-recovery reproduction is
+  rerun/relabelled in .97. The separate failed .94 page-recovery reproduction is
   preserved; .95 passes that simulated failure/retry case.
 - Earlier installer missing-role anomaly stays unexplained; later unchanged passes
   and injected diagnostic tests do not fix/reproduce it. [Evidence](validation/installer-failure-diagnostics.md).
@@ -65,8 +71,8 @@ Original Linux2 UUID `46330E53-4A53-4A94-B9D4-0ADEFD192AB7` remains `.60`; use i
 existing guarded copy-on-write installation tests rather than upgrading the host
 or activating optional context there. The isolated HIDS Context Acceptance UUID
 `D09C0455-4680-43B2-8CE3-89606AD4673C` uses2CPUs/2048MiB/HVF and existing
-`kernel-irqchip=off`, with no display/directory/clipboard/USB sharing. Last runtime proof
-measured private lab/work8.659GiB/12GiB; recheck before further VM work. Preserve
+`kernel-irqchip=off`, with no display/directory/clipboard/USB sharing. Current private lab/work budget remains12GiB; the final measured size is in the
+[.97 evidence](validation/saved-view-recovery97.md); recheck before further VM work. Preserve
 its identity guards and current settings.
 Use existing authorized access/pinned host keys; keep credentials outside source,
 arguments and logs. No new CA/global browser trust; existing leaf-only private

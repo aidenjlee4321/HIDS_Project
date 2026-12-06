@@ -18,7 +18,13 @@ or access to all retained records.
 Exact page envelope, view identity, cursor syntax/loops, cumulative limits and
 rendered row fields are checked before display. A malformed or failed continuation
 keeps the current page readable and reports unavailability. Initial unavailable
-history is distinct from an empty list. Other available families remain usable.
+history is distinct from an empty list. Manual **Retry this page** repeats the
+last attempted first-page path or continuation cursor with the same authorization;
+it does not refresh the snapshot. The error identifies any prior visible page.
+Standalone sampled-context, SSH-entry and SSH-finding lists offer the same recovery
+choice. SSH findings validate frozen view/counter metadata, preserving the server
+contract that omitted states inside a valid sparse count object mean zero; a
+missing or malformed count object is unavailable. Other families remain usable.
 Authentication changes invalidate page/detail requests and clear protected state.
 Late responses cannot restore logged-out data or replace a newer detail selection.
 
@@ -37,4 +43,5 @@ stale after 30 seconds and refreshes only through fresh root opening. Legacy rea
 sessions do not fetch inspection metadata. No accessibility certification or full
 screen-reader/user acceptance is implied by automated browser checks.
 
-[Scoped acceptance evidence](../validation/dashboard-navigation.md).
+[Original scoped acceptance](../validation/dashboard-navigation.md) and
+[current recovery evidence](../validation/saved-view-recovery97.md).

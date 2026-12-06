@@ -20,7 +20,7 @@ def main():
  events=[dict(event_id='%064d'%n,exe_preview=dict(text='/synthetic/program',truncated=False),pid=n+20,evaluation_state='unevaluated',imported_at=stamp) for n in range(21)]
  findings=[dict(finding_id='%064x'%(n+1),event_id=events[0]['event_id'],explanation='Synthetic informational condition; not a verdict.') for n in range(2)]
  summary=dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',process=dict(available=True,snapshot=dict(counts=dict(events=25),view_loaded_at=stamp)),history=dict(available=True,snapshot=dict(counts=dict(events=21,findings=2),view_loaded_at=stamp)))
- fixture=dict(scope='dashboard:read',fail_next=False,first_unavailable=False,bad_row=False,expire=False);requests=[];checks={};report={};context=None;stage='setup'
+ fixture=dict(scope='dashboard:read',fail_next=False,first_unavailable=False,bad_row=False,expire=False,page_fault='none',fault_family=None);requests=[];page_requests=[];checks={};report={};context=None;stage='setup'
  try:
   with sync_playwright() as p:
    context=p.chromium.launch_persistent_context(str(home/'profile'),executable_path='/opt/hids-browser/chrome',headless=True,chromium_sandbox=True,viewport=dict(width=1100,height=800),env=dict(os.environ,HOME=str(home),XDG_DATA_HOME=str(home/'.local/share'),XDG_CONFIG_HOME=str(home/'.config'),XDG_CACHE_HOME=str(home/'.cache')))
@@ -37,12 +37,15 @@ def main():
     elif path=='/v0/dashboard':value=summary
     elif path in ('/v0/process/events','/v0/history/events','/v0/history/findings'):
      cursor=parse_qs(url.query).get('cursor',[None])[0]
+     page_requests.append(path+'?'+url.query)
+     if fixture['fault_family']==path and fixture['page_fault']=='unavailable':return r.fulfill(status=404,json={'error':'unavailable'})
      if path=='/v0/process/events' and not cursor and fixture['first_unavailable']:return r.fulfill(status=404,json={'error':'unavailable'})
      if path=='/v0/process/events' and cursor and fixture['fail_next']:return r.fulfill(status=404,json={'error':'unavailable'})
      rows,view,fmt,next_value=(process,'a'*32,'hids.process.history-view/1','p2') if path=='/v0/process/events' else (events,'b'*32,'hids.m4.history-view/1','e2') if path=='/v0/history/events' else (findings,'b'*32,'hids.m4.history-view/1','f2')
      size=1 if path.endswith('findings') else 20;offset=size if cursor else 0
      value=dict(format=fmt,view_id=view,items=rows[offset:offset+size],next_cursor=next_value if offset+size<len(rows) else None)
      if fixture['bad_row'] and path=='/v0/history/events':value['items']=[{}]
+     if fixture['fault_family']==path and fixture['page_fault']=='invalid':value['items']=[{}]
     elif path.startswith('/v0/process/events/'):
      item=next(v for v in process if v['event_id']==path.rsplit('/',1)[-1]);value=dict(event_id=item['event_id'],received_at=stamp,historical_interval=dict(incomplete=True),envelope=dict(source='synthetic',native=dict(what='PROC_EVENT_EXEC',tgid=item['pid'],tid=item['tid'],parent=None,timestamp_ns='18446744073709551615'),normalized=dict(event=dict(action='exec')),timestamps=dict(observed_at=stamp,activity_wall_time=None)))
     elif path=='/v0/source-status':
@@ -55,6 +58,13 @@ def main():
    page=context.new_page();page.set_default_timeout(10000)
    stage='legacy_authorization';page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_test_id('process-event')).to_have_count(20)
    checks['legacy_scope_no_status_request']=requests.count('/v0/source-status')==0 and page.get_by_role('link',name='Collection status',exact=True).count()==0
+   stage='all_family_page_recovery'
+   for path,nav_name,test_id,head,first_count,last_count in [('/v0/process/events','process events pages','process-event','process-activity',20,5),('/v0/history/events','Audit events pages','event','audit-history',20,1),('/v0/history/findings','findings pages','finding','saved-findings',1,1)]:
+    for fault in ('unavailable','invalid'):
+     fixture.update(fault_family=path,page_fault=fault);page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');nav=page.get_by_role('navigation',name=nav_name,exact=True);rows=page.get_by_test_id(test_id);expect(nav.get_by_role('button',name='Retry this page',exact=True)).to_be_visible();expect(nav.get_by_role('alert')).to_contain_text('unavailable');expect(rows).to_have_count(0)
+     failed=page_requests[-1] if page_requests[-1].startswith(path+'?') else next(v for v in reversed(page_requests) if v.startswith(path+'?'));auths=requests.count('/v0/auth/redeem');fixture['page_fault']='none';nav.get_by_role('button',name='Retry this page',exact=True).focus();page.keyboard.press('Enter');expect(rows).to_have_count(first_count);expect(page.locator('#'+head)).to_be_focused();assert next(v for v in reversed(page_requests) if v.startswith(path+'?'))==failed and requests.count('/v0/auth/redeem')==auths
+     fixture['page_fault']=fault;nav.get_by_role('button',name='Next '+nav_name[:-6],exact=True).click();expect(nav.get_by_role('alert')).to_contain_text('Still showing page 1');expect(rows).to_have_count(first_count);failed=next(v for v in reversed(page_requests) if v.startswith(path+'?'));fixture['page_fault']='none';nav.get_by_role('button',name='Retry this page',exact=True).click();expect(nav).to_contain_text('Page 2');expect(rows).to_have_count(last_count);assert next(v for v in reversed(page_requests) if v.startswith(path+'?'))==failed and requests.count('/v0/auth/redeem')==auths
+   fixture.update(fault_family=None,page_fault='none');page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_test_id('process-event')).to_have_count(20);checks['all_three_families_retry_first_and_continuation_without_new_authorization']=True;checks['failed_legacy_pages_keep_identified_previous_records']=True;navigation_start_requests=requests.count('/v0/process/events')
    stage='keyboard_skip';page.keyboard.press('Tab');expect(page.get_by_role('link',name='Skip to saved activity',exact=True)).to_be_focused();page.keyboard.press('Enter');expect(page.locator('#process-activity')).to_be_focused();checks['keyboard_skip_and_heading_focus']=True
    page.evaluate('window.scrollTo(0,0)');expect(page.get_by_test_id('counts')).to_be_in_viewport();checks['saved_counts_on_first_screen']=True
    checks['activity_before_explanations']=page.locator('#process-activity').evaluate("e=>!!(e.compareDocumentPosition(document.getElementById('source-guide')) & Node.DOCUMENT_POSITION_FOLLOWING)")
@@ -63,10 +73,10 @@ def main():
    instructions=guide.locator('details.source-instructions');expect(instructions).not_to_have_attribute('open','');instructions.locator('summary').focus();page.keyboard.press('Enter');expect(instructions).to_have_attribute('open','');expect(guide.get_by_text('Evaluation is manual',exact=False)).to_be_visible();page.keyboard.press('Enter');expect(instructions).not_to_have_attribute('open','');checks['source_instructions_keyboard_disclosure']=True
    stage='next_previous';page.get_by_role('button',name='Next process events',exact=True).focus();page.keyboard.press('Enter');expect(page.get_by_test_id('process-event')).to_have_count(5);expect(page.locator('#process-activity')).to_be_focused();checks['next_page_and_focus']=True
    expect(page.get_by_role('navigation',name='process events pages')).to_contain_text('Snapshot rows 21–25')
-   page.get_by_role('button',name='Previous process events',exact=True).click();expect(page.get_by_test_id('process-event')).to_have_count(20);expect(page.locator('#process-activity')).to_be_focused();checks['previous_page_returns_without_cache']=requests.count('/v0/process/events')==3
+   page.get_by_role('button',name='Previous process events',exact=True).click();expect(page.get_by_test_id('process-event')).to_have_count(20);expect(page.locator('#process-activity')).to_be_focused();checks['previous_page_returns_without_cache']=requests.count('/v0/process/events')==navigation_start_requests+2
    stage='independent_families';page.get_by_role('button',name='Next Audit events',exact=True).click();expect(page.get_by_test_id('event')).to_have_count(1);expect(page.locator('#audit-history')).to_be_focused()
    page.get_by_role('button',name='Next findings',exact=True).click();expect(page.get_by_test_id('finding')).to_have_count(1);expect(page.locator('#saved-findings')).to_be_focused();checks['separate_family_and_short_pages']=True
-   stage='page_failure';fixture['fail_next']=True;page.get_by_role('button',name='Next process events',exact=True).click();expect(page.get_by_text('The current page remains available.',exact=False)).to_be_visible();expect(page.get_by_test_id('process-event')).to_have_count(20);expect(page.get_by_test_id('status')).to_have_text('Authorized');checks['page_failure_preserves_current_and_other_history']=True;fixture['fail_next']=False
+   stage='page_failure';fixture['fail_next']=True;page.get_by_role('button',name='Next process events',exact=True).click();expect(page.get_by_role('navigation',name='process events pages').get_by_role('alert')).to_contain_text('Still showing page 1');expect(page.get_by_test_id('process-event')).to_have_count(20);expect(page.get_by_test_id('status')).to_have_text('Authorized');checks['page_failure_preserves_current_and_other_history']=True;fixture['fail_next']=False
    stage='late_detail';page.evaluate('window.hidsDelayDetail=true;window.hidsWaiting=false');page.get_by_test_id('process-event').first.click();page.wait_for_function('window.hidsWaiting===true')
    page.get_by_role('button',name='Next process events',exact=True).click();expect(page.get_by_test_id('process-event')).to_have_count(5);page.evaluate('window.hidsRelease()');page.wait_for_timeout(100);expect(page.get_by_test_id('detail')).to_have_count(0);expect(page.locator('#process-activity')).to_be_focused();checks['late_detail_cannot_reopen_after_page_change']=True
    stage='newer_navigation_focus';page.get_by_role('button',name='Previous process events',exact=True).click();expect(page.get_by_test_id('process-event')).to_have_count(20)
@@ -78,13 +88,15 @@ def main():
    stage='logout_pending_page';page.evaluate('window.hidsDelayPage=true;window.hidsWaiting=false');page.get_by_role('button',name='Next process events',exact=True).click();page.wait_for_function('window.hidsWaiting===true');expect(page.get_by_role('button',name='Next process events',exact=True)).to_be_disabled()
    page.get_by_role('button',name='Log out',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');expect(page.get_by_test_id('status')).to_be_focused();page.evaluate('window.hidsRelease()');page.wait_for_timeout(100)
    checks['logout_clears_paging_and_late_response']=page.get_by_test_id('process-event').count()==0 and page.get_by_test_id('event').count()==0 and page.get_by_role('navigation',name='Dashboard sections').count()==0
-   stage='first_page_unavailable';fixture['first_unavailable']=True;page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_text('Process page unavailable.',exact=True)).to_be_visible();expect(page.get_by_test_id('event')).to_have_count(20)
-   checks['unavailable_not_empty_and_independent_history']=page.get_by_text('No process events in this snapshot.',exact=True).count()==0 and page.get_by_role('navigation',name='process events pages').count()==0;fixture['first_unavailable']=False
+   stage='first_page_unavailable';fixture['first_unavailable']=True;page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_role('navigation',name='process events pages').get_by_role('alert')).to_contain_text('No page has loaded');expect(page.get_by_test_id('event')).to_have_count(20)
+   checks['unavailable_not_empty_and_independent_history']=page.get_by_text('No process events in this snapshot.',exact=True).count()==0 and page.get_by_role('navigation',name='process events pages').get_by_role('button',name='Retry this page',exact=True).count()==1;fixture['first_unavailable']=False
    stage='malformed_row';fixture['bad_row']=True;page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_test_id('process-event')).to_have_count(20);expect(page.get_by_role('navigation',name='Audit events pages').get_by_text('This page could not be loaded.',exact=False)).to_be_visible();checks['malformed_row_does_not_crash_dashboard']=page.get_by_test_id('event').count()==0;fixture['bad_row']=False
    stage='inspection_scope';fixture['scope']='dashboard:inspect';page.goto('https://hids-ui.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_test_id('source-status-preview')).to_be_visible();page.get_by_role('link',name='Collection status',exact=True).click();expect(page.locator('#collection-status')).to_be_focused()
    expect(page.get_by_test_id('collection-banner')).to_have_text('Status stale — check again',timeout=5000);checks['status_still_expires_without_refresh']=requests.count('/v0/source-status')==1
    stage='server_expiry';fixture['expire']=True;page.get_by_role('button',name='Next process events',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');expect(page.get_by_test_id('status')).to_be_focused();checks['server_denial_clears_navigation_and_rows']=page.get_by_test_id('process-event').count()==0 and page.get_by_test_id('source-status-preview').count()==0
- except BaseException as exc:report.update(error_type=type(exc).__name__,stage=stage)
+ except BaseException as exc:
+  import traceback
+  (work/'failure.txt').write_text(traceback.format_exc());report.update(error_type=type(exc).__name__,stage=stage)
  finally:
   if context:
    try:context.close()

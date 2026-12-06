@@ -1,3 +1,4 @@
+import {FrozenPageRecovery} from './frozen_page_recovery';
 import React,{useEffect,useRef,useState} from 'react';
 import type {SessionClient} from './session_client';
 import {displayTime} from './record_presentation';
@@ -6,22 +7,22 @@ import {ObservationGuide} from './observation_guide';
 export function ProcessContext({session,generation}:{session:SessionClient;generation:number}){
  const [page,setPage]=useState<any>(),[detail,setDetail]=useState<any>(),[summary,setSummary]=useState<any>();
  const [busy,setBusy]=useState(false),[error,setError]=useState(false),[index,setIndex]=useState(0);
- const [summaryError,setSummaryError]=useState(false);
- const serial=useRef(0),intent=useRef(0),trail=useRef<(string|null)[]>([null]);
+ const [summaryError,setSummaryError]=useState(false),[pageError,setPageError]=useState(false);
+ const serial=useRef(0),intent=useRef(0),trail=useRef<(string|null)[]>([null]),attempt=useRef<{index:number;cursor:string|null}>({index:0,cursor:null});
  const heading=useRef<HTMLHeadingElement>(null),nav=useRef<HTMLElement>(null),panel=useRef<HTMLElement>(null),origin=useRef<HTMLButtonElement|null>(null);
  const active=()=>session.getSnapshot().status==='Authorized'&&session.getSnapshot().generation===generation;
  async function load(next:number,cursor:string|null){
-  const id=++serial.current,requestIntent=intent.current,navigated=Boolean(nav.current?.contains(document.activeElement));setBusy(true);setError(false);setDetail(undefined);
+  const id=++serial.current,requestIntent=intent.current,navigated=Boolean(nav.current?.contains(document.activeElement));attempt.current={index:next,cursor};setBusy(true);setPageError(false);setError(false);setDetail(undefined);
   try{
    const result=await session.fetchProtected('/v0/process-context/samples'+(cursor?'?cursor='+cursor:''));
    if(id!==serial.current||!active())return;
    if(!result||result.generation!==generation)throw new Error();
-   if((result.data as any)?.available===false){setPage({available:false});return;}
+   if((result.data as any)?.available===false)throw new Error();
    const value=contextPage(result.data,page?.view_id);
    if(next*20+value.items.length>128||value.next_cursor&&trail.current.slice(0,next+1).includes(value.next_cursor))throw new Error();
    trail.current=trail.current.slice(0,next);trail.current.push(cursor);setPage(value);setIndex(next);
    if(navigated&&requestIntent===intent.current&&(document.activeElement===document.body||nav.current?.contains(document.activeElement)))heading.current?.focus();
-  }catch{if(id===serial.current&&active())setError(true);}
+  }catch{if(id===serial.current&&active())setPageError(true);}
   finally{if(id===serial.current&&active())setBusy(false);}
  }
  useEffect(()=>{
@@ -61,7 +62,7 @@ export function ProcessContext({session,generation}:{session:SessionClient;gener
  {page?.available===false?<p role="status">Sampled context is unavailable in this snapshot.</p>:<>
  {page?.items?.length===0&&<p>No samples in this snapshot. This does not prove working collection or absence of activity.</p>}
  <ul className="activity-list">{page?.items?.map((v:any,row:number)=><li key={v.sample_id}><button disabled={busy} onClick={event=>void show(v.sample_id,event.currentTarget)}>Inspect sample · page {index+1}, row {row+1}</button><p>Outcome: {contextOutcome(v.outcome)}. Executable: {contextReason(v.field_states.executable)}.</p><p>Sampling began: {displayTime(v.sampled_at)}</p><p>Executable-link bytes: <code>{v.executable_preview.text??'Unavailable'}</code>{v.executable_preview.truncated?'… (preview shortened)':''}</p></li>)}</ul>
- <nav ref={nav} aria-label="Sampled context pages" aria-busy={busy}><p role="status">{busy?'Loading sampled context…':page?'Page '+(index+1):'Loading snapshot…'}</p><div className="button-row"><button disabled={busy||index===0} onClick={()=>{++intent.current;void load(index-1,trail.current[index-1]);}}>Previous samples</button><button disabled={busy||!page?.next_cursor||index>=6} onClick={()=>{++intent.current;void load(index+1,page.next_cursor);}}>Next samples</button></div></nav></>}
+ <nav ref={nav} aria-label="Sampled context pages" aria-busy={busy}><p role="status">{busy?'Loading sampled context…':pageError&&!page?'Page unavailable':page?'Page '+(index+1):'Loading snapshot…'}</p>{pageError&&<FrozenPageRecovery busy={busy} shownPage={page?index+1:undefined} unavailableText="Sampled context is unavailable in this snapshot." onRetry={()=>{++intent.current;void load(attempt.current.index,attempt.current.cursor);}}/>}<div className="button-row"><button disabled={busy||!page||index===0} onClick={()=>{++intent.current;void load(index-1,trail.current[index-1]);}}>Previous samples</button><button disabled={busy||!page?.next_cursor||index>=6} onClick={()=>{++intent.current;void load(index+1,page.next_cursor);}}>Next samples</button></div></nav></>}
  {error&&<p role="status">This request could not be completed. Retained records remain unchanged; reopen with root authorization if needed.</p>}
  {detail&&<section ref={panel} tabIndex={-1} className="selected-detail" aria-label="Selected sampled context"><h3>Sample observation</h3><button onClick={()=>{++serial.current;++intent.current;setDetail(undefined);origin.current?.focus();}}>Back to sample row</button>
  {detail.available===false?<p>Sample unavailable.</p>:<>
