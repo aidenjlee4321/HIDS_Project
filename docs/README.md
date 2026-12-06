@@ -357,3 +357,7 @@ Next proposed integration boundary: [first-build process pipeline](implementatio
 
 Current process pipeline implementation and actual installed evidence:
 [process pipeline acceptance](validation/process-pipeline-acceptance.md).
+
+## Developer context
+
+[Compact current state](current-state.md) · [Accepted-decision routing](implementation/agent-authority-map.md) · [Instruction/handoff preservation and size checks](validation/context-handoff-consolidation.md).
