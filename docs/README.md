@@ -1,6 +1,8 @@
 # Portfolio entry points
 
-[Current private .93 portfolio refresh: fresh build/install checks, bounded search, six inspected fictional images and preserved walkthrough failure](validation/portfolio-refresh93.md).
+[Current private .94: readable filters, linked validation, keyboard/status checks, explicit fixture prerequisites and offline fictional demo](validation/usability94.md).
+
+[Earlier private .93 portfolio refresh: fresh build/install checks, bounded search, six inspected fictional images and preserved walkthrough failure](validation/portfolio-refresh93.md).
 
 [Installer-test evidence follow-up: bounded failure receipts, fresh/upgrade acceptance and an honest unresolved anomaly](validation/installer-failure-diagnostics.md).
 

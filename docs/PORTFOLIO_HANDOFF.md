@@ -1,6 +1,6 @@
 # Portfolio review handoff
 
-Updated December5,2026. The [private .93 refresh](validation/portfolio-refresh93.md)
+Updated December5,2026. The [private .94 usability batch](validation/usability94.md)
 now supplies the current isolated candidate; original Linux2 remains `.60`.
 Browser/search/media verification and exact pins are in that record; the separate
 retained-event walkthrough could not find its controlled sample in the bounded
@@ -11,7 +11,7 @@ Start with the
 [two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
 
 The owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
-first passed in optional .87; the isolated VM has since advanced to .93. Original .60 and
+first passed in optional .87; the isolated VM has since advanced to .94. Original .60 and
 the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
 menu15 retains its old rights. No .87 media/publication or original promotion follows.
 
@@ -46,7 +46,7 @@ separately. No dependency, installed demonstration track or release status chang
 | Track | Artifact and retained state | Intended presentation |
 | --- | --- | --- |
 | Preserved `.60` | `0.1.0~dev20261129.60`; SHA256 `086d7b2a08fd54f27b26900f173470030d216055ef6f45994524dcd268afdc1b`; original Linux2 and all22 installers intact | Existing saved process/SSH/Audit/finding demonstration and private captioned 2:20 automated video |
-| Current private `.93` | `0.1.0~dev20261205.93`; SHA256 `622feb99bad5718c64479fecc1856a8aca069aba6f9786cf42a284b9e56086b8`; isolated acceptance VM | Read-only or fictional-data presentation of the existing observation/search interface; retained process store is full, so no new capture trial |
+| Current private `.94` | `0.1.0~dev20261205.94`; SHA256 `6c120f50ce5544752a4aee44e0108b628932bded5367e6246c3941453cdef9a8`; isolated acceptance VM | Read-only or fictional-data presentation of the existing observation/search interface; retained process store is full, so no new capture trial |
 | Historical `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; installer/media retained | Original observation figures and pinned casebook; not the currently installed isolated version |
 
 No new package was built for the earlier December3 documentation/media step. The checkout's
@@ -56,12 +56,16 @@ no hosted download or published `.85` media asset.
 
 ## Private materials ready for owner review
 
-Current: [the search storyboard](PORTFOLIO_SEARCH.md), with the .93 verification
-status in [the refresh record](validation/portfolio-refresh93.md). The earlier
+Current: [the search storyboard](PORTFOLIO_SEARCH.md), with the .94 verification
+status in [the usability record](validation/usability94.md). The earlier
 .87 figures and [capture provenance](validation/context-search-portfolio.md)
 remain preserved alongside .85 figures and the .60 video. The isolated VM has no display; a
 new image-led script does not close its human live-browser preparation gate.
 
+- Current `.94` six-figure offline HTML story, captions and inspected screenshots
+  in private `context-search-work/usability94-20261205/`. See `demo-manifest.json`
+  for the reviewed file/hash. It needs no running VM/server and illustrates only
+  fictional data; it does not replace the human or actual-authentication tests.
 - Existing `.60` video and captions at the private portfolio60 artifact directory,
   with hashes/provenance in [the preparation record](validation/portfolio-observation-preparation.md).
   This is automated playback of historical controlled records with stopped
@@ -107,6 +111,6 @@ pushed/remotely verified. Public-observation checkpoint `6973ade` is also approv
 pushed/remotely verified. The release-file comparison was published as `5da2c7d`;
 the owner-approved full-test checkpoint `6d1dc52` was then fast-forwarded/pushed to
 `main`. Capacity safeguard `640af38` and installer-test diagnostics `7bb2649` are
-published on `extra-development`. The combined .93 portfolio refresh is a later
-checkpoint, not a new main-promotion approval. Release assets, media publication
+published on `extra-development`. The combined .93 portfolio refresh is approved/pushed as `28699e2`,
+without a new main-promotion approval. Release assets, media publication
 and original `.60` promotion remain separate decisions.

@@ -106,7 +106,7 @@ def main():
             real.fill('1000'); executable.select_option('observed')
             section.get_by_role('button', name='Apply sample filters', exact=True).click()
             expect(section).to_contain_text('2 matching samples out of 4 included samples')
-            expect(section).to_contain_text('Applied filters: executable_state = observed; real_uid = 1000')
+            expect(section).to_contain_text('Applied filters: Executable availability: Observed during sampling; Sampled real UID: 1000')
             capture('02-synthetic-observed-uid-filter', section, 'Fictional same-sample AND match: observed UID1000 and observed executable availability. Counts cover this frozen slice, not other disk history or process lifetimes.')
             checks['observed_uid_and_executable_state_and_counts'] = True
             section.get_by_role('button', name='Clear sample filters', exact=True).click()

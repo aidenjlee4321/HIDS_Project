@@ -11,9 +11,9 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 ## Current presentation tracks — December 5, 2026
 
 Use the [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) before choosing a
-claim. Original **`.60`** remains preserved on Linux2. Private **`.93`** is the
-current isolated acceptance candidate; its runtime payload matches accepted `.92`.
-[Exact refresh results, pins and retained failure](validation/portfolio-refresh93.md).
+claim. Original **`.60`** remains preserved on Linux2. Private **`.94`** is the
+current isolated acceptance candidate; its collection/backend payload matches `.93`, with search usability improvements.
+[Exact refresh results, pins and retained failure](validation/usability94.md).
 
 - **Baseline story:** existing private 2:20 `.60` recording of saved controlled
   process/SSH records, informational findings, uncertainty and logout. This is
@@ -21,12 +21,13 @@ current isolated acceptance candidate; its runtime payload matches accepted `.92
 - **Observation reference:** historical `.85` event dossier → exact requesting
   event → later executable/numeric-UID sample. Its original casebook and seven
   fictional figures remain separately pinned.
-- **Current search story:** [two-minute .93 storyboard](PORTFOLIO_SEARCH.md), six
+- **Current search story:** [two-minute .94 storyboard](PORTFOLIO_SEARCH.md), six
   newly inspected fictional captures and a separately passing actual HTTPS search
   test. Rendering does not prove native collection or authentication.
-- **Retained-route limitation:** the `.93` event/sample walkthrough could not find
-  its required controlled fixture in the existing 128-event slice. Both failed
-  receipts are retained. No history was widened, changed or collected to force a
+- **Retained-route limitation:** the `.94` event/sample walkthrough could not find
+  its required controlled fixture in the existing 128-event slice. Earlier failed
+  receipts remain retained; the current runner explicitly classifies fixture
+  unavailability before loading browser policy. No history was widened, changed or collected to force a
   pass; use the prepared fictional material for that presentation.
 - **Human gates:** two complete longer `.60` menu2→1→11→12 runs, personal fluency
   and assistive-technology checks remain open. The isolated VM has no display;
@@ -34,17 +35,18 @@ current isolated acceptance candidate; its runtime payload matches accepted `.92
 
 Independent steps1–5 and D-SEARCH have approved, pushed checkpoints.
 `main` is `6d1dc52`; `extra-development` has subsequent capacity and installer-test
-safeguards through `7bb2649`. This combined refresh awaits its own Git approval;
-no new main update is authorized. The other13 expansion proposals, original-build
+safeguards through `7bb2649`. The combined refresh is approved/pushed as `28699e2`;
+no new main update is authorized. The later .94 usability batch needs its own
+Git checkpoint approval. The other13 expansion proposals, original-build
 promotion and media publication remain separate. See [review handoff](PORTFOLIO_HANDOFF.md).
 
 <a id="optional-observation-walkthrough"></a>
 
 ## Earlier observation walkthrough — .85 reference, about two minutes
 
-This is the preserved .85 reference script. The isolated VM now has .93 and no
+This is the preserved .85 reference script. The isolated VM now has .94 and no
 display; automated browser acceptance is not a ready human guest desktop. The
-[current .93 image-led storyboard](PORTFOLIO_SEARCH.md) can be reviewed without
+[current .94 image-led storyboard](PORTFOLIO_SEARCH.md) can be reviewed without
 new collection or browser configuration. A live version of this reference route
 requires a separately prepared ordinary browser session with fresh authorization.
 Use only the approved isolated VM and its existing controlled records. The [recipe](../packaging/OBSERVATION_LAB.md) describes exact

@@ -19,7 +19,7 @@ or require repeated approval for routine work already covered by them.
 
 Updated December 5, 2026, retaining the owner's instruction to rank work requiring
 their input below all independently executable work. The current private candidate
-is [.93](../validation/portfolio-refresh93.md), with a full retained test store;
+is [.94](../validation/usability94.md), with a full retained test store;
 use read-only/synthetic preparation. This order governs upcoming work; the older phase inventory below preserves its original decisions and history.
 The earlier presentation/media reference is [accepted optional build .85](../validation/observation-readability.md),
 with collection/reliability evidence pinned to [`.83`](../validation/process-context-reliability.md),
@@ -43,10 +43,10 @@ it does not substitute for passing checks or make failed evidence pass.
 `744943b`, the owner separately approved D-SEARCH. Optional .87 now passed its
 [bounded frozen-sample search acceptance](../validation/context-search-acceptance.md).
 Its `114d76f` checkpoint and subsequent tests/tooling are approved/pushed.
-Main is now the approved `6d1dc52` test checkpoint; extra-development has `7bb2649`.
+Main is now the approved `6d1dc52` test checkpoint; extra-development has the published .93 checkpoint `28699e2`.
 All other13 gates stay unapproved. For the current continuation only, the owner
 requested combining related candidate/browser/media/documentation work into one
-meaningful [portfolio checkpoint](../validation/portfolio-refresh93.md), followed
+meaningful [usability checkpoint](../validation/usability94.md), followed
 by one exact Git approval. This does not waive future checkpoints or approve a
 new main update, retained-material deletion or new feature/release contract.
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ContextSearchPages,contextFilters} from '../../frontend/src/context_search_data.ts';
+import {ContextSearchPages,contextFilters,appliedContextFilters} from '../../frontend/src/context_search_data.ts';
 import {SessionClient} from '../../frontend/src/session_client.ts';
 const id=(n:number)=>n.toString(16).padStart(8,'0')+'-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 function result(filters={},start=0,count=3,matched=5,next:string|null='next'){
@@ -41,4 +41,11 @@ test('only the fresh search scope can request sample search; logout rejects a la
   if(scope.endsWith(':read')){assert.equal(await pending,undefined);assert.equal(calls,0);}
   else{await client.logout();resolve(Response.json(result()));assert.equal(await pending,undefined);assert.equal(client.getSnapshot().status,'Locked');assert.equal(client.getSnapshot().contextSearchAccess,false);}
  }
+});
+
+test('applied filters describe observed zero and availability without raw field names',()=>{
+ assert.equal(appliedContextFilters({}), 'None');
+ assert.equal(appliedContextFilters({real_uid:'0',executable_state:'denied'}),'Executable availability: Read permission denied; Sampled real UID: 0');
+ assert.equal(appliedContextFilters({effective_uid:'4294967295'}),'Sampled effective UID: 4294967295');
+ assert.throws(()=>appliedContextFilters({real_uid:'00'}));
 });

@@ -4,7 +4,27 @@ Start here for ongoing work. Read the linked authority for the area being change
 use chronological chat/evidence only when a decision or result needs tracing.
 This summary does not override the owner, AGENTS.md or accepted decisions.
 
-## Latest continuation — December 5, 2026
+## Latest usability batch — December 5, 2026
+
+Owner-approved preparation is complete in private `.94`: plain-language applied
+filters, UID help/field-linked errors, one atomic result announcement, distinct
+sample button names and no stale page number after invalid input. Collection,
+backend, scopes, filters and stored data are unchanged. [Exact evidence](validation/usability94.md).
+
+Passed939 Python/77 client tests,17 dashboard phases, fresh19/upgrade21, actual
+isolated upgrade/search and all10 synthetic browser phases. Six new fictional
+images were inspected and assembled into a checked offline HTML story. The
+retained-event walkthrough remains failed with explicit `fixture_unavailable`
+classification and128-event/15-sample prerequisite evidence. No collection,
+pruning or wider selection was used. Original `.60`/all22 installers are intact;
+the isolated `.94` is stopped after final preservation checks.
+
+Published extra-development is `28699e2`; main is `6d1dc52`. The .93 checkpoint's
+Git approval is complete. Only the later combined .94 checkpoint needs its own
+commit/push approval. No original promotion, media publication or other13 gates
+are approved. Human rehearsal/assistive acceptance remain pending.
+
+## Earlier portfolio refresh — December 5, 2026
 
 The owner requested one larger independent batch before the next input request.
 The [private .93 refresh](validation/portfolio-refresh93.md) combines fresh native28,
@@ -23,7 +43,7 @@ stays `.60`. Exact final preservation and shutdown receipts are in the refresh r
 
 Git: `main` is the approved/pushed `6d1dc52` test checkpoint. Subsequent capacity
 preflight `640af38` and installer-test diagnostics `7bb2649` are approved/pushed
-on `extra-development`. The combined .93 changes need their own exact Git approval;
+on `extra-development`. The combined .93 checkpoint is approved/pushed as `28699e2`;
 no new main update, original-build promotion or media/download publication is
 approved. All13 other feature/release gates and human rehearsal remain pending.
 The dated sections below preserve historical observations, not current pins.

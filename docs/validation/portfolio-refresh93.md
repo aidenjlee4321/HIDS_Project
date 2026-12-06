@@ -139,7 +139,7 @@ results and failed walkthrough receipts remain retained.
 
 Active README, matrix, handoff, storyboard, demo plan, documentation index,
 current-state summary and roadmap now distinguish `.93`, preserved `.60` and
-historical material. The combined checkpoint requires exact commit/push approval
-on `extra-development`; main remains `6d1dc52`. No new main update, original-build
+historical material. The combined checkpoint was owner-approved, committed/pushed and remotely verified
+as `28699e2` on `extra-development`; main remains `6d1dc52`. No new main update, original-build
 promotion or media/download publication is authorized. Personal rehearsal,
 human/assistive acceptance and the other13 proposals remain separate.

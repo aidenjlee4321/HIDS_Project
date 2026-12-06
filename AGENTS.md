@@ -1,3 +1,21 @@
+December5 usability batch: the owner approved the five-item usability/accessibility,
+walkthrough-diagnostic/private-demo/maintenance plan. Proceed together within existing
+fields/scopes/bounds; no new collection, store reset, wider history or main update.
+28699e2 is approved/pushed/remotely verified; never re-request its Git approval.
+The next combined checkpoint retains its own exact commit/push approval. Preserve
+all old records, keys, choices, artifacts, failure labels and media versions.
+
+Current [private .94 usability evidence](docs/validation/usability94.md):939 Python,
+77 client/17 dashboard, fresh19/upgrade21, installed search8+10, ten synthetic phases,
+16 search browser checks and six inspected fictional images all passed. The
+retained walkthrough stays failed with explicit fixture_unavailable/128 events/
+15 samples; diagnostic outer6 passes without a browser/policy or wider selection.
+An offline, labelled six-image HTML story passed8+3 and two preview inspections.
+Collection/backend bytes match .93; native28 explicitly reused after65 native
+inputs match. Final guest12/original25 preserve all old records/keys/choices/policy
+and22 installers. Isolated .94 is stopped. One combined specific Git approval is
+still required; main6d1dc52 and all13 gates stay separate. No fresh Copilot packet.
+
 December5 current continuation: the owner requested going further before asking
 for input. For this continuation, combine the related private portfolio candidate,
 installation/browser verification, fictional media and documentation reconciliation
@@ -15,7 +33,7 @@ actual upgrade, installed search and six inspected fictional images. The separat
 retained-event walkthrough stays failed/unavailable in its bounded128-event slice.
 All prior data/keys/choices/policy are exact; isolated .93 is cleanly stopped,
 original .60/all22 installers preserved. No fresh collection or wider history.
-The combined checkpoint still requires its own specific Git approval; no main
+The combined .93 checkpoint was approved/pushed as28699e2; no main
 update, original-build promotion, media publication or other13 gates are approved.
 
 December5 installer-test failure diagnostics are verified and approved for publication:

@@ -45,11 +45,16 @@ Two installation tracks are kept distinct:
 | Checkpoint | Where it runs | What it demonstrates |
 | --- | --- | --- |
 | Preserved `.60` | Original Linux2 lab | Saved process/Audit/SSH history, informational findings, scoped search/status and the existing private 2:20 automated walkthrough |
-| Private `.93` | Separate controlled Ubuntu ARM64 acceptance VM | Same observation/search runtime as accepted `.92`; current private portfolio preparation, with default-off samples, request links and bounded frozen-sample search |
+| Private `.94` | Separate controlled Ubuntu ARM64 acceptance VM | Clearer sample-search filters, accessible validation/status and result names, with the existing default-off samples, request links and bounded search |
 
-The [private .93 refresh](docs/validation/portfolio-refresh93.md) aligns current
-build provenance and presentation materials. Its runtime payload matches `.92`;
-this adds no product feature. The retained isolated process store has reached
+The [private .94 usability batch](docs/validation/usability94.md) improves filter
+explanations, field-linked errors and keyboard/screen-reader cues without changing
+collection or access. A captioned offline fictional-data walkthrough is prepared
+privately. Earlier builds keep their original evidence and media pins.
+
+The earlier [private .93 refresh](docs/validation/portfolio-refresh93.md) aligned
+build provenance and presentation materials with unchanged `.92` runtime bytes.
+The retained isolated process store has reached
 its existing page limit, so presentation uses read-only or clearly fictional
 routes. Actual installed search passed; the separate event/sample walkthrough
 could not find its controlled fixture in the bounded slice and remains failed.

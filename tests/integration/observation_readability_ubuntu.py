@@ -17,6 +17,22 @@ def hashes(names):
 def inactive():return all(subprocess.check_output(['systemctl','show',u,'-p','ActiveState','--value'],text=True).strip()=='inactive' for u in UNITS)
 
 
+def controlled_sample(events,http,owned_executable):
+    """Inspect only the supplied frozen slice; return aggregate prerequisite evidence."""
+    from engine.ingestion.context_contract import executable_bytes
+    metrics=dict(events=len(events),eligible_forks_examined=0,samples_examined=0)
+    for event in events:
+        if event['action']!='fork' or event['pid']!=event['tid'] or not event['sample_count']:continue
+        if sum((e['pid'],e['tid'],e['action'])==(event['pid'],event['tid'],'fork') for e in events)!=1:continue
+        metrics['eligible_forks_examined']+=1
+        detail=http('/v0/process-investigation/events/'+event['event_id'])
+        for item in http(detail['sample_list_path'])['items']:
+            metrics['samples_examined']+=1
+            value=http('/v0/process-investigation/samples/'+item['sample_id']);field=value['envelope']['fields']['executable']
+            if field['state']=='observed' and executable_bytes(field['value'])==os.fsencode(owned_executable):return event,metrics
+    return None,metrics
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--nonce',required=True);p.add_argument('--version',required=True);p.add_argument('--browser-worker',type=Path,required=True);p.add_argument('--worker-sha256',required=True);p.add_argument('--owned-executable',type=Path,required=True);a=p.parse_args()
     assert os.getuid()==os.geteuid()==0 and Path('/sys/class/dmi/id/product_uuid').read_text().strip().lower()==a.nonce!=OUTER and Path('/etc/hids-lab-fixture-id').read_text().strip()==a.nonce
@@ -32,7 +48,6 @@ def main():
     from api import dashboard_launch as launch
     from api.dashboard_cli import request
     from engine.ingestion.process_control import role_command
-    from engine.ingestion.context_contract import executable_bytes
     protected=('/etc/hids/process.json','/etc/hids/process-context.json','/etc/hids/ssh.json','/etc/hids/setup','/etc/hids/dashboard-tls','/var/lib/hids')
     policy=('/etc/systemd/journald.conf','/etc/systemd/journald.conf.d','/etc/audit','/etc/pam.d')
     before=hashes(protected);policy_before=hashes(policy);archive_before=hashes(('/etc/hids/dashboard-config-history',))
@@ -52,9 +67,6 @@ def main():
                 raw=response.read(65537);assert len(raw)<=65536;return json.loads(raw)
         return http
     try:
-        policy_file.write_text('abi <abi/4.0>,\ninclude <tunables/global>\nprofile '+name+' /opt/hids-browser/chrome flags=(unconfined) {\n userns,\n}\n')
-        assert not launch.profile_present(name);loaded=True
-        subprocess.run(['/usr/sbin/apparmor_parser','--skip-cache','--replace',str(policy_file)],check=True,capture_output=True,timeout=5)
         attempted=True;cert=launch.prepare([],[],with_process_investigation=True);http=client(cert)
         auth=http('/v0/auth/redeem',body=dict(grant=request('mint').split('#grant=')[1]));assert auth['scope']=='process-investigation:read';token=auth['token']
         events=[];cursor=None
@@ -62,18 +74,14 @@ def main():
             page=http('/v0/process-investigation/events'+('?cursor='+cursor if cursor else ''),token);events.extend(page['items']);assert len(events)<=128
             cursor=page['next_cursor']
             if cursor is None:break
-        candidate=None
-        for event in events:
-            if event['action']!='fork' or event['pid']!=event['tid'] or not event['sample_count']:continue
-            if sum((e['pid'],e['tid'],e['action'])==(event['pid'],event['tid'],'fork') for e in events)!=1:continue
-            detail=http('/v0/process-investigation/events/'+event['event_id'],token)
-            samples=http(detail['sample_list_path'],token)['items']
-            for item in samples:
-                value=http('/v0/process-investigation/samples/'+item['sample_id'],token);field=value['envelope']['fields']['executable']
-                if field['state']=='observed' and executable_bytes(field['value'])==os.fsencode(a.owned_executable):candidate=event;break
-            if candidate:break
+        candidate,metrics=controlled_sample(events,lambda path:http(path,token),a.owned_executable)
+        report['prerequisites']=dict(controlled_sample=dict(status='available' if candidate else 'unavailable',reason=None if candidate else 'not_found_in_bounded_selection',**metrics))
+        if candidate is None:report['failure_kind']='fixture_unavailable'
         check('retained_controlled_sample_found_without_live_pid_lookup',candidate is not None)
         http('/v0/auth/logout',token,{});token=None
+        policy_file.write_text('abi <abi/4.0>,\ninclude <tunables/global>\nprofile '+name+' /opt/hids-browser/chrome flags=(unconfined) {\n userns,\n}\n')
+        assert not launch.profile_present(name);loaded=True
+        subprocess.run(['/usr/sbin/apparmor_parser','--skip-cache','--replace',str(policy_file)],check=True,capture_output=True,timeout=5)
         for view in ('investigation','context'):
             if view=='context':cert=launch.prepare([],[],with_process_context=True)
             result=subprocess.run(role_command(pwd.getpwnam('hidslab'),'/usr/bin/python3','-I','-B',str(a.browser_worker)),input=json.dumps(dict(url=request('mint'),certificate=cert.read_text(),view=view,pid=candidate['pid'],event_id=candidate['event_id'])),capture_output=True,text=True,timeout=150,env=dict(PATH='/usr/bin:/bin',HOME='/home/hidslab',LANG='C.UTF-8'))

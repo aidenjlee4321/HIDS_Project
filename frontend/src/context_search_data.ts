@@ -1,3 +1,4 @@
+import {contextReason} from './process_context_data.ts';
 import {investigationPage} from './process_investigation_data.ts';
 export const executableStates=['observed','denied','exited','changed','invalid','budget','skipped_age','unavailable_identity','not_observed'] as const;
 export type ContextFilters=Record<string,string>;
@@ -12,6 +13,10 @@ export function contextFilters(values:ContextFilters){
   out[key]=value;
  }
  return out;
+}
+export function appliedContextFilters(values:ContextFilters){
+ const labels:Record<string,string>={real_uid:'Sampled real UID',effective_uid:'Sampled effective UID',executable_state:'Executable availability'};
+ return Object.entries(contextFilters(values)).map(([key,value])=>`${labels[key]}: ${key==='executable_state'?contextReason(value):value}`).join('; ')||'None';
 }
 export class ContextSearchPages{
  private serial=0;private index=0;private trails:(string|null)[]=[null];private counts:number[]=[];private ids:string[][]=[];private next:string|null=null;private metadata?:string;private applied:ContextFilters={};
