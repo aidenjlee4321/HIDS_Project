@@ -49,3 +49,29 @@ test('applied filters describe observed zero and availability without raw field 
  assert.equal(appliedContextFilters({effective_uid:'4294967295'}),'Sampled effective UID: 4294967295');
  assert.throws(()=>appliedContextFilters({real_uid:'00'}));
 });
+
+function searchSession(){
+ let now=0;const queue:(Response|Promise<Response>)[]=[];
+ const transport=async(path:any)=>{
+  if(path==='/v0/auth/redeem')return Response.json({token:'B'.repeat(43),scope:'process-investigation:search',idle_seconds:300,absolute_seconds:1800});
+  if(path==='/v0/dashboard')return Response.json({format:'hids.dashboard-view/1',history_only:true,monitoring_status:'not_assessed'});
+  if(path==='/v0/auth/logout')return Response.json({logged_out:true});
+  if(!queue.length)throw Error('unexpected request');return await queue.shift()!;
+ };
+ return {client:new SessionClient(transport as typeof fetch,{now:()=>now,set:()=>0,clear:()=>{}},'dashboard'),queue,advance:()=>{now=300000;}};
+}
+test('context search distinguishes recoverable faults from denied authorization',async()=>{
+ for(const status of [400,404,500,401,403]){
+  const s=searchSession();await s.client.authorize('A'.repeat(43));s.queue.push(Response.json({}, {status}));const r=await s.client.searchContext('');
+  if(status===401||status===403){assert.equal(r,undefined);assert.equal(s.client.getSnapshot().status,'Locked');}
+  else{assert.deepEqual(r?.data,status===400?{invalid:true}:{available:false});assert.equal(s.client.getSnapshot().status,'Authorized');s.queue.push(Response.json(result()));assert.ok(await s.client.searchContext(''));}
+ }
+});
+test('old search denial cannot lock a newer authorization',async()=>{
+ const s=searchSession();await s.client.authorize('A'.repeat(43));let resolve!:(v:Response)=>void;s.queue.push(new Promise(r=>{resolve=r;}));const pending=s.client.searchContext('');await s.client.authorize('C'.repeat(43));resolve(Response.json({}, {status:403}));assert.equal(await pending,undefined);assert.equal(s.client.getSnapshot().status,'Authorized');assert.equal(s.client.getSnapshot().contextSearchAccess,true);
+});
+test('expiry blocks both success and unavailable responses from pending context search',async()=>{
+ for(const status of [200,404,500]){
+  const s=searchSession();await s.client.authorize('A'.repeat(43));let resolve!:(v:Response)=>void;s.queue.push(new Promise(r=>{resolve=r;}));const pending=s.client.searchContext('');s.advance();resolve(Response.json(status===200?result():{}, {status}));assert.equal(await pending,undefined);assert.equal(s.client.getSnapshot().status,'Locked');assert.equal(s.client.getSnapshot().contextSearchAccess,false);
+ }
+});

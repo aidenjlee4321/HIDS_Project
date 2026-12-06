@@ -124,7 +124,7 @@ Private workspace: `context-search-work/usability94-20261205/`, including
 
 The isolated `.94` VM is cleanly stopped with existing hardware/isolation settings.
 Lab/work outputs total8.641GiB, below the12GiB allocation; no retained work was
-deleted. Original `.60` is preserved. Main remains `6d1dc52`, published extra-development
-`28699e2`; this combined checkpoint requires its own exact commit/push approval.
+deleted. Original `.60` is preserved. Main remains `6d1dc52`, the .94 checkpoint was subsequently owner-approved, committed/pushed and remotely
+verified as `217419b` on extra-development.
 Human rehearsal/assistive acceptance, original promotion, media publication and
 all13 other feature/release gates remain separate.

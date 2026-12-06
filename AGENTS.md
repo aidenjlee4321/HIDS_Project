@@ -1,3 +1,21 @@
+December5 continuation: proceed with scoped dashboard failure/retry/session tests
+within existing rights, frozen slices and fields. Reproduced .94 initial-page
+unavailability with a fictional response: no retry and an indefinite waiting label.
+Fix only same-page manual recovery/clear stale rows; no new snapshot, collection,
+automatic retry or history widening. Preserve original .60, retained stores and
+all failed receipts. .94 checkpoint217419b is approved/pushed/remotely verified;
+never re-request it. One later tested recovery checkpoint needs its own Git approval.
+
+[Private .95 recovery checks](docs/validation/recovery95.md) passed939 Python,
+80 client/17 dashboard, fresh19/upgrade21, actual upgrade/search, all10 synthetic
+phases including investigation21/context-search18 and final guest12/original25.
+Same-page manual retry clears stale rows; no new snapshot, source/access/retention
+or automatic recovery. Native28 explicitly reused after65 native inputs match.
+Old .94 failure reproduction and fixture-unavailable receipt remain separately
+failed. Original .60/all22 installers/data/keys/choices/policy preserved; isolated
+.95 is stopped. .94 media keep their pins; no new media or Copilot source packet.
+The combined recovery checkpoint needs its own exact Git approval; no main update.
+
 December5 usability batch: the owner approved the five-item usability/accessibility,
 walkthrough-diagnostic/private-demo/maintenance plan. Proceed together within existing
 fields/scopes/bounds; no new collection, store reset, wider history or main update.
@@ -13,8 +31,7 @@ retained walkthrough stays failed with explicit fixture_unavailable/128 events/
 An offline, labelled six-image HTML story passed8+3 and two preview inspections.
 Collection/backend bytes match .93; native28 explicitly reused after65 native
 inputs match. Final guest12/original25 preserve all old records/keys/choices/policy
-and22 installers. Isolated .94 is stopped. One combined specific Git approval is
-still required; main6d1dc52 and all13 gates stay separate. No fresh Copilot packet.
+and22 installers. The .94 checkpoint217419b is approved/pushed; main6d1dc52 and all13 gates stay separate. No fresh Copilot packet.
 
 December5 current continuation: the owner requested going further before asking
 for input. For this continuation, combine the related private portfolio candidate,

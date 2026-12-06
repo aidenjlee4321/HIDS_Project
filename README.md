@@ -45,7 +45,11 @@ Two installation tracks are kept distinct:
 | Checkpoint | Where it runs | What it demonstrates |
 | --- | --- | --- |
 | Preserved `.60` | Original Linux2 lab | Saved process/Audit/SSH history, informational findings, scoped search/status and the existing private 2:20 automated walkthrough |
-| Private `.94` | Separate controlled Ubuntu ARM64 acceptance VM | Clearer sample-search filters, accessible validation/status and result names, with the existing default-off samples, request links and bounded search |
+| Private `.95` | Separate controlled Ubuntu ARM64 acceptance VM | Same bounded observation/search features, with clearer search controls and manual recovery of unavailable frozen pages |
+
+The [private .95 recovery checks](docs/validation/recovery95.md) address an
+unavailable-page dead end: retry reads the same frozen page, with no new snapshot
+or collection. Fault and expiry checks preserve existing authorization boundaries.
 
 The [private .94 usability batch](docs/validation/usability94.md) improves filter
 explanations, field-linked errors and keyboard/screen-reader cues without changing

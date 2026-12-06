@@ -17,11 +17,11 @@ const lists:Record<string,{title:string;pages:string;records:string}>={
 };
 function Rows({session,generation,kind,path,view,onSelect,onNavigate,available,contextAvailable}:{session:SessionClient;generation:number;kind:string;path:string;view:string;onSelect:Select;onNavigate:()=>void;available:boolean;contextAvailable:boolean}){
  const [page,setPage]=useState<any>(),[busy,setBusy]=useState(false),[error,setError]=useState(false),[index,setIndex]=useState(0);
- const serial=useRef(0),trail=useRef<(string|null)[]>([null]);const heading=useRef<HTMLHeadingElement>(null),nav=useRef<HTMLElement>(null);
+ const serial=useRef(0),trail=useRef<(string|null)[]>([null]),attempt=useRef<{index:number;cursor:string|null}>({index:0,cursor:null});const heading=useRef<HTMLHeadingElement>(null),nav=useRef<HTMLElement>(null);
  const headingId=useId(),labels=Object.hasOwn(lists,kind)?lists[kind]:{title:'Saved observations',pages:'Saved observation pages',records:'observations'};
  const active=()=>session.getSnapshot().status==='Authorized'&&session.getSnapshot().generation===generation;
  async function load(next:number,cursor:string|null){
-  const ticket=++serial.current,focus=Boolean(nav.current?.contains(document.activeElement));setBusy(true);setError(false);
+  const ticket=++serial.current,focus=Boolean(nav.current?.contains(document.activeElement));attempt.current={index:next,cursor};setPage(undefined);setBusy(true);setError(false);
   try{
    const result=await session.fetchProtected(cursor?P+'/page?cursor='+cursor:path);
    if(ticket!==serial.current||!active())return;
@@ -35,7 +35,7 @@ function Rows({session,generation,kind,path,view,onSelect,onNavigate,available,c
  }
  useEffect(()=>{if(available)void load(0,null);return()=>{++serial.current;};},[path,generation,available]);
  return <section aria-labelledby={headingId}><h3 id={headingId} tabIndex={-1} ref={heading}>{labels.title}</h3>
- {error&&<p role="status">This page is unavailable. Other views and saved data remain available; reopen with root authorization if needed.</p>}
+ {error&&<p role="status">This page is unavailable. Retry reads the same frozen page; other views and saved data remain available.</p>}
  {!available?<p role="status">These records are unavailable in this snapshot. This does not mean none were retained.</p>:<>
  {page?.items.length===0&&<p>{kind==='event-samples'?'No matching retained samples in this snapshot. This does not tell us whether a lookup ran or why a sample is missing.':'No matching retained records in this snapshot. This does not establish absence of activity or complete collection.'}</p>}
  <ul className="activity-list">{page?.items.map((item:any,row:number)=>{
@@ -44,7 +44,7 @@ function Rows({session,generation,kind,path,view,onSelect,onNavigate,available,c
   if(kind==='relationships')return <li key={item.event_id}><p>{item.action} record · PID {item.pid} / TID {item.tid} · Reported parent TGID {item.reported_parent.tgid} / TID {item.reported_parent.tid}</p><button disabled={busy} onClick={e=>onSelect('events',item.event_id,e.currentTarget)}>Inspect reporting event</button>{item.parent_number_group?<button disabled={busy} onClick={e=>onSelect('groups',item.parent_number_group,e.currentTarget)}>Other records with the reported parent number</button>:<p>No matching observations in this snapshot.</p>}</li>;
   return <li key={item.sample_id}><button disabled={busy} onClick={e=>onSelect('samples',item.sample_id,e.currentTarget)}>Inspect context sample · page {index+1}, row {row+1}</button><p>Outcome: {contextOutcome(item.outcome)}.</p><p>Sampling began: {displayTime(item.sampled_at)}</p><pre className="history-detail">{item.executable_preview.text??'Executable unavailable'}{item.executable_preview.truncated?'… (preview shortened)':''}</pre>{item.linked_event_id===null&&<p>{unlinkedRequestMessage}</p>}</li>;
  })}</ul>
- <nav ref={nav} aria-label={labels.pages} aria-busy={busy}><p role="status">{busy?'Loading…':page?'Page '+(index+1)+' · '+page.items.length+' records on this page':'Waiting for records…'}</p><div className="button-row"><button disabled={busy||index===0} onClick={()=>{onNavigate();void load(index-1,trail.current[index-1]);}}>Previous {labels.records}</button><button disabled={busy||!page?.next_cursor||index>=6} onClick={()=>{onNavigate();void load(index+1,page.next_cursor);}}>Next {labels.records}</button></div></nav></>}
+ <nav ref={nav} aria-label={labels.pages} aria-busy={busy}><p role="status">{busy?'Loading…':error?'Page unavailable':page?'Page '+(index+1)+' · '+page.items.length+' records on this page':'Waiting for records…'}</p><div className="button-row">{error&&<button onClick={()=>{onNavigate();void load(attempt.current.index,attempt.current.cursor);}}>Retry this page</button>}<button disabled={busy||!page||index===0} onClick={()=>{onNavigate();void load(index-1,trail.current[index-1]);}}>Previous {labels.records}</button><button disabled={busy||!page?.next_cursor||index>=6} onClick={()=>{onNavigate();void load(index+1,page.next_cursor);}}>Next {labels.records}</button></div></nav></>}
  </section>;
 }
 export function ProcessInvestigation({session,generation}:{session:SessionClient;generation:number}){

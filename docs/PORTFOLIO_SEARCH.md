@@ -1,6 +1,6 @@
 # A two-minute context-search story
 
-Updated December5,2026, Pacific. Current private candidate **.94**; private review materials only.
+Updated December5,2026, Pacific. Prepared presentation **.94**; the isolated VM has since advanced to `.95`. Private review materials only.
 [Capability matrix](PORTFOLIO_CAPABILITIES.md) ·
 [Implementation acceptance](validation/context-search-acceptance.md) ·
 [Current capture status/provenance](validation/usability94.md) ·
@@ -8,7 +8,7 @@ Updated December5,2026, Pacific. Current private candidate **.94**; private revi
 
 ## Ready presentation route
 
-Use the current candidate's six **fictional-data screenshots** and their matching
+Use the prepared `.94` candidate's six **fictional-data screenshots** and their matching
 captions. Its [capture/inspection checks](validation/usability94.md) are
 complete; the separate retained-event walkthrough remains failed/unavailable. The earlier .87/.93 sets remain preserved separately. The current images use .94 frontend assets;
 they do not show native capture, a real authenticated session or a security incident.
@@ -23,9 +23,9 @@ or scripts; it is an image-led rehearsal rather than the authenticated applicati
 The private `demo-manifest.json` identifies its reviewed file and checksum.
 
 The original Linux2 .60 remains the existing interactive demonstration track.
-The isolated .94 VM has no desktop/display, and its retained process store is full.
+The isolated .95 VM has no desktop/display, and its retained process store is full.
 Automated browser acceptance does not make a local guest GUI or human walkthrough
-ready. Do not add a display, change trust/network settings, install .94 over .60
+ready. Do not add a display, change trust/network settings, install another build over .60
 or use an unprepared live browser route to perform
 this storyboard. A later personal walkthrough remains a separate gate.
 

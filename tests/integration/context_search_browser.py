@@ -21,7 +21,7 @@ def main():
     process,context=fixture(change=change);context.truncated=True
     view=InvestigationView(process,context);partial=InvestigationView(process,None)
     work=Path(tempfile.mkdtemp(prefix='context-search-browser.',dir=dev.private_dir(a.output.absolute())));home=work/'home';home.mkdir(mode=0o700)
-    checks={};mode=dict(scope='process-investigation:search',partial=False);browser=None;stage='setup'
+    checks={};mode=dict(scope='process-investigation:search',partial=False,fault='none',redeems=0);browser=None;stage='setup'
     try:
         with sync_playwright() as pw:
             browser=pw.chromium.launch_persistent_context(str(home/'profile'),executable_path='/opt/hids-browser/chrome',headless=True,chromium_sandbox=True,viewport=dict(width=1100,height=800),env=dict(os.environ,HOME=str(home),XDG_DATA_HOME=str(home/'.local/share'),XDG_CONFIG_HOME=str(home/'.config'),XDG_CACHE_HOME=str(home/'.cache')))
@@ -32,12 +32,17 @@ def main():
                 if path.startswith('/assets/'):
                     file=a.assets/path.lstrip('/');assert file.resolve().is_relative_to(a.assets)
                     return r.fulfill(path=str(file),content_type='text/javascript' if file.suffix=='.js' else 'text/css')
-                if path=='/v0/auth/redeem':return r.fulfill(json=dict(token='B'*43,scope=mode['scope'],idle_seconds=300,absolute_seconds=1800))
+                if path=='/v0/auth/redeem':
+                    mode['redeems']+=1;return r.fulfill(json=dict(token='B'*43,scope=mode['scope'],idle_seconds=300,absolute_seconds=1800))
                 if path=='/v0/auth/logout':return r.fulfill(json=dict(logged_out=True))
                 if path=='/v0/dashboard':return r.fulfill(json=dict(format='hids.dashboard-view/1',history_only=True,monitoring_status='not_assessed',investigation=dict(available=True,snapshot=current.summary())))
                 if path==PATH:
                     if mode['partial']:return r.fulfill(status=404,json=dict(error='unavailable'))
-                    return r.fulfill(json=search_page(current,'B'*43,url.query.encode()))
+                    if mode['fault'].startswith('http'):return r.fulfill(status=int(mode['fault'][4:]),json=dict(error='synthetic-fault'))
+                    if mode['fault']=='malformed':return r.fulfill(body='{broken',content_type='application/json')
+                    value=search_page(current,'B'*43,url.query.encode())
+                    if mode['fault']=='payload':value['matched']=129
+                    return r.fulfill(json=value)
                 if path==PREFIX:return r.fulfill(json=current.summary())
                 parts=path[len(PREFIX):].strip('/').split('/')
                 if not path.startswith(PREFIX):return r.fulfill(status=404,json=dict(error='unavailable'))
@@ -70,8 +75,17 @@ def main():
             stage='hostile_bytes';section.locator('ul button').nth(1).click();expect(panel).to_contain_text('\\xff\\x0a\\x1b');checks['hostile_values_stay_text']=page.locator('img').count()==0
             panel.get_by_role('button',name='Back to selected row').click();expect(section.locator('ul button').nth(1)).to_be_focused();expect(section.locator('ul button').nth(1)).to_have_attribute('aria-label','Inspect matching context sample, page 1, row 2');checks['distinct_sample_name_and_back_focus']=True
             expect(section.get_by_role('status')).to_have_attribute('aria-atomic','true');checks['single_atomic_search_status']=True
+            stage='recoverable_search_faults'
+            for fault in ('http400','http404','http500','malformed','payload'):
+                mode['fault']=fault;redeems=mode['redeems'];section.get_by_role('button',name='Apply sample filters',exact=True).click();expect(section.get_by_role('alert')).to_contain_text('Search unavailable');expect(section.locator('ul button')).to_have_count(0);expect(section.get_by_role('status')).to_be_empty();expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(section.get_by_role('button',name='Next matching samples',exact=True)).to_be_disabled()
+                mode['fault']='none';section.get_by_role('button',name='Apply sample filters',exact=True).click();expect(section).to_contain_text('25 matching samples out of 25');expect(section.get_by_role('alert')).to_have_count(0);assert mode['redeems']==redeems
+            checks['five_search_faults_do_not_render_zero_or_require_new_authorization']=True
             stage='reflow';page.set_viewport_size(dict(width=320,height=800));page.evaluate("document.documentElement.style.fontSize='200%'");checks['320_pixel_200_percent_reflow']=page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             stage='late_logout';page.evaluate('window.hidsDelay=true;window.hidsWaiting=false');section.get_by_role('button',name='Apply sample filters').click();page.wait_for_function('window.hidsWaiting===true');page.get_by_role('button',name='Log out',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');page.evaluate('window.hidsRelease()');page.wait_for_timeout(100);checks['logout_removes_filters_counts_and_late_results']=section.count()==0 and page.locator('#process-observations').count()==0
+            stage='search_access_denied'
+            for status in (401,403):
+                open_search();expect(section).to_contain_text('25 matching samples out of 25');mode['fault']='http'+str(status);section.get_by_role('button',name='Apply sample filters',exact=True).click();expect(page.get_by_test_id('status')).to_have_text('Locked');expect(section).to_have_count(0);mode['fault']='none'
+            checks['both_search_authorization_denials_clear_all_results']=True
             stage='partial';mode['partial']=True;open_search();expect(section).to_have_count(0);expect(page.get_by_text('Context records are unavailable in this snapshot. A complete search result cannot be shown.',exact=True)).to_be_visible();checks['unavailable_family_not_complete_zero']=True
             stage='old_scope';mode.update(partial=False,scope='process-investigation:read');page.goto('https://hids-context-search.invalid/#grant='+'A'*43);expect(page.get_by_test_id('status')).to_have_text('Authorized');expect(page.get_by_role('button',name='Search included samples',exact=True)).to_have_count(0);checks['old_session_has_no_search_control']=True
             checks['no_browser_persistence']=page.evaluate('localStorage.length===0&&sessionStorage.length===0&&location.search===""&&location.hash===""')

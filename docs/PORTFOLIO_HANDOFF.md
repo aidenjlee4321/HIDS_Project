@@ -1,17 +1,18 @@
 # Portfolio review handoff
 
-Updated December5,2026. The [private .94 usability batch](validation/usability94.md)
+Updated December5,2026. The [private .95 recovery check](validation/recovery95.md)
 now supplies the current isolated candidate; original Linux2 remains `.60`.
-Browser/search/media verification and exact pins are in that record; the separate
-retained-event walkthrough could not find its controlled sample in the bounded
-slice and remains failed. Prepared fictional material is the current search route.
+Current retry/fault checks and exact pins are in that record. The prepared media
+and failed fixture-dependent walkthrough remain pinned to `.94`; that unavailable
+walkthrough was not repeated as a `.95` acceptance pass. Prepared fictional
+material is the current search-presentation route.
 Personal rehearsal, original-build promotion and media publication remain separate.
 Start with the
 [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) and
 [two presentation tracks](PORTFOLIO_DEMO.md#presentation-tracks).
 
 The owner-approved [D-SEARCH increment](validation/context-search-acceptance.md)
-first passed in optional .87; the isolated VM has since advanced to .94. Original .60 and
+first passed in optional .87; the isolated VM has since advanced to .95. Original .60 and
 the seven private .85 visuals remain distinct. Menu16 grants fresh sample search;
 menu15 retains its old rights. No .87 media/publication or original promotion follows.
 
@@ -46,7 +47,7 @@ separately. No dependency, installed demonstration track or release status chang
 | Track | Artifact and retained state | Intended presentation |
 | --- | --- | --- |
 | Preserved `.60` | `0.1.0~dev20261129.60`; SHA256 `086d7b2a08fd54f27b26900f173470030d216055ef6f45994524dcd268afdc1b`; original Linux2 and all22 installers intact | Existing saved process/SSH/Audit/finding demonstration and private captioned 2:20 automated video |
-| Current private `.94` | `0.1.0~dev20261205.94`; SHA256 `6c120f50ce5544752a4aee44e0108b628932bded5367e6246c3941453cdef9a8`; isolated acceptance VM | Read-only or fictional-data presentation of the existing observation/search interface; retained process store is full, so no new capture trial |
+| Current private `.95` | `0.1.0~dev20261205.95`; SHA256 `d62ba820176261db31ff555416475c61e87968d2177bc6481a5d0ba2d553d863`; isolated acceptance VM | Same frozen-view collection/access with manual page retry and tested failure isolation; .94 fictional media remain separately pinned, retained process store is full |
 | Historical `.85` | `0.1.0~dev20261203.85`; SHA256 `dff41ea2cc28dd640884cf795e4e34ebc139bedd964868495740b96c55c08323`; installer/media retained | Original observation figures and pinned casebook; not the currently installed isolated version |
 
 No new package was built for the earlier December3 documentation/media step. The checkout's

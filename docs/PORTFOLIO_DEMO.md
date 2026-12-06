@@ -11,9 +11,10 @@ needed unless it removes a demonstrated obstacle to this walkthrough.
 ## Current presentation tracks — December 5, 2026
 
 Use the [capability/evidence matrix](PORTFOLIO_CAPABILITIES.md) before choosing a
-claim. Original **`.60`** remains preserved on Linux2. Private **`.94`** is the
-current isolated acceptance candidate; its collection/backend payload matches `.93`, with search usability improvements.
-[Exact refresh results, pins and retained failure](validation/usability94.md).
+claim. Original **`.60`** remains preserved on Linux2. Private **`.95`** is the
+current isolated acceptance candidate, adding manual retry of the same frozen page.
+[Recovery checks and pins](validation/recovery95.md). The prepared search story
+remains pinned to [.94 media](validation/usability94.md).
 
 - **Baseline story:** existing private 2:20 `.60` recording of saved controlled
   process/SSH records, informational findings, uncertainty and logout. This is
@@ -44,7 +45,7 @@ promotion and media publication remain separate. See [review handoff](PORTFOLIO_
 
 ## Earlier observation walkthrough — .85 reference, about two minutes
 
-This is the preserved .85 reference script. The isolated VM now has .94 and no
+This is the preserved .85 reference script. The isolated VM now has .95 and no
 display; automated browser acceptance is not a ready human guest desktop. The
 [current .94 image-led storyboard](PORTFOLIO_SEARCH.md) can be reviewed without
 new collection or browser configuration. A live version of this reference route

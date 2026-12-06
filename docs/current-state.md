@@ -4,7 +4,26 @@ Start here for ongoing work. Read the linked authority for the area being change
 use chronological chat/evidence only when a decision or result needs tracing.
 This summary does not override the owner, AGENTS.md or accepted decisions.
 
-## Latest usability batch — December 5, 2026
+## Latest recovery batch — December 5, 2026
+
+Private `.95` fixes a reproduced unavailable-page dead end: manual retry repeats
+only the same frozen page/cursor; old rows clear during loading/failure. Existing
+collection/backend/scopes are unchanged. [Exact evidence](validation/recovery95.md).
+
+Passed939 Python/80 client tests,17 dashboard phases, fresh19/upgrade21, actual
+isolated upgrade/search, ten synthetic browser phases, investigation21/context
+search18 and final guest12/original25 preservation checks. Native28 explicitly
+reuses `.93` after65 native inputs match. The .94 failing reproduction stays
+failed. Its separate fixture-unavailable walkthrough was not rerun or relabelled.
+Original `.60` and all22 installers remain intact; isolated `.95` is stopped.
+Prepared `.94` fictional media/offline story retain their own version labels.
+
+Published extra-development is `217419b`, main `6d1dc52`; prior .94 approval is
+complete. The later .95 checkpoint needs its own exact commit/push approval.
+No new collection, history widening, pruning, original promotion, media publication
+or other13 gates are approved. Human/assistive acceptance remains pending.
+
+## Earlier usability batch — December 5, 2026
 
 Owner-approved preparation is complete in private `.94`: plain-language applied
 filters, UID help/field-linked errors, one atomic result announcement, distinct
@@ -19,9 +38,9 @@ classification and128-event/15-sample prerequisite evidence. No collection,
 pruning or wider selection was used. Original `.60`/all22 installers are intact;
 the isolated `.94` is stopped after final preservation checks.
 
-Published extra-development is `28699e2`; main is `6d1dc52`. The .93 checkpoint's
-Git approval is complete. Only the later combined .94 checkpoint needs its own
-commit/push approval. No original promotion, media publication or other13 gates
+Published extra-development is `217419b`; main is `6d1dc52`. The .93 and .94
+checkpoint approvals/publication are complete; later checkpoints require their
+own specific commit/push approval. No original promotion, media publication or other13 gates
 are approved. Human rehearsal/assistive acceptance remain pending.
 
 ## Earlier portfolio refresh — December 5, 2026
